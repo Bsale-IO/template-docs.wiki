@@ -94,7 +94,7 @@
     <section class="col-12 relative">
         <div data-bs="product.discount" class="bs-discount {{discount_format}} left">
             <strong data-bs="product.discount.value">
-                -{{ product.discountRate | floor }}%
+                -{{ product.discountRate }}%
             </strong>
         </div>
         {% if product.images.size > 0 %}
@@ -264,7 +264,7 @@
     <section class="col-md-10 relative order-md-2">
         <div data-bs="product.discount" class="bs-discount {{discount_format}}">
             <strong data-bs="product.discount.value">
-                -{{ product.discountRate | floor }}%
+                -{{ product.discountRate }}%
             </strong>
         </div>
         <div id="bs-product-slider" data-bs="slider" data-info='{ {{option_slider | strip_newlines | replace: " ",""}} }'>
