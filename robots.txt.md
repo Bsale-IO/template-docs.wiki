@@ -28,23 +28,17 @@ Allow: /sitemap.xml
 Disallow: /
 {% endcapture %}
 
-User-agent: Googlebot
-{{allow}}   
-
-User-agent: Bingbot
-{{allow}}     
-
-User-agent: Applebot
-{{allow}}     
-
-User-agent: facebookexternalhit
-{{allow}} 
-
-User-agent: Twitterbot
-{{allow}} 
-
-User-agent: Pinterestbot
-{{allow}}     
+User-agent: Googlebot {{allow}} 
+User-agent: Mediapartners-Google {{allow}} 
+User-agent: AdsBot-Google-Mobile {{allow}} 
+User-agent: AdsBot-Google {{allow}} 
+User-agent: AdsBot-Google-Mobile-Apps {{allow}} 
+User-agent: Storebot-Google {{allow}} 
+User-agent: Bingbot {{allow}}     
+User-agent: Applebot {{allow}}     
+User-agent: facebookexternalhit {{allow}} 
+User-agent: Twitterbot {{allow}} 
+User-agent: Pinterestbot {{allow}}     
 
 # Resto de agentes sólo el home
 User-agent: *
