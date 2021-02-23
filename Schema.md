@@ -22,7 +22,7 @@ Este componente permite que google pueda gestionar la información de tu sitio w
             "address": {
                 "@type": "PostalAddress",
                 "addressCountry": "{% if site.currency.isoCode == "CLP" %}CL{%else%}PE{%endif%}",
-                "streetAddress": "{{site.shop_address}}"
+                "streetAddress": "{{site.shop_address | replace: '"','&#34;'}}}}"
             }
         },{
             "@type": "Organization",
