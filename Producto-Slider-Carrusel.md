@@ -107,6 +107,7 @@
                                     <img
                                         src="{{ image.href | image_url: 'M' }}"
                                         data-lazy="{{ image.href | image_url: 'X' }}"
+                                        loading="lazy"
                                         onerror="this.onerror=null;this.src='{{image.href}}';"
                                         alt="{{ product.title }}{{forloop.index}}"
                                         title="{{ product.title }}{{forloop.index}}">
@@ -121,9 +122,10 @@
                         <div class="item" data-info="{{image.legendImage}}">
                             <div class="bs-img-square" data-bs="zoom">
                                 <picture>
-                                    <img class="lazy"
+                                    <img 
                                         src="{{pixel_white}}"
                                         data-lazy="{{ image.href | image_url: 'X' }}"
+                                        loading="lazy"
                                         onerror="this.onerror=null;this.src='{{image.href}}';"
                                         alt="{{ product.title }}{{forloop.index}}"
                                         title="{{ product.title }}{{forloop.index}}">
@@ -139,6 +141,7 @@
                     <img
                         src="{{ site.logo | image_url: 'M' }}"
                         data-lazy="{{ site.logo | image_url: 'X' }}"
+                        loading="lazy"
                         onerror="this.onerror=null;this.src='{{site.logo}}';"
                         alt="{{ product.title }}"
                         title="{{ product.title }}">
@@ -158,6 +161,7 @@
                                 <img
                                     src="{{pixel_white}}"
                                     data-lazy="{{ image.href | image_url: 'X' }}"
+                                    loading="lazy"
                                     onerror="this.onerror=null;this.src='{{image.href}}';"
                                     alt="{{ product.title }} {{forloop.index0}}"
                                     title="{{ product.title }} {{forloop.index0}}"
@@ -175,6 +179,7 @@
                                 <img
                                     src="{{pixel_white}}"
                                     data-lazy="{{ image.href | image_url: 'X' }}"
+                                    loading="lazy"
                                     onerror="this.onerror=null;this.src='{{image.href}}';"
                                     alt="{{ product.title }} {{forloop.index}}"
                                     title="{{ product.title }} {{forloop.index}}"
@@ -272,6 +277,7 @@
                 <img
                     src="{{ site.logo | image_url: 'X' }}"
                     data-lazy="{{ site.logo | image_url: 'M' }}"
+                    loading="lazy"
                     alt="{{ product.title }}"
                     title="{{ product.title }}"
                     >
@@ -284,8 +290,8 @@
                                 <img
                                     src="{{ image.href | image_url: 'M' }}"
                                     data-lazy="{{ image.href | image_url: 'X' }}"
-                                    onerror="this.onerror=null;this.src='{{image.href}}';"
                                     loading="lazy"
+                                    onerror="this.onerror=null;this.src='{{image.href}}';"
                                     alt="{{ product.title }}{{forloop.index}}"
                                     title="{{ product.title }}{{forloop.index}}">
                             </picture>
@@ -301,8 +307,8 @@
                             <picture>
                                 <img class="lazy"
                                     src="{{pixel_white}}"
-                                    loading="lazy"
                                     data-lazy="{{ image.href | image_url: 'X' }}"
+                                    loading="lazy"
                                     onerror="this.onerror=null;this.src='{{image.href}}';"
                                     alt="{{ product.title }}{{forloop.index}}"
                                     title="{{ product.title }}{{forloop.index}}">
@@ -325,6 +331,7 @@
                             <img
                                 src="{{pixel_white}}"
                                 data-lazy="{{ image.href | image_url: 'X' }}"
+                                loading="lazy"
                                 onerror="this.onerror=null;this.src='{{image.href}}';"
                                 alt="{{ product.title }} {{forloop.index0}}"
                                 title="{{ product.title }} {{forloop.index0}}"
@@ -342,6 +349,7 @@
                             <img
                                 src="{{pixel_white}}"
                                 data-lazy="{{ image.href | image_url: 'X' }}"
+                                loading="lazy"
                                 onerror="this.onerror=null;this.src='{{image.href}}';"
                                 alt="{{ product.title }} {{forloop.index}}"
                                 title="{{ product.title }} {{forloop.index}}"
