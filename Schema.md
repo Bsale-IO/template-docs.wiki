@@ -2,7 +2,7 @@
 
 Este componente permite que google pueda gestionar la información de tu sitio web, debe ir dentro del [[Componente Body]] 
 
-## Versión Septiembre 2020
+## Versión Febrero 2021
 ```django
 <script>
     {{variant | json_encode}}
