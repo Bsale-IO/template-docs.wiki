@@ -16,4 +16,5 @@
 * [[Lista de Marcas | Marcas Slider Carousel]]
 * [[Productos]]
 * [[Sitio, Variables Globales]]
+* [[Plantillas de correo | Correos Email ]]
 
