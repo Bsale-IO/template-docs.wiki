@@ -2,9 +2,8 @@
 
 ## Configuración
 1. [[ Crear cuenta | Analytics crear cuenta]]
-2. [[ Habilitad comercio electrónico en analytics | Analytics habilitar comercio electrónico]]
-3. [[ Fijar Objetivos, Configurar Embudo (Funnel) | Analytics configurar embudo, funnel]]
-4. [[Excluir de tráfico | Analytics Excluir de tráfico  ]] 
+2. [[ Fijar Objetivos, Configurar Embudo (Funnel) | Analytics configurar embudo, funnel]]
+3. [[Excluir de tráfico | Analytics Excluir de tráfico  ]] 
 
 ## Componente tag_manager 
 
