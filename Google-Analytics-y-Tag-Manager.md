@@ -7,4 +7,4 @@
 
 ## Componente
 
-[[ Componente Google Analytics y Tag manager ]]
+- [[ Componente Google Analytics y Tag manager ]]
