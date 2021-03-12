@@ -11,7 +11,7 @@ Y llenar la configuración los pasos con los siguientes datos
 
 
 ### 1. Configuración del Objetivo
-- ✅ Personalizado  
+- ☑️ Personalizado   
 
 ### 2. Descripción del Objetivo 
 | Configuración | Valor |
@@ -26,7 +26,7 @@ Y llenar la configuración los pasos con los siguientes datos
 | --- |----|
 | Expresión Regular | `\/checkout\/success\/.` |  
 
-- ✅ Activar Embudo de conversión 
+- ☑️ Activar Embudo de conversión 
 
 | Paso | Nombre | Pantalla/página | Obligatorio | 
 |:---:|---|---|---|                                 
