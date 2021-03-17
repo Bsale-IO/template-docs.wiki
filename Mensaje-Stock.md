@@ -21,7 +21,7 @@ Dentro de la etiqueta `capture` deben ir las configuraciones del mensaje donde:
 | `full`<sup>1</sup> | mensaje cuando hay stock y/o el producto no controla stock | 
 | `unlimitedStock`<sup>2</sup> | mensaje que se mostrará cuando el producto no controle stock, si no esta configurado mostrará mensaje de `full` | 
 > * (1) Si no configuras el mensaje `full` se mostrará el mensaje por defecto **En Stock**
-> * (2) Si no configuras el mensaje `unlimitedStock` el mensaje de `full`, si no está configurado (1) Se mostrará mensaje por defecto **En Stock**
+> * (2) Si no configuras el mensaje `unlimitedStock` mostrará el mensaje `full`, si no está configurado (1) Se mostrará mensaje por defecto **En Stock**
 
 
 Cada atributo de la configuración debe comó estructura `JSON`:
