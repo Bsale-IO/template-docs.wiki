@@ -48,7 +48,6 @@ Según el contenido las url del ecommerce están estructuradas de la siguiente f
 {% else %}
    es otra página
 {% endif %}
-  etc...
 ```
 
 
