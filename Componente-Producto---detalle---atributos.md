@@ -5,7 +5,51 @@
 | mostrar_selector_atributos_desde | `2` si el producto tiene al menos 2 atributos que definen nombre se dibuja el selector de atributos, sino se dibujara el selector de variantes <br>`1` dibujará siempre el selector de atributos | 
 | radioButton_como_selector_variante | `true` dibuja un radio button por cada variante <br>`false` dibuja un selector de variantes |
 
-### Componente completo 
+## Orden 
+
+
+El orden funciona con una nueva variable 
+
+### Por SKU
+
+```django
+{% assign variant_order = variant | sort: "sku" %
+```
+#### Orden
+| sku | title | finalPrice |
+|:---:|---|---:|
+| 111111 | M | $ 20.000 |
+| 222222 | S | $ 25.000 |
+| 333333 | L | $ 15.000 |
+
+### Por titulo o nombre
+
+```django
+{% assign variant_order = variant | sort: "title" %
+```
+#### Orden
+| sku | title | finalPrice |
+|:---:|---|---:|
+| 333333 | L | $ 25.000 |
+| 111111 | M | $ 20.000 |
+| 222222 | S | $ 15.000 |
+
+### Por Precio
+
+```django
+{% assign variant_order = variant | sort: "finalPrice" %
+```
+#### Orden
+| sku | title | finalPrice |
+|:---:|---|---:|
+| 222222 | S | $ 15.000 |
+| 111111 | M | $ 20.000 |
+| 333333 | L | $ 25.000 |
+
+
+
+
+## Componente completo 
 
 ```django
 
