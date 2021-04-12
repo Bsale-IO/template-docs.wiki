@@ -13,7 +13,7 @@ El orden funciona con una nueva variable
 ### Por SKU
 
 ```django
-{% assign variant_order = variant | sort: "sku" %
+{% assign variant_order = variant | sort: "sku" %}
 ```
 #### Orden
 | sku | title | finalPrice |
@@ -25,7 +25,7 @@ El orden funciona con una nueva variable
 ### Por titulo o nombre
 
 ```django
-{% assign variant_order = variant | sort: "title" %
+{% assign variant_order = variant | sort: "title" %}
 ```
 #### Orden
 | sku | title | finalPrice |
@@ -37,7 +37,7 @@ El orden funciona con una nueva variable
 ### Por Precio
 
 ```django
-{% assign variant_order = variant | sort: "finalPrice" %
+{% assign variant_order = variant | sort: "finalPrice" %}
 ```
 #### Orden
 | sku | title | finalPrice |
