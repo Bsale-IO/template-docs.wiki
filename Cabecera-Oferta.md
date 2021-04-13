@@ -1,21 +1,45 @@
-|configuración	|significado|
-| ------------- | ---------- |
-|`delay`|`number` permite definir cuánto segundos esperar antes de que se cierre el modal por si sólo.|
-|`show`|	`"once"` (**una vez**) carga el modal sólo la primera vez que se pueda.<br>`"day"` (**día**) se carga una vez al día.<br>`"always"` (**siempre**) carga el modal siempre que se cargue la página.<br><br> Las condiciones se cumplen hasta que <br>**1. El cliente borre las cookies del navegador**<br>**2. El contenido del alert cambie**
+## Componente Inicio > oferta cabecera
+
+Configuración | valor 
+---|---
+`show` | `true` se muestra<br>`false` no se muestra
 
 
 ```django
-{% capture config %}
-   
-    "delay":10,
-    "show":"day"
-   
-{% endcapture %}
+{% assign show = true %}
 
-
-<div class="text-center d-none" class="show"  data-bs="offer.alert" data-info='{ {{config}} }' role="alert">
-<!-- tu mensaje aqui -->
-
-<!-- hasta aqui --> 
+{% if show %}
+<div class="m-0 rounded-0 text-center alert alert-primary alert-dismissible fade show" role="alert">
+    <!-- el contenido aca: inicio -->
+    
+    ¡Esto es una oferta!
+    
+    <!-- el contenido aca: fin -->
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
 </div>
+{% endif %}
+```
+
+## Llamado del componente
+
+El componente esta insertado en la <ins>Plantilla Inicio</ins>
+
+```django
+<!DOCTYPE HTML>
+<html>
+    <head>
+        {{'head'| get_component }}
+    </head>
+    <body>
+        {{ 'body' | get_component }}
+        {{ 'Inicio > oferta cabecera' | get_component }} <!-- acá esta el componente -->
+        {{ 'Cabecera'| get_component }}
+        <main class="bs-main">
+            {{ 'Inicio' | get_component }}
+        </main>
+        {{ 'Pie de pagina'| get_component }}
+    </body>
+</html>
 ```
