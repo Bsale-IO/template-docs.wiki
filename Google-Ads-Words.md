@@ -36,7 +36,7 @@ Este componente debe ir al final del [[Componente HEAD]]
     'send_to': '{{Google_Conversion_Tracking_ID_and_Label}}',
     'value': {{checkout.total}},
     'currency': '{{site.currency.isoCode}}',
-    'transaction_id':'{{checkout.numberDocumentTax}}'
+    'transaction_id':'{{checkout.id}}'
   });
 </script>
 ```
