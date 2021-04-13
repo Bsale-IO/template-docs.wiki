@@ -31,22 +31,46 @@ Venta | purchase | ☑️ Algunos eventos personalizados | `Event` es igual a `p
 Búsqueda | seach | ☑️ Algunos eventos personalizados | `Event` es igual a `search`
 
 
-## Etiqueta 
+## Etiquetas 
 
-1. Ve al menú etiquetas y haz clic en el botón nuevo 
-2. haz Clic en Configuración de la etiqueta y selecciona **<ins>Google Analytics: Universal Analytics</ins>**
-3. Configuración 
+Por cada evento se debe crear una etiqueta 
 
-Configuración |  valor 
+### 1. Etiqueta UA agregar al carro
+
+Configuración de la etiqueta | Valor 
 ---|---
 Tipo de etiqueta | Google Analytics: Universal Analytics
-Tipo de Seguimiento | Pagina Vista
-Configuración de Google Analytics | Selecciona la variable configurada en el paso **Variables**
-Configuraciones Avanzadas | Opciones de activación de etiqueta<br> Una vez por evento
+Tipo de seguimiento | Evento
+Categoría | Ecommerce
+Acción | Add to Cart
+Etiqueta | Tu ID de analytics
+Configuración de Google Analytics | Tu variable de analytics 
+Activación | Activador Agregar al Carro
 
-4. Agrega el Activador All Pages, Página Vista
-5. En activación selecciona los activadores definidos en el paso **Activadores**
-6. Clic en el botón Guardar
+### 2. Etiqueta UA Remove from Cart
+
+Configuración de la etiqueta | Valor 
+---|---
+Tipo de etiqueta | Google Analytics: Universal Analytics
+Tipo de seguimiento | Evento
+Categoría | Ecommerce
+Acción | Remove from Cart
+Etiqueta | Tu ID de analytics
+Configuración de Google Analytics | Tu variable de analytics 
+Activación | Activador Eliminar del Carro
+
+### 3. Etiqueta UA Purchase
+
+Configuración de la etiqueta | Valor 
+---|---
+Tipo de etiqueta | Google Analytics: Universal Analytics
+Tipo de seguimiento | Página Vista
+Configuración de Google Analytics | Tu variable de analytics 
+Activación | Activador Venta
+
+
+
+
 
 
 ## Publicación 
