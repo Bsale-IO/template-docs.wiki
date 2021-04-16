@@ -2,6 +2,9 @@
 
 Este componente debe ponerlo dentro del [[Componente Head]], en el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
 
+
+## Componente Metadata
+
 ```django
 <script>console.log('%cBsale:','padding:3px;color:#fff;background-color:#ff6815', '{{site.cpnId}} | {{site.name}}');</script>
 
@@ -183,4 +186,15 @@ Este componente debe ponerlo dentro del [[Componente Head]], en el están todas 
 <!-- end meta home -->
 {%endif%}
 {{'metadata > certification'| get_component }}
+```
+
+## Componente metadata > certification
+
+Es un componente que te permite pegar meta-etiquetas de certicación cómo por ejemplo certificación de dominio de facebook 
+
+### Ejemplo
+ 
+No copies este código, el código de certificación es exclusiva de cada cuenta de facebook 
+```html
+<meta name="facebook-domain-verification" content="qfksux0hk38iknbpm8purryfk4uw2d" />
 ```
