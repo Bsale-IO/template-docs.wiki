@@ -14,9 +14,9 @@ Tag Manager*  | GTM-ABCD1E2 | ✅ Si
 > _Si se usa Tag Manager para registrar eventos de analytics se recomiendo NO llenar el ID de analytics en la configuración  de la tienda para evitar doble registro de eventos_
 
 ### Eventos Soportados
-- [[Agregar al carro | Evento Agregar al carro ]]
-- [[Eliminar del carro | Evento Eliminar del carro ]]
-- [[Iniciar checkout | Evento Iniciar Checkout ]]
-- [[Compra | Evento Compra ]] 
-- [[ Búsqueda | Evento Búsqueda ]]
-- [[ Ver Producto | Evento Ver Producto ]]
+- Agregar al carro
+- Eliminar del carro
+- Iniciar checkout
+- Compra 
+- Búsqueda
+- Ver Producto
