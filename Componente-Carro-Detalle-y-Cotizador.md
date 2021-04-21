@@ -52,7 +52,7 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                                 <!--descuento -->
                                 <div class="bs-discount {{discount_format}}{% if item.discount == 0 %} d-none{% endif %}" data-bs="cart.item.discount">
                                     <strong data-bs="cart.item.discount.value">
-                                        -{{ item.discount | floor }}%
+                                        -{{ item.discount }}%
                                     </strong>
                                 </div>
                                 <!-- end:descuento -->
