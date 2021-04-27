@@ -26,5 +26,5 @@ Para hacer uso de la _**Medición de Eventos Agrupados**_ primero debes [[valida
    > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/pixel-ios14-6.png)
 
 5. Una vez que guardes deberán pasar 72 horas para facebook comience a registrar los eventos 
-   > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/pixel-ios14-6.png)
+   > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/pixel-ios14-7.png)
 
