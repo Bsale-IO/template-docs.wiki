@@ -41,4 +41,4 @@
 
 10. Si todo salió bien aparecerá un mensaje de éxito 
 
-   > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/facebook-9.png)
+    > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/facebook-9.png)
