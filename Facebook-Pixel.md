@@ -7,6 +7,9 @@
 
 - Para crear un facebook pixel debes ingresar al [administrador de eventos de facebook](https://www.facebook.com/events_manager2/)
 
+## iOS14 
+Con la nueva versión de iOS para dispositivos moviles apple vino una actualización de sus políticas de privacidad lo que dificulta el registro de eventos, para solucionar esto facebook creo una nueva configuración de eventos llamada "[[Medición de eventos agrupados | Facebook pixel Medición de eventos agrupados]]"
+
 ## Componente
 
 Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
