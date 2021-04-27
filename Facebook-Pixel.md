@@ -3,10 +3,16 @@
 > # ¡Importante!
 > ### _Plugin de navegador como <ins>adblock</ins> o similares realizan un bloqueo de la librería de Facebook pixel_
 
+## Creación 
+
+- Para crear un facebook pixel debes ingresar al [administrador de eventos de facebook](https://www.facebook.com/events_manager2/)
+
+## Componente
+
 Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
 > Se necesita template versión 4 o superior
 
-``` js
+``` django
 {% if site.facebook_pixel_id.size > 0 %}
 <script>
   !function(f,b,e,v,n,t,s)
