@@ -22,13 +22,16 @@
 
     > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/facebook-6.png)
 
-7. Copia la etiqueta meta 
+7. Copia la meta etiqueta que generará facebook 
     >```html
+    > <!-- codigo de ejemplo NO COPIAR -->
     ><meta name="facebook-domain-verification" content="34r4d...">
     >```
     > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/facebook-7.png)
 
-8. en una nueva pestaña de tu navegador abre tu administrador de sitio en Bsale  y pégala en el componente _**metadata > certificación**_, si tu templates no tiene ese componente pégalo dentro del componente _**HEAD**_
+8. En una nueva pestaña de tu navegador abre tu administrador de sitio en Bsale  y 
+- Pega la meta etiqueta en el componente _**metadata > certificación**_, 
+- Si tu templates no tiene ese componente, pégalo dentro del componente _**HEAD**_
 
     > ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/facebook/facebook-8.png)
 
