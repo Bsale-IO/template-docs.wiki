@@ -1,10 +1,10 @@
 Para poder registrar eventos en google analytics UA (universal analytics) debes: 
 1. Tener una cuenta en [[ google analytics| Analytics GA4 crear cuenta ]]  
-2. Poner el código de tracking en la Configuración de la Tienda de Bsale, si es Universal analytics el codigo comenzará con `UA-`
+2. Poner el código de tracking en la Configuración de la Tienda de Bsale, si es Universal analytics el codigo comenzará con `G-`
    
    > ```js
    > //Ejemplo
-   > UA-12345678-9
+   > G-ABC01DEFG2
    > ```
 
 ## Eventos Enviados 
@@ -101,17 +101,17 @@ Se gatilla un cliente realiza una venta en el sitio web o se carga un url `/sear
 {
         event: 'begin_checkout',
         currency: "USD",     // Formato de moneda según la moneda configurada en la lista de precio asociada a tu tienda
-        value: 30,        // costo total de la venta 
+        value: 25,        // costo total de la venta 
         items:[{
-            id: 1234,                      // sku del producto 
-            name: "Camisa Negra Talla L",  // nombre del producto
+            item_id: 1234,                      // sku del producto 
+            item_name: "Camisa Negra Talla L",  // nombre del producto
             quantity: 2,                   // cantidad de unidades del producto
             price: 7.5                    // costo unitario del producto
           },{
-            id: 6658,                      // sku del producto 
-            name: "Pantalon Azul Talla 42",  // nombre del producto
+            item_id: 6658,                      // sku del producto 
+            item_name: "Pantalon Azul Talla 42",  // nombre del producto
             quantity: 1,                   // cantidad de unidades del producto
-            price: 15                    // costo unitario del producto
+            price: 10                    // costo unitario del producto
          }]
 
 }
@@ -125,8 +125,8 @@ Se gatilla cada ver que se carga una página de producto con url `/product/`
    {
       event: 'view_item',
         items: [{
-          id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M", //nombre del producto
+          item_id: 1234,                    //sku del producto
+          item_name: "Camisa Negra Talla M", //nombre del producto
           price: 1000                  //precio del producto
         }]
 
