@@ -17,6 +17,6 @@ Tag Manager*  | GTM-ABCD1E2 | ✅ Si
 - Agregar al carro
 - Eliminar del carro
 - Iniciar checkout
-- Compra 
+- [[Tracking Evento Compra | Compra]] 
 - Búsqueda
 - Ver Producto
