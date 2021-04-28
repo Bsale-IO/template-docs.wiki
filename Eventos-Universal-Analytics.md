@@ -48,7 +48,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
       event: 'add_to_cart',
         items: [{
           id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M, //nombre del producto
+          name: "Camisa Negra Talla M", //nombre del producto
           quantity: 1,                 //cantidad agregada
           price: 1000                  //precio del producto
         }]
@@ -68,10 +68,23 @@ Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de 
       event: 'remove_from_cart',
         items: [{
           id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M, //nombre del producto
+          name: "Camisa Negra Talla M", //nombre del producto
           quantity: 1,                 //cantidad agregada
           price: 1000                  //precio del producto
         }]
+
+    }
+```
+
+### 4. search (Búsqueda)
+
+Se gatilla un cliente realiza una venta en el sitio web o se carga un url `/search`
+
+
+```js
+   {
+      event: "search",
+      search_term: "busqueda" //palabra buscada
 
     }
 ```
