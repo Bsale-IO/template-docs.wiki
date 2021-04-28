@@ -1,3 +1,5 @@
+[[facebook pixel]]
+
 ## Nuevo componente 
 
 Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
