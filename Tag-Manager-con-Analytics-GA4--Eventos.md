@@ -94,8 +94,8 @@ Nombre del evento | purchase
 #### Parámetros del evento
 
 ##### ¡Importante! 
-- Cuando los valores van entre llaves (`{{valor}}`) significa que son una variable que debe ser creada en tag manager 
-- Para agregar una variable necesatas hacer clic en el icono que parece una pieza de lego 
+- Cuando los valores van entre llaves (`{{valor}}`) significa que son [variables](Tag-Manager-con-Analytics-GA4--Eventos#variables) que debe ser creada en tag manager 
+- Para agregar una variable necesitas hacer clic en el icono que parece una pieza de lego 
 
 Configuración activador | valor 
 ---|---
