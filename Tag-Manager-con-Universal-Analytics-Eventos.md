@@ -54,7 +54,7 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
           purchase:{
             actionField:{
                 id: id,     // ID de la transacción
-                revenue: 30 // costo total de la venta (incluye costo de despacho)
+                revenue: 30, // costo total de la venta (incluye costo de despacho)
                 shipping: 5 //costo de despacho
             },
             products:[
