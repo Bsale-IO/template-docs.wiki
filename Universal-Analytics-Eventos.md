@@ -1,5 +1,5 @@
 Para poder registrar eventos en google analytics UA (universal analytics) debes: 
-1. Tener una cuenta en google analytics 
+1. Tener una cuenta en [[ google analytics| Universal Analytics crear cuenta ]] 
 2. Configurar la cuenta para registrar eventos de comercio avanzado 
 3. Poner el código de tracking en la Configuración de la Tienda de Bsale, si es Universal analytics el codigo comenzará con `UA-`
    
