@@ -88,3 +88,43 @@ Se gatilla un cliente realiza una venta en el sitio web o se carga un url `/sear
 
     }
 ```
+
+### 5. begin_checkout (Iniciar proceso checkout)
+
+- Se registra al momento se hacer clic en el botón del carro con `data-bs="cart.checkout"`
+
+```js
+{
+        event: 'begin_checkout',
+        currency: "USD",     // Formato de moneda según la moneda configurada en la lista de precio asociada a tu tienda
+        value: 30,        // costo total de la venta 
+        items:[{
+            id: 1234,                      // sku del producto 
+            name: "Camisa Negra Talla L",  // nombre del producto
+            quantity: 2,                   // cantidad de unidades del producto
+            price: 7.5                    // costo unitario del producto
+          },{
+            id: 6658,                      // sku del producto 
+            name: "Pantalon Azul Talla 42",  // nombre del producto
+            quantity: 1,                   // cantidad de unidades del producto
+            price: 15                    // costo unitario del producto
+         }]
+
+}
+```
+
+### 6. view_item (Ver producto)
+
+Se gatilla cada ver que se carga una página de producto con url `/product/`
+
+```js
+   {
+      event: 'view_item',
+        items: [{
+          id: 1234,                    //sku del producto
+          name: "Camisa Negra Talla M", //nombre del producto
+          price: 1000                  //precio del producto
+        }]
+
+    }
+```
