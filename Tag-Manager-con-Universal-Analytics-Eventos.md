@@ -13,6 +13,32 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
 
 ## Configuración de Etiqueta Universal Analytics
 
+1. Crear una variable de Tipo Configuración de Google Analytics
+
+   > Configuración de variable | Valor 
+   > ---|---
+   > Nombre variable | `Mi Analytics`
+   > Tipo de variable | **Configuración de Google Analytics**
+   > ID de seguimiento | Tu id de google analytics Universal Analytics<br> **Debe comenzar con `UA-`**
+   > Dominio de la cookie | auto
+   > 
+   > - Más Ajustes 
+   >   - Comercio electrónico
+   >     - ☑️ Habilitar funciones de comercio electrónico mejorado
+   >        - ☑️ Usar capa de datos
+
+2. Crear una etiqueta tipo **Google Analytics: Universal Analytics**
+
+   > Configuración de la Etiqueta | Valor 
+   > ---|---
+   > Nombre de la etiqueta | Universal Analytics
+   > Tipo de etiqueta| **Google Analytics: Universal Analytics**
+   > Tipo de Seguimiento | Vista de página
+   > Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+   >
+   > ### Activación
+   > All Pages (Página Vista)
+
 
 ## Configuración de Eventos  
 
