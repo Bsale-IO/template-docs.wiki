@@ -97,7 +97,7 @@ Nombre del evento | purchase
 - Cuando los valores van entre llaves (`{{valor}}`) significa que son [variables](Tag-Manager-con-Analytics-GA4--Eventos#variables) que debe ser creada en tag manager 
 - Para agregar una variable necesitas hacer clic en el icono que parece una pieza de lego 
 
-Configuración activador | valor 
+Nombre del parámetro | valor 
 ---|---
 items | {{Ecommerce Items}} 
 transaction_id | {{Ecommerce Transaction ID}} 
@@ -116,61 +116,58 @@ Este activador de activa en | `Event` es igual a `purchase`
 
 
 
-## 2. addToCart (Agregar al carro)
+## 2. add_to_cart (Agregar al carro)
 
 Se gatilla cada vez que un cliente agrega un producto al carro de compra 
-- Al hacer click en un boton de "agregar al carro" con `data-bs="card.add"` o `data-bs="card.add.collection"`
+- Al hacer click en un botón de "agregar al carro" con `data-bs="card.add"` o `data-bs="card.add.collection"`
 - Al hacer click dentro del carro en un botón de aumentar cantidad del producto con `data-bs="cart.quantity.plus"`
 - Cuando cambia la cantidad de un producto de forma positiva (+1) en un input con `data-bs="cart.quantity"`
 
 ```js
    {
-      event: 'addToCart',
+      event: 'add_to_cart',
       ecommerce:{
-        currencyCode: "USD", //Formato de moneda según la moneda configurada en la lista de precio
-        add: {
-          products: [{
-            id: 1234,                    //sku del producto
-            name: "Camisa Negra Talla M", //nombre del producto
-            quantity: 1,                 //cantidad agregada
-            price: 1000                  //precio del producto
+          items: [{
+            item_id: 1234,                     // sku del producto
+            item_name: "Camisa Negra Talla M", // nombre del producto
+            quantity: 1,                       // cantidad agregada
+            price: 1000                        // precio del producto
           }]
-        }
+        
       }
     }
 ```
 
-### Configuración addToCart
+### Configuración add_to_cart
 
 Crea una nueva etiqueta 
 
 Configuración de la Etiqueta | Valor 
 ---|---
 Nombre de la etiqueta | Agregar al carro
-Tipo de etiqueta| **Google Analytics: Universal Analytics**
-Tipo de Seguimiento | Evento
+Tipo de etiqueta | **Google Analytics: evento de GA4**
+Nombre del evento | add_to_cart
 
-#### Parámetros de Seguimiento
+#### Parámetros del evento
 
-Configuración | valor
+##### ¡Importante! 
+- Cuando los valores van entre llaves (`{{valor}}`) significa que son [variables](Tag-Manager-con-Analytics-GA4--Eventos#variables) que debe ser creada en tag manager 
+- Para agregar una variable necesitas hacer clic en el icono que parece una pieza de lego 
+
+Nombre del parámetro | valor 
 ---|---
-Categoría | Ecommerce
-Acción | Add to Cart
-Etiqueta | Selecciona tu variable `Mi Analytics` 
-Valor |
-Hit sin interacción | Falso
-Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+items | {{Ecommerce Items}} 
 
 #### Activación
 
 Configuración | valor
 ---|---
 Tipo de activador | Evento personalizado
-Nombre del Evento | addToCart
-Este activador de activa en | `Event` es igual a `addToCart`
+Nombre del Evento | add_to_cart
+Este activador de activa en | `Event` es igual a `add_to_cart`
 
 
-## 3. removeFromCart (Eliminar del carro)
+## 3. remove_from_cart (Eliminar del carro)
 
 Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
 - Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
@@ -179,46 +176,43 @@ Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de 
 
 ```js
    {
-      event: 'addToCart',
+      event: 'remove_from_cart',
       ecommerce:{
-        currencyCode: "USD", //Formato de moneda según la moneda configurada en la lista de precio
-        remove: {
-          products: [{
-            id: 1234,                    //sku del producto
-            name: "Camisa Negra Talla M", //nombre del producto
-            quantity: 1,                 //cantidad agregada
-            price: 1000                  //precio del producto
+          items: [{
+            item_id: 1234,                     // sku del producto
+            item_name: "Camisa Negra Talla M", // nombre del producto
+            quantity: 1,                       // cantidad agregada
+            price: 1000                        // precio del producto
           }]
-        }
+        
       }
     }
 ```
 
-### Configuración removeFromCart
+### Configuración add_to_cart
 
 Crea una nueva etiqueta 
 
 Configuración de la Etiqueta | Valor 
 ---|---
-Nombre de la etiqueta | Eliminar del Carro
-Tipo de etiqueta| **Google Analytics: Universal Analytics**
-Tipo de Seguimiento | Evento
+Nombre de la etiqueta | Eliminar del carro
+Tipo de etiqueta | **Google Analytics: evento de GA4**
+Nombre del evento | remove_from_cart
 
-#### Parámetros de Seguimiento
+#### Parámetros del evento
 
-Configuración | valor
+##### ¡Importante! 
+- Cuando los valores van entre llaves (`{{valor}}`) significa que son [variables](Tag-Manager-con-Analytics-GA4--Eventos#variables) que debe ser creada en tag manager 
+- Para agregar una variable necesitas hacer clic en el icono que parece una pieza de lego 
+
+Nombre del parámetro | valor 
 ---|---
-Categoría | Ecommerce
-Acción | Remove from Cart
-Etiqueta | Selecciona tu variable `Mi Analytics` 
-Valor |
-Hit sin interacción | Falso
-Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+items | {{Ecommerce Items}} 
 
 #### Activación
 
 Configuración | valor
 ---|---
 Tipo de activador | Evento personalizado
-Nombre del Evento | removeFromCart
-Este activador de activa en | `Event` es igual a `removeFromCart`
+Nombre del Evento | remove_from_cart
+Este activador de activa en | `Event` es igual a `remove_from_cart`
