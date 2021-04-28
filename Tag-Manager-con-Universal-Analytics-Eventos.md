@@ -11,7 +11,7 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
 5. Configurar la etiqueta de Universal Analytics en Tag Manager
 6. Configurar cada eventos dentro de Tag Manager 
 
-## Configuración de Etiqueta Universal Analytics
+# Configuración de Etiqueta Universal Analytics
 
 1. Crear una variable de Tipo Configuración de Google Analytics
 
@@ -40,9 +40,9 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
    > All Pages (Página Vista)
 
 
-## Configuración de Eventos  
+# Configuración de Eventos  
 
-### 1. Purchase (Venta)
+## 1. Purchase (Venta)
 
 - Se registra cada vez que un cliente finaliza un proceso de compra, cuando se carga una url `/checkout/success/`
 - No se diferencia entre ventas por pagar (transferencias) y ventas pagadas
@@ -75,7 +75,7 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
 
 }
 ```
-#### Configuración Purchase
+### Configuración Purchase
 
 Crea una nueva etiqueta 
 
@@ -86,7 +86,7 @@ Tipo de etiqueta| **Google Analytics: Universal Analytics**
 Tipo de Seguimiento | Vista de página
 Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
 
-##### Activación
+#### Activación
 
 Configuración activador | valor
 ---|---
@@ -96,7 +96,7 @@ Este activador de activa en | `Event` es igual a `purchase`
 
 
 
-### 2. addToCart (Agregar al carro)
+## 2. addToCart (Agregar al carro)
 
 Se gatilla cada vez que un cliente agrega un producto al carro de compra 
 - Al hacer click en un boton de "agregar al carro" con `data-bs="card.add"` o `data-bs="card.add.collection"`
@@ -120,7 +120,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
     }
 ```
 
-#### Configuración addToCart
+### Configuración addToCart
 
 Crea una nueva etiqueta 
 
@@ -130,7 +130,7 @@ Nombre de la etiqueta | Venta
 Tipo de etiqueta| **Google Analytics: Universal Analytics**
 Tipo de Seguimiento | Evento
 
-##### Parámetros de Seguimiento
+#### Parámetros de Seguimiento
 
 Configuración | valor
 ---|---
@@ -141,7 +141,7 @@ Valor |
 Hit sin interacción | Falso
 Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
 
-##### Activación
+#### Activación
 
 Configuración | valor
 ---|---
