@@ -1,20 +1,23 @@
-Los templates están diseñados para hacer seguimiento de eventos de Facebook Pixel, Analytics y Tag Manager 
+Los templates están diseñados para hacer seguimiento de eventos en 
+- [[Facebook Pixel]]
+- [[Analytics]]
+- [[Tag Manager]] 
 
 ## Configuración 
 
 Debes ingresar el ID de seguimiento en la configuración de tu tienda
 
-## Analytics
+## Eventos Analytics
 
-1. [[Universal Analytics | Universal Analytics Eventos ]]
-2. [[Analytics GA4| Analytics GA4 Eventos ]] `nuevo`
+1. [[Universal Analytics Eventos ]]
+2. [[ Analytics GA4 Eventos ]] `nuevo`
 
-## Tag Manager
+## Eventos Tag Manager
 
-1. [[Universal Analytics | Tag Manager con Universal Analytics Eventos ]]
-2. [[Analytics GA4 | Tag Manager con Analytics GA4  Eventos ]] `nuevo`
+1. [[Tag Manager con Universal Analytics Eventos ]]
+2. [[Tag Manager con Analytics GA4  Eventos ]] `nuevo`
 
-## Facebook
+## Eventos Facebook
 
-1. [[ Facebook | Facebook Pixel Eventos ]]
+1. [[Facebook Pixel Eventos ]]
 
