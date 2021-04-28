@@ -97,11 +97,11 @@ Nombre del evento | purchase
 - Cuando los valores van entre llaves (`{{valor}}`) significa que son una variable que debe ser creada en tag manager 
 - Para agregar una variable necesatas hacer clic en el icono que parece una pieza de lego 
 
-Configuración activador | valor | Tipo de variable 
+Configuración activador | valor 
 ---|---
-items | {{Ecommerce Items}}
-transaction_id | {{Ecommerce Transaction ID}}
-value | {{Ecommerce Value}}
+items | {{Ecommerce Items}} 
+transaction_id | {{Ecommerce Transaction ID}} 
+value | {{Ecommerce Value}} 
 transaction_id | {{Ecommerce Items}}
 shipping | {{Ecommerce Items}}
 
