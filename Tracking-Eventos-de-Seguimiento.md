@@ -15,7 +15,7 @@ Debes ingresar el ID de seguimiento en la configuración de tu tienda
 ## Eventos Tag Manager
 
 1. [[Tag Manager con Universal Analytics Eventos ]]
-2. [[Tag Manager con Analytics GA4  Eventos ]] `nuevo`
+2. [[Tag Manager con Analytics GA4 Eventos ]] `nuevo`
 
 ## Eventos Facebook
 
