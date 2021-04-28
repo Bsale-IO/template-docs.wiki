@@ -126,7 +126,7 @@ Crea una nueva etiqueta
 
 Configuración de la Etiqueta | Valor 
 ---|---
-Nombre de la etiqueta | Venta
+Nombre de la etiqueta | Agregar al carro
 Tipo de etiqueta| **Google Analytics: Universal Analytics**
 Tipo de Seguimiento | Evento
 
@@ -150,7 +150,7 @@ Nombre del Evento | addToCart
 Este activador de activa en | `Event` es igual a `addToCart`
 
 
-### 3. remove_from_cart (Eliminar del carro)
+## 3. removeFromCart (Eliminar del carro)
 
 Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
 - Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
@@ -159,16 +159,49 @@ Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de 
 
 ```js
    {
-      event: 'remove_from_cart',
-        items: [{
-          id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M", //nombre del producto
-          quantity: 1,                 //cantidad agregada
-          price: 1000                  //precio del producto
-        }]
-
+      event: 'addToCart',
+      ecommerce:{
+        currencyCode: "USD", //Formato de moneda según la moneda configurada en la lista de precio
+        remove: {
+          products: [{
+            id: 1234,                    //sku del producto
+            name: "Camisa Negra Talla M", //nombre del producto
+            quantity: 1,                 //cantidad agregada
+            price: 1000                  //precio del producto
+          }]
+        }
+      }
     }
 ```
+
+### Configuración removeFromCart
+
+Crea una nueva etiqueta 
+
+Configuración de la Etiqueta | Valor 
+---|---
+Nombre de la etiqueta | Eliminar del Carro
+Tipo de etiqueta| **Google Analytics: Universal Analytics**
+Tipo de Seguimiento | Evento
+
+#### Parámetros de Seguimiento
+
+Configuración | valor
+---|---
+Categoría | Ecommerce
+Acción | Remove from Cart
+Etiqueta | Selecciona tu variable `Mi Analytics` 
+Valor |
+Hit sin interacción | Falso
+Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+
+#### Activación
+
+Configuración | valor
+---|---
+Tipo de activador | Evento personalizado
+Nombre del Evento | removeFromCart
+Este activador de activa en | `Event` es igual a `removeFromCart`
 
 ### 4. search (Búsqueda)
 
