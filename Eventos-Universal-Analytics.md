@@ -56,7 +56,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
     }
 ```
 
-### 3. remove_from_cart (Agregar al carro)
+### 3. remove_from_cart (Eliminar del carro)
 
 Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
 - Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
