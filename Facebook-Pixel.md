@@ -1,43 +1,19 @@
 <sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Facebook Pixel</sup></sub>
 
-> # ¡Importante!
-> ### _Plugin de navegador como <ins>adblock</ins> o similares realizan un bloqueo de la librería de Facebook pixel_
+## iOS14 
+Con la nueva versión de iOS para dispositivos móviles apple vino una actualización de sus políticas de privacidad lo que dificulta el registro de eventos, para solucionar esto Facebook creo una nueva configuración de eventos llamada "[[Medición de eventos agrupados | Facebook pixel Medición de eventos agrupados]]"
 
 ## Creación 
 
-- Para crear un facebook pixel debes ingresar al [administrador de eventos de facebook](https://www.facebook.com/events_manager2/)
+- Para crear un Facebook Pixel debes ingresar al [administrador de eventos de facebook](https://www.facebook.com/events_manager2/)
 
-## iOS14 
-Con la nueva versión de iOS para dispositivos moviles apple vino una actualización de sus políticas de privacidad lo que dificulta el registro de eventos, para solucionar esto facebook creo una nueva configuración de eventos llamada "[[Medición de eventos agrupados | Facebook pixel Medición de eventos agrupados]]"
+## Componente 
 
-## Componente
+[[Facebook Pixel Componente]]
 
-Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
-> Se necesita template versión 4 o superior
+## Eventos
 
-``` django
-{% if site.facebook_pixel_id.size > 0 %}
-<script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '{{ site.facebook_pixel_id }}');
-  fbq('track', 'PageView');
-  window.INIT.config.pixel = true;
-</script>
-<noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id={{ site.facebook_pixel_id }}&ev=PageView&noscript=1"
-/></noscript>
-{% endif %}
-```
+[[ Facebook Pixel Eventos ]]
 
-Luego insertarlo en [[Componente HEAD]]
 
-```html
-{{ 'facebook_pixel' | get_component }}
-```
+
