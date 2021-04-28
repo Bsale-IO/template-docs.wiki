@@ -50,23 +50,51 @@ Para poder registrar eventos en google analytics UA (universal analytics) desde 
 ```js
 {
         event: 'purchase',
-        transaction_id: id,  // ID de la transacción
-        currency: "USD",     // Formato de moneda según la moneda configurada en la lista de precio asociada a tu tienda
-        value: 30,        // costo total de la venta 
-        items:[{
-            id: 1234,                      // sku del producto 
-            name: "Camisa Negra Talla L",  // nombre del producto
-            quantity: 2,                   // cantidad de unidades del producto
-            price: 7.5                    // costo unitario del producto
-          },{
-            id: 6658,                      // sku del producto 
-            name: "Pantalon Azul Talla 42",  // nombre del producto
-            quantity: 1,                   // cantidad de unidades del producto
-            price: 15                    // costo unitario del producto
-         }]
+        ecommerce:{
+          purchase:{
+            actionField:{
+                id: id,     // ID de la transacción
+                revenue: 30 // costo total de la venta (incluye costo de despacho)
+                shipping: 5 //costo de despacho
+            },
+            products:[
+              {
+                id: 1234,                      // sku del producto 
+                name: "Camisa Negra Talla L",  // nombre del producto
+                quantity: 2,                   // cantidad de unidades del producto
+                price: 7.5                    // costo unitario del producto
+              },{
+                id: 6658,                      // sku del producto 
+                name: "Pantalon Azul Talla 42",  // nombre del producto
+                quantity: 1,                   // cantidad de unidades del producto
+                price: 10                    // costo unitario del producto
+              }
+            ]
+          }
+        }
 
 }
 ```
+#### Configuración Purchase
+
+Crea una nueva etiqueta 
+
+Configuración de la Etiqueta | Valor 
+---|---
+Nombre de la etiqueta | Venta
+Tipo de etiqueta| **Google Analytics: Universal Analytics**
+Tipo de Seguimiento | Vista de página
+Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+
+##### Activación
+
+Configuración activador | valor
+---|---
+Tipo de activador | Evento personalizado
+Nombre del Evento | Purchase
+Este activador de activa en | `Event` es igual a `purchase`
+
+
 
 ### 2. add_to_cart (Agregar al carro)
 
