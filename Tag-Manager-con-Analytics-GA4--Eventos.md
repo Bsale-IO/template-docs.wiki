@@ -39,7 +39,7 @@ debug_mode | true
 
 Para leer la capa de datos (dataLayer) en GA4 es necesario generar una seria de variables que luego serán consumidas en los eventos 
 
-Nombre |Tipo de variable | Nombre de variable en capa de datos | versión de la capa de datos
+Nombre |Tipo de variable | Nombre de variable <br> en capa de datos | versión de la capa de datos
 ---|---|---|---
 Ecommerce Items | Variable de capa de datos | ecommerce.items | versión 2
 Ecommerce Currancy | Variable de capa de datos | ecommerce.currancy | Versión 2
@@ -94,7 +94,8 @@ Nombre del evento | purchase
 #### Parámetros del evento
 
 ##### ¡Importante! 
-Cuando los valores van entre llaves (`{{valor}}`) significa que son una variable que debe ser creada en tag manager 
+- Cuando los valores van entre llaves (`{{valor}}`) significa que son una variable que debe ser creada en tag manager 
+- Para agregar una variable necesatas hacer clic en el icono que parece una pieza de lego 
 
 Configuración activador | valor | Tipo de variable 
 ---|---
@@ -103,6 +104,14 @@ transaction_id | {{Ecommerce Transaction ID}}
 value | {{Ecommerce Value}}
 transaction_id | {{Ecommerce Items}}
 shipping | {{Ecommerce Items}}
+
+### Activación
+
+Configuración | valor
+---|---
+Tipo de activador | Evento personalizado
+Nombre del Evento | purchase
+Este activador de activa en | `Event` es igual a `purchase`
 
 
 
