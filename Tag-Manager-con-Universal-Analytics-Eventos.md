@@ -96,7 +96,7 @@ Este activador de activa en | `Event` es igual a `purchase`
 
 
 
-### 2. add_to_cart (Agregar al carro)
+### 2. addToCart (Agregar al carro)
 
 Se gatilla cada vez que un cliente agrega un producto al carro de compra 
 - Al hacer click en un boton de "agregar al carro" con `data-bs="card.add"` o `data-bs="card.add.collection"`
@@ -105,16 +105,50 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
 
 ```js
    {
-      event: 'add_to_cart',
-        items: [{
-          id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M", //nombre del producto
-          quantity: 1,                 //cantidad agregada
-          price: 1000                  //precio del producto
-        }]
-
+      event: 'addToCart',
+      ecommerce:{
+        currencyCode: "USD", //Formato de moneda según la moneda configurada en la lista de precio
+        add: {
+          products: [{
+            id: 1234,                    //sku del producto
+            name: "Camisa Negra Talla M", //nombre del producto
+            quantity: 1,                 //cantidad agregada
+            price: 1000                  //precio del producto
+          }]
+        }
+      }
     }
 ```
+
+#### Configuración addToCart
+
+Crea una nueva etiqueta 
+
+Configuración de la Etiqueta | Valor 
+---|---
+Nombre de la etiqueta | Venta
+Tipo de etiqueta| **Google Analytics: Universal Analytics**
+Tipo de Seguimiento | Evento
+
+##### Parámetros de Seguimiento
+
+Configuración | valor
+---|---
+Categoría | Ecommerce
+Acción | Add to Cart
+Etiqueta | Selecciona tu variable `Mi Analytics` 
+Valor |
+Hit sin interacción | Falso
+Configuración de Google Analytics | Selecciona tu variable `Mi Analytics` 
+
+##### Activación
+
+Configuración | valor
+---|---
+Tipo de activador | Evento personalizado
+Nombre del Evento | addToCart
+Este activador de activa en | `Event` es igual a `addToCart`
+
 
 ### 3. remove_from_cart (Eliminar del carro)
 
