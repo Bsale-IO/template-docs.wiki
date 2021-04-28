@@ -16,5 +16,5 @@ Debes ingresar el ID de seguimiento en la configuración de tu tienda
 
 ## Facebook
 
-1. [[ Facebook | Eventos Facebook Pixel]]
+1. [[ Facebook | Facebook Pixel Eventos ]]
 
