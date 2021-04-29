@@ -1,4 +1,4 @@
-<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Filtros Bsale Liquid]] > Filtros de Texto</sup></sub>
+<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Liquid Bsale Filtros]] > Filtros de Texto</sup></sub>
 
 * [Letra Capital](#Letra-Capital)
 * [Minúsculas](#Minúsculas)
