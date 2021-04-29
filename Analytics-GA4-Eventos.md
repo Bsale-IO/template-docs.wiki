@@ -1,3 +1,5 @@
+> ### Habilitado desde la versión 5.5 de Bsale
+
 Para poder registrar eventos en google analytics UA (universal analytics) debes: 
 1. Tener una cuenta en [[ google analytics| Analytics GA4 crear cuenta ]]  
 2. Poner el código de tracking en la Configuración de la Tienda de Bsale, si es Universal analytics el codigo comenzará con `G-`
