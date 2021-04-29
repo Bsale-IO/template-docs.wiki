@@ -38,5 +38,41 @@ El filtro de fecha en liquid emplea como base a los formatos de fecha de ruby
 ```js
  20/05/2018 13:06
 ```
+## Comparar Fechas 
+
+Promoción debe ser visible desde
+2 de marzo al 9 de marzo 
+
+
+```django
+{% assign hoy = "today" | date: "%s" }}
+<!-- formato de fecha yy/mm/dd -->
+{% assign fecha_inicio = "21/03/02" | date: "%s" %}
+{% assign fecha_inicio = " 21/03/10" | date: "%s" %}
+
+
+{% if fecha_inicio < hoy and hoy < fecha_termino %}
+<!--
+  entrará al si la fecha de hoy es
+  MAYOR a fecha_inicio
+  MENOR a fecha_termino
+
+-->
+{% endif %}
+```
+
+ fecha_inicio | fecha_termino | hoy | entra 
+:---:|:---:|:---:|:---:
+ 21/03/02 | 21/03/10 | 21/02/15 | :x:
+ 21/03/02 | 21/03/10 | 21/03/01 | ✔️ 
+ 21/03/02 | 21/03/10 | 21/03/06 | ✔️
+ 21/03/02 | 21/03/10 | 21/03/10 | :x:
+ 21/03/02 | 21/03/10 | 21/03/13 | :x:
+
+#### Marzo
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+|:x:|✔️|✔️|✔️|✔️|✔️|✔️|✔️|✔️|:x:|:x:|:x:|:x:|
 
 
