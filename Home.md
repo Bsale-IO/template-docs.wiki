@@ -21,10 +21,10 @@ Los componentes son estructuras `html` que construyen las diferentes partes de u
 
 Para más información ver [[ Componente ]]
 
-## 3. [[Variables]]
+## 3. [[Variables | Liquid Bsale Variables]]
 Las variables te permiten acceder a la información de tus productos y configuraciones para que sea más fácil construir tu template
 
-Para más información ver [[Variables]]
+Para más información ver [[Variables | Liquid Bsale Variables]]
 
 ## 4. [[Archivos]]
 
