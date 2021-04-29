@@ -1,5 +1,5 @@
 * [[ Inicio | Home ]]
-* [[ Variables ]]
+* [[ Variables | Bsale Liquid Variables ]]
 * [[ Componentes | Componente ]]
 * [[ Plantillas ]]
 * [[ Funciones ]]
