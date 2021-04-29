@@ -11,7 +11,7 @@ Resultado
 hola mundo
 ```
 
-Para más información revisa [[Bsale Liquid Cómo usar Variables]]
+Para más información revisa [[Bsale Liquid Variables]]
 ## Filtros
 
 Existen muchos filtros de liquid que te permite personalizar el resultado de la variable todos estos filtros se aplican con un slach o barra vertical `|` seguido del nombre del filtro.
