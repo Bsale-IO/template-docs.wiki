@@ -8,6 +8,8 @@ Para poder registrar eventos en google analytics UA (universal analytics) debes:
    > 328251541884150
    > ```
 
+4. Para poder registrar eventos desde _**dispositivos iOS 14**_ necesitas configurar [[Eventos Agrupados | Facebook Pixel Eventos Agrupados]]
+
 ## Eventos Enviados 
 
 ### 1. Purchase (Venta)
