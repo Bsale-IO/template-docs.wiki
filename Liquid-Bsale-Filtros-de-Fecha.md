@@ -41,8 +41,10 @@ El filtro de fecha en liquid emplea como base a los formatos de fecha de ruby
 ## Comparar Fechas 
 
 Promoción debe ser visible desde
-2 de marzo al 9 de marzo 
 
+- 2 de marzo al 9 de marzo 
+- Fecha de inicio de promoción 2 de marzo 
+- fecha de termino de promoción 10 de marzo, ¿por que el 10 y no el 9? porque la promoción dejara de funcionar cuando sean las 00:00 del 10 marzo
 
 ```django
 {% assign hoy = "today" | date: "%s" }}
