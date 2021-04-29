@@ -1,4 +1,4 @@
-<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Filtros Bsale Liquid]] > Filtros de Stock</sup></sub>
+<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Liquid Bsale Filtros]] > Filtros de Stock</sup></sub>
 
 Dentro de las plantillas de `Colección`, `Marca`,`Búsqueda` y `Producto` es posible obtener el stock de un producto. Para esto es necesario emplear un filtro get_stock
 
@@ -9,7 +9,7 @@ Dentro de las plantillas de `Colección`, `Marca`,`Búsqueda` y `Producto` es po
 ```
 
 ## Stock de la Variante
-Sólo puede ser obtenida desde el plantilla el [[producto | Plantilla Producto]], para obtener esta variable es necesario consultar por cada variable utilizando en [[arreglo for]] y [[definir una nueva variable | Variables#definir-una-nueva-variable]] llamada `variant_stock`.
+Sólo puede ser obtenida desde el plantilla el [[producto | Plantilla Producto]], para obtener esta variable es necesario consultar por cada variable utilizando en [[arreglo for | Liquid-Bsale-Estructuras-Lógicas#loop-for]] y [[definir una nueva variable | Liquid-Bsale-Cómo-usar-Variables#definir-una-nueva-variable]] llamada `variant_stock`.
 
 ```js
 // variante 1 = 20, variante 2 = 7 
