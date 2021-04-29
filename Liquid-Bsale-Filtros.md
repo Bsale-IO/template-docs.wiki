@@ -8,8 +8,8 @@ Existen muchos filtros de liquid que te permite personalizar el resultado de la 
 
 En Bsale puedes encontrar los siguientes filtros:
 * [[ Filtros Matemáticos | Liquid Bsale Filtros Matemáticos ]]
-* [[Filtros de Texto]]
-* [[Filtros de enlaces e Imágenes]]
-* [[Filtros monetarios]]
-* [[Filtros de stock]]
-* [[Filtros de Fecha]]
+* [[Filtros de Texto |Liquid Bsale Filtros de Texto]]
+* [[Filtros de enlaces e Imágenes | Liquid Bsale Filtros de enlaces e Imágenes]]
+* [[Filtros monetarios | Liquid Bsale Filtros monetarios]]
+* [[Filtros de stock | Liquid Bsale Filtros de stock]]
+* [[Filtros de Fecha | Liquid Bsale Filtros de Fecha]]
