@@ -3,12 +3,12 @@
 Dentro de liquid puedes emplear estructuras lógicas para dar dinamismo a tu template. 
 
 ### Menú
-* [Operadores Lógicos](Estructuras-Lógicas#operadores-lógicos)
-* [IF](Estructuras-Lógicas#secuencia-lógica-if)
-* [UNLESS](Estructuras-Lógicas#secuencia-lógica-unless)
-* [ELSE](Estructuras-Lógicas#else)
-* [ELSIF](Estructuras-Lógicas#elsif-compuestos-if-compuestos)
-* [FOR](Estructuras-Lógicas#loop-for)
+* [Operadores Lógicos](Liquid-Bsale-Estructuras-Lógicas#operadores-lógicos)
+* [IF](Liquid-Bsale-Estructuras-Lógicas#secuencia-lógica-if)
+* [UNLESS](Liquid-Bsale-Estructuras-Lógicas#secuencia-lógica-unless)
+* [ELSE](Liquid-Bsale-Estructuras-Lógicas#else)
+* [ELSIF](Liquid-Bsale-Estructuras-Lógicas#elsif-compuestos-if-compuestos)
+* [FOR](Liquid-Bsale-Estructuras-Lógicas#loop-for)
 
 ## Operadores Lógicos
 
