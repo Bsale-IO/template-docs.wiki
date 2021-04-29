@@ -1,3 +1,5 @@
+> ### Habilitado desde la versión 5.5 de Bsale
+
 Para poder registrar eventos en google analytics 4 (GA4) desde Tag Manager  debes: 
 1. Tener una cuenta en [[ google analytics| Analytics GA4 crear cuenta ]] 
 2. Tener una cuenta en Tag Manager  
