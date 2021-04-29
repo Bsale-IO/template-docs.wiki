@@ -64,7 +64,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
 
 ### 3. RemoveFromCart (Eliminar del carro)
 
-En Facebook no existe el evento remove from cart (eliminar del carro), por lo que este evento se envía cómo un evento personalizado 
+> En Facebook no existe el evento RemoveFromCart (eliminar del carro), por lo que este evento se envía cómo un evento personalizado. 
 
 Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
 - Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
@@ -92,48 +92,53 @@ Se gatilla un cliente realiza una venta en el sitio web o se carga un url `/sear
 
 ```js
    {
-      event: "search",
-      search_term: "busqueda" //palabra buscada
+      event: "Search",
+      search_string: "búsqueda" //palabra buscada
 
     }
 ```
 
-### 5. begin_checkout (Iniciar proceso checkout)
+### 5. InitiateCheckout (Iniciar proceso checkout)
 
 - Se registra al momento se hacer clic en el botón del carro con `data-bs="cart.checkout"`
 
 ```js
 {
-        event: 'begin_checkout',
-        currency: "USD",     // Formato de moneda según la moneda configurada en la lista de precio asociada a tu tienda
-        value: 30,        // costo total de la venta 
-        items:[{
-            id: 1234,                      // sku del producto 
-            name: "Camisa Negra Talla L",  // nombre del producto
-            quantity: 2,                   // cantidad de unidades del producto
-            price: 7.5                    // costo unitario del producto
+        event: 'InitiateCheckout',
+        data:{
+          currency: "USD",             // Formato de moneda según la moneda configurada en la lista de precio
+          value: 30,                   // costo total de la venta 
+          content_ids: ["1234","6658"] // sku de los productos
+          content_type: "product_group"
+          contents:[{
+            id: 1234,                  // sku del producto 
+            quantity: 2,               // cantidad de unidades del producto
+            price: 7.5                 // costo unitario del producto
           },{
-            id: 6658,                      // sku del producto 
-            name: "Pantalon Azul Talla 42",  // nombre del producto
-            quantity: 1,                   // cantidad de unidades del producto
-            price: 15                    // costo unitario del producto
+            id: 6658,                  // sku del producto 
+            quantity: 1,               // cantidad de unidades del producto
+            price: 15                  // costo unitario del producto
          }]
 
 }
 ```
 
-### 6. view_item (Ver producto)
+### 6. ViewContent (Ver producto)
 
 Se gatilla cada ver que se carga una página de producto con url `/product/`
 
 ```js
    {
-      event: 'view_item',
-        items: [{
-          id: 1234,                    //sku del producto
-          name: "Camisa Negra Talla M", //nombre del producto
-          price: 1000                  //precio del producto
-        }]
-
+      event: 'ViewContent',
+      data:{
+         content_ids: ["1234"],
+         content_type: "product",
+         content_name: "Camisa Negra Talla M",
+         contents: [{
+            id: 1234,            // sku del producto
+            quiantity: 1,        // cantidad del producto
+            item_price: 1000     // precio del producto
+         }]
+       }
     }
 ```
