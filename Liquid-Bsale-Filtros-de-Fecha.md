@@ -1,4 +1,4 @@
-<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtro | Filtros Bsale Liquid ]] > Filtros de Fecha</sup></sub>
+<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtro | Liquid Bsale Filtros ]] > Filtros de Fecha</sup></sub>
 
 El filtro de fecha en liquid emplea como base a los formatos de fecha de ruby
 ```css
