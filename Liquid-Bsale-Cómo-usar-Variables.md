@@ -3,7 +3,6 @@
 * [Definir una nueva Variable](Liquid-Bsale-Cómo-usar-Variables#definir-una-nueva-variable)
 * [Capturar una nueva Variable](Liquid-Bsale-Cómo-usar-Variables#capturar-una-nueva-variable)
 * [Arreglos y Objetos](Liquid-Bsale-Cómo-usar-Variables#arreglos-y-objetos)
-* [Tipos de variables, arreglos y Objetos en Bsale](Liquid-Bsale-Cómo-usar-Variables#tipos-de-variables-arreglos-y-objetos-en-bsale)
 
 ## Tipos de Variables
 | Tipo | Descripción |
