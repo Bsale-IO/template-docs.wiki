@@ -1,9 +1,9 @@
 
-* [Tipos de Variables](Variables#tipos-de-variables)
-* [Definir una nueva Variable](Variables#definir-una-nueva-variable)
-* [Capturar una nueva Variable](Variables#capturar-una-nueva-variable)
-* [Arreglos y Objetos](Variables#arreglos-y-objetos)
-* [Tipos de variables, arreglos y Objetos en Bsale](Variables#tipos-de-variables-arreglos-y-objetos-en-bsale)
+* [Tipos de Variables](Liquid-Bsale-Variables#tipos-de-variables)
+* [Definir una nueva Variable](Liquid-Bsale-Variables#definir-una-nueva-variable)
+* [Capturar una nueva Variable](Liquid-Bsale-Variables#capturar-una-nueva-variable)
+* [Arreglos y Objetos](Liquid-Bsale-Variables#arreglos-y-objetos)
+* [Tipos de variables, arreglos y Objetos en Bsale](Liquid-Bsale-Variables#tipos-de-variables-arreglos-y-objetos-en-bsale)
 
 ## Tipos de Variables
 | Tipo | Descripción |
