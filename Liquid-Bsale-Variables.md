@@ -1,8 +1,8 @@
 ### Información Básica 
 
 * [[Liquid Bsale]]
-* [[¿Cómo usar Variables? | Cómo usar Variables]]
-* [[ Filtros | Filtros Bsale Liquid]]
+* [[¿Cómo usar Variables? | Liquid Bsale Cómo usar Variables]]
+* [[ Filtros | Liquid Bsale Filtros]]
 
 ### Variables según Tipo
 
