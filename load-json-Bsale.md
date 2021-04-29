@@ -1,6 +1,6 @@
 Los componente Load fueron agregados para cargar información en una variable global `Bsale` que puede ser consultada desde cualquier página en los template 4.0.0.
 
-* [[Acceder a JSON Bsale]]
+* [[Acceder a JSON Bsale | JSON Bsale]]
 
 ### Tipos de componente load
 
