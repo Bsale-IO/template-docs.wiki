@@ -18,7 +18,6 @@ Llamar con `get_brands` de esta forma
 > 1. para qué una marca aparezca en la lista necesita que exista al menos un producto de dicha marca en el ecommerce 
 
 # Componente 
-## template nuevos
 
 **Usa [Slick Slider ](https://kenwheeler.github.io/slick/#settings)**
 
