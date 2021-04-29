@@ -1,4 +1,4 @@
-<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Bsale Liquid Filtros]] > Filtros Matemáticos</sup></sub>
+<sub><sup>[[Home]] > [[Liquid Bsale]] > [[Filtros | Liquid Bsale Filtros]] > Filtros Matemáticos</sup></sub>
 
 Son aplicables siempre que la variable retorne un número, por ejemplo:
 ```js
