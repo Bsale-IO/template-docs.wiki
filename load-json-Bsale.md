@@ -48,7 +48,10 @@ El componente **load head** debe ir dentro del componente `head` mediante
 ```
 ## load head para Bsale 5.5
 
-El componente **load head** debe ir dentro del componente `head` mediante 
+⚠ Es necesario tener [Bsale 5.5 ](Bsale-Versión#55-beta)
+
+
+El componente **load head** debe ir dentro del [[componente head]] mediante 
 ```js
 {{"load head" | get_component}}
 ```
