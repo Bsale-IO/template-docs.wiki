@@ -43,6 +43,7 @@ Este componente debe ir al final del [[Componente HEAD]]
 
 | variable | significado | 
 |---|---|
+| `{{Google_Conversion_Tracking_ID_and_Label}}` | Id de tracking de promoción <br> Ejemplo `AW-123456789/7qiwCOf0lHgQvYDv2QM` | 
 | `{{checkout.total}}` | Precio total de la compra |
 | `{{site.currency.isoCode}}` | Formato de la Moneda según Lista de precio (CLP, PEN, USD, etc..) | 
 | `{{checkout.id}}` | ID de la compra, mismo ID que aparece en la pantalla de pedidos | 
