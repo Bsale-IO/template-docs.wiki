@@ -8,6 +8,7 @@ Bootstrap | 4.5 | js | `{{ bootstrap4_js }}`
 jQuery    | 3 | js | `{{ jquery3 }}`
 slick slider | 1 | js | `{{ slick1 }}`
 
-## Componentes 
-- [[script_js]]
-- [[style_css]]
+## Componentes
+
+- [[script js]]
+- [[style css]]
