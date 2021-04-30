@@ -1,3 +1,11 @@
+> ### ¡Importante! ⚠
+> Este componente sólo es compatible con [[Universal Analytics]] y [[Tag Manager con Universal Analytics| Tag Manager con Universal Analytics Eventos]]
+>
+> Para implementar _**`Analytics GA4`**_ se necesita _**actualizar componente**_ y tener la versión Bsale 5.5
+> - [[ Analytics GA4 Componente]]
+> - [[ Tag Manager Componente ]]
+> - [Componente load head](load-json-Bsale#load-head-para-bsale-55)
+
 ## Componente tag_manager 
 
 Se deben crear 2 componentes, uno que se pega dentro de [[Componente HEAD]] y el otro dentro de [[Componente BODY]]
