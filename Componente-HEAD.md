@@ -7,7 +7,9 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ 'Metadata' | get_component }}
 {{ 'estilos css' | get_component }}
 {{ 'script js' | get_component }}
-{{ 'TagManager-Head' | get_component }}
+{{ 'tagmanager_head' | get_component }}
+{{ 'analytics' | get_component }}
+{{ 'facebook_pixel' | get_component }}
 {{ 'Google Ads Words' | get_component }}
 ```
 
