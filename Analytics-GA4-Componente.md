@@ -1,10 +1,10 @@
 > ### ¡Importante! ⚠
 > Para utilizar este componente es necesario que actualices el componente [load head para Bsale 5.5](load-json-Bsale#load-head-para-bsale-55)
 
-## Componente `Analytics`
+## Componente `analytics`
 
-- Crea un componente con el nombre `Analytics`
-- Copiar y Pega este código dentro del componente `Analytics`
+- Crea un componente con el nombre `analytics`
+- Copiar y Pega este código dentro del componente `analytics`
 
 ```django
 {% if site.google_analytics_id.size > 0 %}
@@ -21,5 +21,5 @@
 Inserta este componente del del [[componente head]]
 
 ```js
-{{ "Analytics" | get_component }}
+{{ "analytics" | get_component }}
 ```
