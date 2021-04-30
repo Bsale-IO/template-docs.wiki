@@ -72,9 +72,9 @@ El componente **load head** debe ir dentro del componente `head` mediante
                    "addToCartLimit":{{ site.addToCartLimit }}
                 }
             },
-            gtm: {{site.track_manager_id}},
-            analytics: {{site.google_analytics_id }},
-            pixel: {{site.facebook_pixel_id}}
+            gtm: "{{site.track_manager_id}}",
+            analytics: "{{site.google_analytics_id }}",
+            pixel: "{{site.facebook_pixel_id}}"
         }
     }
 </script>
