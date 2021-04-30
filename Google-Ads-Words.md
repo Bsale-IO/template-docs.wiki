@@ -40,6 +40,14 @@ Este componente debe ir al final del [[Componente HEAD]]
   });
 </script>
 ```
+
+| variable | significado | 
+|---|---|
+| `{{checkout.total}}` | Precio total de la compra |
+| `{{site.currency.isoCode}}` | Formato de la Moneda según Lista de precio (CLP, PEN, USD, etc..) | 
+| `{{checkout.id}}` | ID de la compra, mismo ID que aparece en la pantalla de pedidos | 
+
+
 Este componente debe ir en la pantalla [[Checkout Éxito]]
 
 ```jinja
