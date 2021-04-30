@@ -8,7 +8,7 @@ Bsale Versión: 5.4
 
 
 # Versiones
-## 5.5 `Beta`
+### 5.5 `Beta`
 - Agrega compatibilidad para eventos de google [[Analytics GA4]]
 
-## 5.4 Liberado
+### 5.4 Liberado
