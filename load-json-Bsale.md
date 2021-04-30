@@ -2,16 +2,17 @@ Los componente Load fueron agregados para cargar información en una variable gl
 
 * [[Acceder a JSON Bsale | JSON Bsale]]
 
-### Tipos de componente load
+### Tipos de componente load 
 
-* [load head](#load-head)
+* [load head Bsale 5.4](#load-head-para-bsale-54)
+* [load head Bsale 5.5](#load-head-para-bsale-55)
 * [load product](#load-product)
 * [load collection](#load-collection)
 * [load cart](#load-cart)
 * [load collection](#load-collection)
 
 
-## load head
+## load head para Bsale 5.4
 
 El componente **load head** debe ir dentro del componente `head` mediante 
 ```js
@@ -40,6 +41,40 @@ El componente **load head** debe ir dentro del componente `head` mediante
             gtm: false,
             analytics: false,
             pixel: false
+        }
+    }
+</script>
+<!----------------------------------------------------------->
+```
+## load head para Bsale 5.5
+
+El componente **load head** debe ir dentro del componente `head` mediante 
+```js
+{{"load head" | get_component}}
+```
+#### Componente
+```django
+<!--- load head ---------------------------------------------->
+<script>
+    window.INIT = {
+        cart: {},
+        collections: [], 
+        products: [], 
+        config: {
+            "currency":{{ site.currency | replace: '=>', ':' | replace: 'nil', 'null' }},
+            "country":"{{ site.country }}",
+            "lang": "{%if site.currency.isoCode == 'CLP' %}es-CL{%else%}es-PE{%endif%}"  ,
+            "addToCartLimit":{{ site.addToCartLimit }},
+            product: {
+                // mensajes mostrados en el stock de producto
+                stock: {
+                   {{ 'Producto > mensajes stock' | get_component }}
+                   "addToCartLimit":{{ site.addToCartLimit }}
+                }
+            },
+            gtm: {{site.track_manager_id}},
+            analytics: {{site.google_analytics_id }},
+            pixel: {{site.facebook_pixel_id}}
         }
     }
 </script>
