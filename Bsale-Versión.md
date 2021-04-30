@@ -11,4 +11,8 @@ Bsale Versión: 5.4
 ### 5.5 `Beta`
 - Agrega compatibilidad para eventos de google [[Analytics GA4]]
 
-### 5.4 Liberado
+### 5.4 `Actual`
+- Implementación variables de [[Librerías]]
+
+### 5.3 
+- Correcciones 
