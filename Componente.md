@@ -8,7 +8,7 @@
   * [[Menú | Componente de Menú]]
   * [[Cabecera Oferta]]
 * [[Carro]]
-* [[Checkout Éxito | Componente Checkout Éxito]]
+* [[Checkout Éxito]]
 * [[Formulario | Formularios ]]
 * [[Head | Componente HEAD]]
   * [[Componentes SEO]]
