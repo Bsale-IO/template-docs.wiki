@@ -1,7 +1,7 @@
 <sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Facebook Pixel</sup></sub>
 
 ## iOS14 
-Con la nueva versión de iOS para dispositivos móviles apple vino una actualización de sus políticas de privacidad lo que dificulta el registro de eventos, para solucionar esto Facebook creo una nueva configuración de eventos llamada "[[Medición de eventos agrupados | Facebook pixel Medición de eventos agrupados]]"
+Con la nueva versión de iOS para dispositivos móviles apple vino una actualización de sus políticas de privacidad lo que dificulta el registro de eventos, para solucionar esto Facebook creo una nueva configuración de eventos llamada "[[Medición de eventos agrupados | Facebook Pixel Eventos Agrupados]]"
 
 ## Creación 
 
