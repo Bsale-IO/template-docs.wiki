@@ -1,11 +1,20 @@
 <sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Metadata</sup></sub>
+## Metadatos 
+- En el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
 
-Este componente debe ponerlo dentro del [[Componente Head]], en el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
+### Revisar Metadatos
+Para revisar como se verá tu sitio compartido en redes sociales puedes testearlo acá:
+- [facebook y whatsapp](https://developers.facebook.com/tools/debug/)
+- [twitter card](https://cards-dev.twitter.com/validator)
+- [Linkedin](https://www.linkedin.com/post-inspector/)
+- [Pinterest](https://developers.pinterest.com/tools/url-debugger/)
 
-[debug facebook](https://developers.facebook.com/tools/debug/)
+
 
 
 ## Componente Metadata
+
+- Este componente debe ponerlo dentro del [[Componente Head]], 
 
 ```django
 <script>console.log('%cBsale:','padding:3px;color:#fff;background-color:#ff6815', '{{site.cpnId}} | {{site.name}}');</script>
