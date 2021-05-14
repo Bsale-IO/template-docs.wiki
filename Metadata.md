@@ -2,6 +2,8 @@
 
 Este componente debe ponerlo dentro del [[Componente Head]], en el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
 
+[debug facebook](https://developers.facebook.com/tools/debug/)
+
 
 ## Componente Metadata
 
