@@ -4,6 +4,13 @@
 
 _**Search Console**_ es una plataforma que te permite potenciar el SEO de tu sitio, pudiendo entrar a google tu sitemap e indicar que páginas indexar o no en el buscador
 
+### Menú
+- [Crear una Cuenta](Search-Console#crear-una-cuenta)
+- Validar
+  - [Etiqueta HTML](Search-Console#etiqueta-html)
+  - [Google Analytics](Search-Console#google-analytics)
+- [Cargar Sitemap](Search-Console#cargar-sitemap)
+
 ### Crear una Cuenta
 
 1. Para crear una cuenta en search console necesitas una cuenta de gmail
@@ -31,5 +38,9 @@ _**Search Console**_ es una plataforma que te permite potenciar el SEO de tu sit
 
 - Si tienes configurada una cuenta de google analytics en Bsale puedes hacer la validación sólo haciendo clic en el botón Verificar
 
+### Cargar Sitemap
 
-  
+1. En el menú del costado izquierdo selecciona **_Sitemaps_**
+2. Donde dice Añadir un sitemap, escribe `sitemap.xml` y haz clic en enviar. Esto enviará el mapa de tu sitio a Google para que se pueda indexar y aparezca en los resultados de búsqueda 
+
+> ![](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/assets/img/search_console/search_console_03.png) 
