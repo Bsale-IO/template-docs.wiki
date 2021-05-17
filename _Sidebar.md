@@ -9,3 +9,9 @@
 * [[Tag Manager]]
 * [[Facebook Pixel]]
 * [[Google Ads | Google Ads Words]]
+
+## SEO
+* [[Search Console]]
+* [[Metadata]]
+* [[Schema]]
+* [[robots.txt]]
