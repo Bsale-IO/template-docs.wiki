@@ -29,11 +29,11 @@ Este componente debe ir al final del [[Componente HEAD]]
 ## Componente `Conversión Google Ads`
 
 ```jinja
-{% assign Google_Conversion_Tracking_ID_and_Label = "" %}<!-- Ejemplo AW-123456789/7qiwCOf0lHgQvYDv2QM -->
+{% assign send_to = "" %}<!-- Ejemplo AW-123456789/7qiwCOf0lHgQvYDv2QM -->
 
 <script>
   gtag('event', 'conversion', {
-    'send_to': '{{Google_Conversion_Tracking_ID_and_Label}}',
+    'send_to': '{{send_to}}',
     'value': {{checkout.total}},
     'currency': '{{site.currency.isoCode}}',
     'transaction_id':'{{checkout.id}}'
@@ -43,10 +43,48 @@ Este componente debe ir al final del [[Componente HEAD]]
 
 | variable | significado | 
 |---|---|
-| `{{Google_Conversion_Tracking_ID_and_Label}}` | Id de tracking de promoción <br> Ejemplo `AW-123456789/7qiwCOf0lHgQvYDv2QM` | 
+| `{{send_to}}` | Id de tracking de promoción <br> Ejemplo `AW-123456789/7qiwCOf0lHgQvYDv2QM` | 
 | `{{checkout.total}}` | Precio total de la compra |
 | `{{site.currency.isoCode}}` | Formato de la Moneda según Lista de precio (CLP, PEN, USD, etc..) | 
 | `{{checkout.id}}` | ID de la compra, mismo ID que aparece en la pantalla de pedidos | 
+
+### Caso Especial: Cliente quiere registrar más de 1 evento
+
+#### Código del cliente 
+```html
+<!-- Event snippet for Agregar al carrito conversion page -->
+<script>
+gtag('event', 'conversion', {'send_to': 'AW-376041268/l6WrCPrb1pICELTDubAB'});
+</script>
+
+<!-- Event snippet for Página vista conversión page -->
+<script>
+gtag('event', 'conversion', {'send_to': 'AW-376041268/lgEJCJbC1pICELTDubAB'});
+</script>
+```
+
+#### Cómo se traduce el componente 
+
+Copiar y repite el código del componente como eventos de conversión se quieran registrar 
+Copia el codigo de cada evento y reemplaza la variable send_to
+
+```html
+<script>
+  gtag('event', 'conversion', {
+    'send_to': 'AW-376041268/l6WrCPrb1pICELTDubAB',
+    'value': {{checkout.total}},
+    'currency': '{{site.currency.isoCode}}',
+    'transaction_id':'{{checkout.id}}'
+  });
+  gtag('event', 'conversion', {
+    'send_to': '‘AW-376041268/lgEJCJbC1pICELTDubAB',
+    'value': {{checkout.total}},
+    'currency': '{{site.currency.isoCode}}',
+    'transaction_id':'{{checkout.id}}'
+  });
+</script>
+
+```
 
 
 Este componente debe ir en la pantalla [[Checkout Éxito]]
