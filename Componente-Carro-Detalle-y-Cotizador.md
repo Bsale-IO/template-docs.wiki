@@ -36,7 +36,7 @@ Al activar el carro como cotizador se ocultan todos los precios.
 Copia y pega este código para tener la ultima versión del carro en tu template (se necesita Bsale 4.0 o superior)
 
 ```django
-{% assign discount_format               = "star left"%}
+{% assign discount_format               = "tag" %}
 {% assign terminos_y_condiciones        = true %}
 {% assign modal_terminos_y_condiciones  = false %}
 {% assign cotizador                     = false %}
@@ -184,7 +184,8 @@ Copia y pega este código para tener la ultima versión del carro en tu template
             </div>
             <!-- check terminos y condiciones: end -->
             
-            <div class="col-12 col-sm text-left">
+            <div class="col-12 mb-3 d-flex justify-content-between">
+                <!-- botones -->
                 <button
                   class="btn btn-secondary"
                   title="Seguir Comprando"
@@ -192,9 +193,9 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                 >
                   Seguir comprando
                 </button>
-            </div>
+
             <!-- botones --> 
-            <div class="col-12 col-sm">
+
                 {% if cotizador %}
                 
                 <!-- Button trigger modal -->
