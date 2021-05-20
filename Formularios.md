@@ -80,9 +80,9 @@ Componente de formulario utilizando estructuras Bootstrap
 
 | Código | Descripción |
 | ------ | ----------- |
-| `{{title}}` | nombre del formulario , sólo funciona en plantilla formulario |
-| `{{msg}}` | Mensaje del formulario, puede ser de éxito o error |
-| `{{error}}` | `true` error<br> `false` éxito<br> Si el error es nulo `""` el mensaje también es nulo `""` |
+| `{{ title }}` | nombre del formulario , sólo funciona en plantilla formulario |
+| `{{ msg }}` | Mensaje del formulario, puede ser de éxito o error, es editado en la configuración del formulario |
+| `{{ error }}` | `true` error<br> `false` éxito<br> Si el error es nulo `""` el mensaje también es nulo `""` |
 
 
 # Imprimir Formulario
