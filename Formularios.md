@@ -41,6 +41,7 @@
 # Componente Formulario
 
 Componente de formulario utilizando estructuras Bootstrap
+* El mensaje `{{ msg }}` tiene un filtro `{{ msg | strip_html }}` para evitar que se rompa de la estructura HTML
 
 ```django
 <div class="row">
@@ -50,7 +51,7 @@ Componente de formulario utilizando estructuras Bootstrap
          <!-- mensaje de exito -->
          <div class="jumbotron">
             <h1>{{title}}</h1>
-            <p class="lead">{{msg | strip_html }}</p>
+            <p class="lead">{{ msg | strip_html }}</p>
 
             <p class="lead">
                 <a class="btn btn-primary btn-lg" href="/" role="button">Volver al Incio</a>
@@ -81,7 +82,8 @@ Componente de formulario utilizando estructuras Bootstrap
 | ------ | ----------- |
 | `{{title}}` | nombre del formulario , sólo funciona en plantilla formulario |
 | `{{msg}}` | Mensaje del formulario, puede ser de éxito o error |
-| `{{error}}` | `true` error, `false` exito |
+| `{{error}}` | `true` error<br> `false` éxito<br> Si el error es nulo `""` el mensaje también es nulo `""` |
+
 
 # Imprimir Formulario
 
