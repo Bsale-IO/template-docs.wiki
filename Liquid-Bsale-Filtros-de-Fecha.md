@@ -50,7 +50,7 @@ Promoción debe ser visible desde
 {% assign hoy = "today" | date: "%s" }}
 <!-- formato de fecha yy/mm/dd -->
 {% assign fecha_inicio = "21/03/02" | date: "%s" %}
-{% assign fecha_inicio = " 21/03/10" | date: "%s" %}
+{% assign fecha_termino = " 21/03/10" | date: "%s" %}
 
 
 {% if fecha_inicio < hoy and hoy < fecha_termino %}
