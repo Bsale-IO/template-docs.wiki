@@ -2,16 +2,18 @@
 
 
 1. [Plantillas de Formularios](#Plantillas-de-Formularios)
-2. [Variables de Formulario](#Variables)
-3. [Imprimir Formulario](#Imprimir-Formulario)
+2. [Imprimir Formulario](#Imprimir-Formulario)
+3. [Componente de Formulario](#Componente-de-Formulario)
+4. [Variables de Formulario](#Variables)
+
 4. [Correo de respuesta](#Correo-de-Respuestas)
-5. [[Formulario Fecha y Hora]]
+
 
 ## Formularios Especiales
 1. [Encargar](https://github.com/gmontero/bsale-market-design-doc/wiki/Modal-Producto#modal-encargar-modal--encargar-producto)
 2. [Cotización](https://github.com/gmontero/bsale-market-design-doc/wiki/Componente-Carro-Detalle-y-Cotizador#formulario-cotizador)
 
-## Plantillas de Formularios
+# Plantillas de Formularios
 
 | Tipo de  plantilla | url |
 | ------------------ | ---- |
@@ -33,17 +35,10 @@
       {{ 'Pie de Página' | get_component }}
    </body>
 </html>
+
 ```
 
-## Variables 
-
-| Código | Descripción |
-| ------ | ----------- |
-| `{{title}}` | nombre del formulario , sólo funciona en plantilla formulario |
-| `{{msg}}` | Mensaje del formulario, puede ser de éxito o error |
-| `{{error}}` | `true` error, `false` exito |
-
-## Imprimir Formulario
+# Imprimir Formulario
 
 ```django
 {{ "nombre formulario" | print_form: "$Mensaje", "$Botón", "$Requerido", $Placeholder }}
@@ -78,6 +73,37 @@ Icono en base a [[fontawesome.com | https://fontawesome.com/v4.7.0/icon/envelope
 {{ "contactanos" | print_form: "Gracias por contáctarnos", "<i class='fa fa-envelope'></i>", "*", true }}
 
 ```
+# Componente Formulario
+
+Componente de formulario utilizando estructuras Bootstrap
+
+```django
+<div class="row">
+   <div class="col-12">
+      <h1>{{title}}</h1>
+      {% if msg %}
+         <div class="alert {% if error %} alert-darger {% else %} alert-success {% endif %} alert-dismissible fade show" role="alert">
+            {{ msg | strip_html }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+         </div>
+      {% endif %}
+      {% if error %}
+         {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
+      {% endif %}
+   </div>
+</div>
+
+```
+## Variables 
+
+| Código | Descripción |
+| ------ | ----------- |
+| `{{title}}` | nombre del formulario , sólo funciona en plantilla formulario |
+| `{{msg}}` | Mensaje del formulario, puede ser de éxito o error |
+| `{{error}}` | `true` error, `false` exito |
+
 
 ## Correo de Respuestas
 
