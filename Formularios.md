@@ -2,11 +2,10 @@
 
 
 1. [Plantillas de Formularios](#Plantillas-de-Formularios)
-2. [Imprimir Formulario](#Imprimir-Formulario)
-3. [Componente de Formulario](#Componente-de-Formulario)
-4. [Variables de Formulario](#Variables)
-
-4. [Correo de respuesta](#Correo-de-Respuestas)
+2. [Componente de Formulario](#Componente-de-Formulario)
+3. [Variables de Formulario](#Variables)
+4. [Imprimir Formulario](#Imprimir-Formulario)
+5. [Correo de respuesta](#Correo-de-Respuestas)
 
 
 ## Formularios Especiales
@@ -38,41 +37,7 @@
 
 ```
 
-# Imprimir Formulario
 
-```django
-{{ "nombre formulario" | print_form: "$Mensaje", "$Botón", "$Requerido", $Placeholder }}
-```
-| Variables | Descripción |
-| --------- | ----------- |
-| `$Mensaje` | `String` Mensaje de éxito del formulario, debe ir entre comillas | 
-| `$Botón` | `String` Texto del botón , debe ir entre comillas |
-| `$Requerido` | `String` Texto que aparecerá si el campo es requerido, debe ir entre comillas |
-| `$Placeholder` | `Boolean:true` Muestra sólo placeholder |
-| `$Placeholder` | `Boolean:false` Muestra  label y  placeholder | 
-
-
-### Ejemplos
-#### 1. Formulario **con label**
-```js
-
-{{ "contactanos" | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
-
-```
-#### 2. Formulario **sin label**
-```js
-
-{{ "contactanos" | print_form: "Gracias por contáctarnos", "Enviar", "", true }}
-
-```
-#### 3. Formulario **Botón con icono**
-
-Icono en base a [[fontawesome.com | https://fontawesome.com/v4.7.0/icon/envelope/]]
-```js
-
-{{ "contactanos" | print_form: "Gracias por contáctarnos", "<i class='fa fa-envelope'></i>", "*", true }}
-
-```
 # Componente Formulario
 
 Componente de formulario utilizando estructuras Bootstrap
@@ -118,6 +83,41 @@ Componente de formulario utilizando estructuras Bootstrap
 | `{{msg}}` | Mensaje del formulario, puede ser de éxito o error |
 | `{{error}}` | `true` error, `false` exito |
 
+# Imprimir Formulario
+
+```django
+{{ "nombre formulario" | print_form: "$Mensaje", "$Botón", "$Requerido", $Placeholder }}
+```
+| Variables | Descripción |
+| --------- | ----------- |
+| `$Mensaje` | `String` Mensaje de éxito del formulario, debe ir entre comillas | 
+| `$Botón` | `String` Texto del botón , debe ir entre comillas |
+| `$Requerido` | `String` Texto que aparecerá si el campo es requerido, debe ir entre comillas |
+| `$Placeholder` | `Boolean:true` Muestra sólo placeholder |
+| `$Placeholder` | `Boolean:false` Muestra  label y  placeholder | 
+
+
+### Ejemplos
+#### 1. Formulario **con label**
+```js
+
+{{ "contactanos" | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
+
+```
+#### 2. Formulario **sin label**
+```js
+
+{{ "contactanos" | print_form: "Gracias por contáctarnos", "Enviar", "", true }}
+
+```
+#### 3. Formulario **Botón con icono**
+
+Icono en base a [[fontawesome.com | https://fontawesome.com/v4.7.0/icon/envelope/]]
+```js
+
+{{ "contactanos" | print_form: "Gracias por contáctarnos", "<i class='fa fa-envelope'></i>", "*", true }}
+
+```
 
 ## Correo de Respuestas
 
@@ -127,10 +127,14 @@ Todos los formularios pueden ser configurados para notificar al cliente la recep
 
 Es posible emplear respuestas personalizadas capturando los datos que el cliente llenó en el formulario, esto es posible utilizando la variable `{{data}}`
 
-`{{data}}` captura los datos aportados por el cliente en los formulario según el campo. De tal forma que si el formulario tiene un campo `email` el correo electrónico de cliente será `{{data.email}}`
+### Ejemplo de campos 
 
-**La única limitante es que los nombre de los campos NO PUEDEN TENER ESPACIOS** variables como ~data.correo-electrónico~ no funcionan 
-
+| nombre de campo de formulario | variable de respuesta |
+|---|---|
+| nombre | {{data.nombre}}
+| apellido | {{data.apellido}}
+| e-mail | {{data.email}}
+| nombre y apellido | {{data.nombreyapellido}}
 
 
 
