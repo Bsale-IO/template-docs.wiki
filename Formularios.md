@@ -81,16 +81,23 @@ Componente de formulario utilizando estructuras Bootstrap
 <div class="row">
    <div class="col-12">
       <h1>{{title}}</h1>
-      {% if msg %}
-         <div class="alert {% if error %} alert-darger {% else %} alert-success {% endif %} alert-dismissible fade show" role="alert">
+      {% if error == false %}
+         <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ msg | strip_html }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+         </div>
+      {% elsif error == true %}
+         <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ msg | strip_html }}
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                <span aria-hidden="true">&times;</span>
             </button>
          </div>
       {% endif %}
-{{error}}
-      {% unless error != false %}
+
+      {% unless error == false %}
          {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
       {% endunless %}
    </div>
