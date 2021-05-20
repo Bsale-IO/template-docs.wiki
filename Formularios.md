@@ -89,6 +89,7 @@ Componente de formulario utilizando estructuras Bootstrap
             </button>
          </div>
       {% endif %}
+{{error}}
       {% if error %}
          {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
       {% endif %}
