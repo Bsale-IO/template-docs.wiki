@@ -90,9 +90,9 @@ Componente de formulario utilizando estructuras Bootstrap
          </div>
       {% endif %}
 {{error}}
-      {% if error %}
+      {% unless error != false %}
          {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
-      {% endif %}
+      {% endunless %}
    </div>
 </div>
 
