@@ -142,12 +142,12 @@ dato | cliente
 ---|---
 nombre | Juan
 apellido | González 
-email | juangonza@gmail.com
+e-mail | juangonza@gmail.com
 
-```
-Hola {{data.nombre}} {{data.apellido}}:
-Gracias por confiar en nosotros, te responderemos a la brevedad a tu correo {{data.e-mail}}
-```
+
+> Hola `{{data.nombre}}` `{{data.apellido}}`:<br>
+> Gracias por confiar en nosotros, te responderemos a la brevedad a tu correo `{{data.e-mail}}`
+
 
 #### Correo que recibe el cliente
 
