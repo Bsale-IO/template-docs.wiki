@@ -80,15 +80,17 @@ Componente de formulario utilizando estructuras Bootstrap
 ```django
 <div class="row">
    <div class="col-12">
-      <h1>{{title}}</h1>
+      
       {% if error == false %}
          <!-- mensaje de exito -->
-         <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ msg | strip_html }}
-            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-               <span aria-hidden="true">&times;</span>
-            </button>
-         </div>
+         <div class="jumbotron">
+            <h1>{{title}}</h1>
+            <p class="lead">{{msg | strip_html }}</p>
+
+            <p class="lead">
+                <a class="btn btn-primary btn-lg" href="/" role="button">Volver al Incio</a>
+            </p>
+        </div>
       {% elsif error == true %}
          <!-- mensaje de error -->
          <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -101,6 +103,7 @@ Componente de formulario utilizando estructuras Bootstrap
 
       {% unless error == false %}
          <!-- si el formulario es exitoso no se vuelve a imprimir --> 
+         <h1>{{title}}</h1>
          {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
       {% endunless %}
    </div>
