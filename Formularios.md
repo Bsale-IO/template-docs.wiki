@@ -82,6 +82,7 @@ Componente de formulario utilizando estructuras Bootstrap
    <div class="col-12">
       <h1>{{title}}</h1>
       {% if error == false %}
+         <!-- mensaje de exito -->
          <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ msg | strip_html }}
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -89,6 +90,7 @@ Componente de formulario utilizando estructuras Bootstrap
             </button>
          </div>
       {% elsif error == true %}
+         <!-- mensaje de error -->
          <div class="alert alert-danger alert-dismissible fade show" role="alert">
             {{ msg | strip_html }}
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -98,6 +100,7 @@ Componente de formulario utilizando estructuras Bootstrap
       {% endif %}
 
       {% unless error == false %}
+         <!-- si el formulario es exitoso no se vuelve a imprimir --> 
          {{ title | print_form: "Gracias por contáctarnos", "Enviar", "", false }}
       {% endunless %}
    </div>
