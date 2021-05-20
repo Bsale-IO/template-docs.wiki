@@ -131,10 +131,10 @@ Es posible emplear respuestas personalizadas capturando los datos que el cliente
 
 | nombre de campo de formulario | variable de respuesta |
 |---|---|
-| nombre | {{data.nombre}}
-| apellido | {{data.apellido}}
-| e-mail | {{data.email}}
-| nombre y apellido | {{data.nombreyapellido}}
+| nombre | `{{data.nombre}}`
+| apellido | `{{data.apellido}}`
+| e-mail | `{{data.email}}`
+| nombre y apellido | `{{data.nombreyapellido}}`
 
 
 
