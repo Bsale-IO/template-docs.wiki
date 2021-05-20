@@ -47,7 +47,7 @@ Promoción debe ser visible desde
 - fecha de termino de promoción 10 de marzo, ¿por que el 10 y no el 9? porque la promoción dejara de funcionar cuando sean las 00:00 del 10 marzo
 
 ```django
-{% assign hoy = "today" | date: "%s" }}
+{% assign hoy = "today" | date: "%s" %}
 <!-- formato de fecha yy/mm/dd -->
 {% assign fecha_inicio = "21/03/02" | date: "%s" %}
 {% assign fecha_termino = " 21/03/10" | date: "%s" %}
