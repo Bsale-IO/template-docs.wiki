@@ -133,9 +133,28 @@ Es posible emplear respuestas personalizadas capturando los datos que el cliente
 |---|---|
 | nombre | `{{data.nombre}}`
 | apellido | `{{data.apellido}}`
-| e-mail | `{{data.email}}`
-| nombre y apellido | `{{data.nombreyapellido}}`
+| e-mail | `{{data.e-mail}}`
+| nombre y apellido | :x: no es posible utilizar nombres con espacio 
 
+### Ejemplo de plantilla de respuesta 
+
+dato | cliente
+---|---
+nombre | Juan
+apellido | González 
+email | juangonza@gmail.com
+
+```
+Hola {{data.nombre}} {{data.apellido}}:
+Gracias por confiar en nosotros, te responderemos a la brevedad a tu correo {{data.e-mail}}
+```
+
+#### Correo que recibe el cliente
+
+```
+Hola Juan González:
+Gracias por confiar en nosotros, te responderemos a la brevedad a tu correo juangonza@gmail.com
+```
 
 
 
