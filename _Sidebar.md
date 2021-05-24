@@ -15,3 +15,4 @@
 * [[Metadata]]
 * [[Schema]]
 * [[robots.txt]]
+* [[sitemap]]
