@@ -39,62 +39,61 @@ Copia y pega este código para tener la ultima versión del carro en tu template
 {% assign discount_format               = "star left"%}
 {% assign terminos_y_condiciones        = true %}
 {% assign modal_terminos_y_condiciones  = true %}
-{% assign cotizador                     = true %}
+{% assign cotizador                     = false %}
 
 {% if items > 0 %}
     {% for item in cart_d %}
         <section data-bs="cart.item" data-info="{{ item.id }}" class="col-12 position-relative border-bottom">
             <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="row my-3">
-                        <div class="col">
-                            <div class="bs-img-square">
-                                <!--descuento -->
-                                <div class="bs-discount {{discount_format}}{% if item.discount == 0 %} d-none{% endif %}" data-bs="cart.item.discount">
-                                    <strong data-bs="cart.item.discount.value">
-                                        -{{ item.discount }}%
-                                    </strong>
+                        <div class="col-lg-6 col-xl-7 py-3">
+                            <div class="row align-items-center">
+                                <!-- imagen -->
+                                <div class="col">
+                                    <div class="bs-img-square">
+                                        <!--descuento -->
+                                        <div class="bs-discount {{discount_format}}{% if item.discount == 0 %} d-none{% endif %}" data-bs="cart.item.discount">
+                                            <strong data-bs="cart.item.discount.value">
+                                                -{{ item.discount }}%
+                                            </strong>
+                                        </div>
+                                        <!-- end:descuento -->
+                                        <picture>
+                                            <img 
+                                                {% if item.image.size > 1 %}
+                                                    src="{{ item.image | image_url: 'S' }}" 
+                                                {%else%}
+                                                    src="{{ site.logo | image_url: 'S' }}"
+                                                {% endif %}
+                                                alt="{{ item.name }}"
+                                                title="{{ item.name }}"
+                                                loading="lazy">
+                                        </picture>
+                                    </div>
                                 </div>
-                                <!-- end:descuento -->
-                                <picture>
-                                {% if item.image.size > 1 %}
-                                    <img src="{{ item.image | image_url: 'S' }}" 
-                                        alt="{{item.name}}"
-                                        title="{{item.name}}">
-                                {%else%}
-                                    <img
-                                    src="{{ site.logo | image_url: 'S' }}"
-                                    data-lazy="{{ site.logo | image_url: 'S' }}"
-                                    alt="{{ item.name }}"
-                                    title="{{ item.name }}"
-                                    >
-                                {%endif%}
-                                </picture>
+                                <!-- image:end-->
+                                <div class="col-8 col-sm-9 col-md-10 col-lg-9">
+                                    <a href="{{ item.link }}" title="{{ item.name }}">
+                                        <h3 class="h6">{{ item.name }}</h3>
+                                    </a>
+                                    {% if cotizador == false %}
+                                    <strike class="{% if item.discount == 0 %}d-none{% endif %}" data-bs="cart.item.oldPrice">
+                                        {{ item.price | money_filter }}
+                                    </strike>
+                                    
+                                    <div  data-bs="cart.item.unitPrice">
+                                        {{ item.finalPrice | money_filter }}
+                                    </div>
+                                    {% endif %}
+                            
+                                </div>
                             </div>
                         </div>
-                        <div class="col-8 col-md-9">
-                            <a href="{{ item.link }}" title="{{ item.name }}">
-                                <h3 class="h5 bs-trunc">{{ item.name }}</h3>
-                            </a>
-                            {% if cotizador == false %}
-                            <strike class="{% if item.discount == 0 %}d-none{% endif %}" data-bs="cart.item.oldPrice">
-                                {{ item.price | money_filter }}
-                            </strike>
-                            
-                            <div  data-bs="cart.item.unitPrice">
-                                {{ item.finalPrice | money_filter }}
-                            </div>
-                            {% endif %}
-                            
-                            <div data-bs="cart.stock.msg" class="d-none"></div>
-                        </div>
-                    </div><!--row-->
-                </div>
+                  
+                
                 <!--------precio --------->
-                <div class="col-12 col-md-6">
-                    <div class="row align-items-center">
+
                         <!-- quantity -->
-                        <div class="col-sm-6 mb-3 my-md-3">
+                        <div class="col-sm-6 col-lg-3 col-xl-2 mb-3">
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <button class="btn btn-secondary" data-bs="cart.quantity.minus">
@@ -110,7 +109,7 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                             </div>
                         </div>
                         <!---- quantity:end ------>
-                        <div class="col-sm-6 mb-3 my-md-3 d-flex align-items-center justify-content-end">
+                        <div class="col-sm mb-3 d-flex align-items-center justify-content-end">
                             {% if cotizador == false %}
                             <strong data-bs="cart.item.finalPrice" class="mr-3 text-nowrap">
                                 {{ item.subTotal | money_filter }}
@@ -120,12 +119,7 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
-                    </div>
-                </div><!-- precio -->
-                <div class="col-1 order-2">
-                    
-                </div>
-            </div>
+            </div><!--row-->
         </section>
     {% endfor %}
     
