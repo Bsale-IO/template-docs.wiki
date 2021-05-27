@@ -36,197 +36,173 @@ Al activar el carro como cotizador se ocultan todos los precios.
 Copia y pega este código para tener la ultima versión del carro en tu template (se necesita Bsale 4.0 o superior)
 
 ```django
-{% assign discount_format               = "star left"%}
-{% assign terminos_y_condiciones        = true %}
-{% assign modal_terminos_y_condiciones  = true %}
-{% assign cotizador                     = false %}
+{% assign discount_format = "star left"%}
+{% assign terminos_y_condiciones = true %}
+{% assign modal_terminos_y_condiciones = true %}
+{% assign cotizador = false %}
 
 {% if items > 0 %}
-    {% for item in cart_d %}
-        <section data-bs="cart.item" data-info="{{ item.id }}" class="col-12 position-relative border-bottom">
+{% for item in cart_d %}
+<section data-bs="cart.item" data-info="{{ item.id }}" class="col-12 position-relative border-bottom">
+    <div class="row align-items-center">
+        <div class="col-lg-6 col-xl-7 py-3">
             <div class="row align-items-center">
-                        <div class="col-lg-6 col-xl-7 py-3">
-                            <div class="row align-items-center">
-                                <!-- imagen -->
-                                <div class="col">
-                                    <div class="bs-img-square">
-                                        <!--descuento -->
-                                        <div class="bs-discount {{discount_format}}{% if item.discount == 0 %} d-none{% endif %}" data-bs="cart.item.discount">
-                                            <strong data-bs="cart.item.discount.value">
-                                                -{{ item.discount }}%
-                                            </strong>
-                                        </div>
-                                        <!-- end:descuento -->
-                                        <picture>
-                                            <img 
-                                                {% if item.image.size > 1 %}
-                                                    src="{{ item.image | image_url: 'S' }}" 
-                                                {%else%}
-                                                    src="{{ site.logo | image_url: 'S' }}"
-                                                {% endif %}
-                                                alt="{{ item.name }}"
-                                                title="{{ item.name }}"
-                                                loading="lazy">
-                                        </picture>
-                                    </div>
-                                </div>
-                                <!-- image:end-->
-                                <div class="col-8 col-sm-9 col-md-10 col-lg-9">
-                                    <a href="{{ item.link }}" title="{{ item.name }}">
-                                        <h3 class="h6">{{ item.name }}</h3>
-                                    </a>
-                                    {% if cotizador == false %}
-                                    <strike class="{% if item.discount == 0 %}d-none{% endif %}" data-bs="cart.item.oldPrice">
-                                        {{ item.price | money_filter }}
-                                    </strike>
-                                    
-                                    <div  data-bs="cart.item.unitPrice">
-                                        {{ item.finalPrice | money_filter }}
-                                    </div>
-                                    {% endif %}
-                            
-                                </div>
-                            </div>
-                        </div>
-                  
-                
-                <!--------precio --------->
-
-                        <!-- quantity -->
-                        <div class="col-sm-6 col-lg-3 col-xl-2 mb-3">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <button class="btn btn-secondary" data-bs="cart.quantity.minus">
-                                        <i class="fas fa-minus"></i>
-                                    </button>
-                                </div>
-                                <input class="form-control text-center" type="number" value="{{ item.quantity | round }}" data-bs="cart.quantity" min="1">
-                                <div class="input-group-append ">
-                                    <button class="btn btn-secondary" data-bs="cart.quantity.plus">
-                                        <i class="fas fa-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!---- quantity:end ------>
-                        <div class="col-sm mb-3 d-flex align-items-center justify-content-end">
-                            {% if cotizador == false %}
-                            <strong data-bs="cart.item.finalPrice" class="mr-3 text-nowrap">
-                                {{ item.subTotal | money_filter }}
+                <!-- imagen -->
+                <div class="col">
+                    <div class="bs-img-square">
+                        <!--descuento -->
+                        <div class="bs-discount {{discount_format}}{% if item.discount == 0 %} d-none{% endif %}"
+                            data-bs="cart.item.discount">
+                            <strong data-bs="cart.item.discount.value">
+                                -{{ item.discount }}%
                             </strong>
+                        </div>
+                        <!-- end:descuento -->
+                        <picture>
+                            <img {% if item.image.size> 1 %}
+                            src="{{ item.image | image_url: 'S' }}"
+                            {%else%}
+                            src="{{ site.logo | image_url: 'S' }}"
                             {% endif %}
-                            <button data-bs="cart.remove" data-info="" class="btn btn-danger">
-                                <i class="fas fa-trash-alt"></i>
-                            </button>
-                        </div>
-            </div><!--row-->
-        </section>
-    {% endfor %}
-    
-    <div class="col-12 mt-3" data-bs="cart.filled">
-        <div class="row justify-content-between align-items-center text-center text-sm-right">
-            {% unless cotizador %}
-            <div class="col-12 text-right h3">
-                    Subtotal: <span data-bs='cart.subtotal' class="text-nowrap"> {{ subtotal | money_filter }}</span>
-            </div>
-            {% endunless %}
-            
-            {% if modal_terminos_y_condiciones %}
-                <div class="modal fade" id="modalTerminosYCondiciones" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog modal-lg" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Terminos y Condiciones</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body text-left">
-                                {{'Carro > terminos y condiciones > texto' | get_component }}
-                            </div>
-                        </div>
+                            alt="{{ item.name }}"
+                            title="{{ item.name }}"
+                            loading="lazy">
+                        </picture>
                     </div>
                 </div>
-            {% else %}
-                <div class="collapse condition col-12 text-left {% unless terminos_y_condiciones %}d-none{%endunless%}">
-                    {{'Carro > terminos y condiciones > texto' | get_component }}
+                <!-- image:end-->
+                <div class="col-8 col-sm-9 col-md-10 col-lg-9">
+                    <a href="{{ item.link }}" title="{{ item.name }}">
+                        <h3 class="h6">{{ item.name }}</h3>
+                    </a>
+                    {% if cotizador == false %}
+                    <del class="{% if item.discount == 0 %}d-none{% endif %}" data-bs="cart.item.oldPrice">
+                        {{ item.price | money_filter }}
+                    </del>
+
+                    <div data-bs="cart.item.unitPrice">
+                        {{ item.finalPrice | money_filter }}
+                    </div>
+                    {% endif %}
+
                 </div>
-            {% endif %}
-            <!-- check terminos y condiciones: start -->
-            <div class="col-12 mb-2 text-right {% unless terminos_y_condiciones %}d-none{%endunless%}">
-                <div class="custom-control custom-checkbox">
-                    <input
-                        id="bs-cart-checkout-check"
-                        class="custom-control-input"
-                        type="checkbox"
-                        data-bs="cart.checkout.check"
-                        {% unless terminos_y_condiciones %}checked{%endunless%}
-                    >
-                    <label class="custom-control-label" for="bs-cart-checkout-check">
-                        Acepto 
-                    </label>
-                    <button class="btn btn-link p-0" 
-                            title="ver terminos y condiciones"
-                            {% if modal_terminos_y_condiciones %}
-                                data-toggle="modal" data-target="#modalTerminosYCondiciones"
-                            {% else %}
-                                onclick="document.querySelector('.collapse.condition').classList.toggle('show')"
-                            {%endif%}>
-                            términos y condiciones
+            </div>
+        </div>
+        <!--------precio --------->
+        <!-- quantity -->
+        <div class="col-sm-6 col-lg-3 col-xl-2 mb-3">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <button class="btn btn-secondary" data-bs="cart.quantity.minus">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+                <input class="form-control text-center" type="number" value="{{ item.quantity | round }}"
+                    data-bs="cart.quantity" min="1">
+                <div class="input-group-append ">
+                    <button class="btn btn-secondary" data-bs="cart.quantity.plus">
+                        <i class="fas fa-plus"></i>
                     </button>
                 </div>
             </div>
-            <!-- check terminos y condiciones: end -->
-            
-            <div class="col-12 d-flex justify-content-between">
-                <button
-                  class="btn btn-secondary mr-3"
-                  title="Seguir Comprando"
-                  data-bs="cart.keepbuying" 
-                >
-                  Seguir comprando
+        </div>
+        <!---- quantity:end ------>
+        <div class="col-sm mb-3 d-flex align-items-center justify-content-end">
+            {% if cotizador == false %}
+            <strong data-bs="cart.item.finalPrice" class="mr-3 text-nowrap">
+                {{ item.subTotal | money_filter }}
+            </strong>
+            {% endif %}
+            <button data-bs="cart.remove" data-info="" class="btn btn-danger">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+        </div>
+    </div>
+    <!--row-->
+</section>
+{% endfor %}
+<section class="col-12 mt-3" data-bs="cart.filled">
+    <div class="row justify-content-between align-items-center text-center text-sm-right">
+        {% unless cotizador %}
+        <div class="col-12 text-right h3">
+            Subtotal: <span data-bs='cart.subtotal' class="text-nowrap"> {{ subtotal | money_filter }}</span>
+        </div>
+        {% endunless %}
+        {% if modal_terminos_y_condiciones %}
+        <div class="modal fade" id="modalTerminosYCondiciones" tabindex="-1" role="dialog"
+            aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Terminos y Condiciones</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body text-left">
+                        {{'Carro > terminos y condiciones > texto' | get_component }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="collapse condition col-12 text-left {% unless terminos_y_condiciones %}d-none{%endunless%}">
+            {{'Carro > terminos y condiciones > texto' | get_component }}
+        </div>
+        {% endif %}
+        <!-- check terminos y condiciones: start -->
+        <div class="col-12 mb-2 text-right {% unless terminos_y_condiciones %}d-none{%endunless%}">
+            <div class="custom-control custom-checkbox">
+                <input id="bs-cart-checkout-check" class="custom-control-input" type="checkbox"
+                    data-bs="cart.checkout.check" {% unless terminos_y_condiciones %}checked{%endunless%}>
+                <label class="custom-control-label" for="bs-cart-checkout-check">
+                    Acepto
+                </label>
+                <button class="btn btn-link p-0" title="ver terminos y condiciones" {% if modal_terminos_y_condiciones
+                    %} data-toggle="modal" data-target="#modalTerminosYCondiciones" {% else %}
+                    onclick="document.querySelector('.collapse.condition').classList.toggle('show')" {%endif%}>
+                    términos y condiciones
                 </button>
-                
-                {% if cotizador %}
-                <!--necesita formulario -->
-                
-                <!-- Button trigger modal -->
-                <button type="button" data-bs="quote" class="btn btn-primary" data-toggle="modal" data-target="#modalCotizar">
-                    Cotizar 
-                </button>
-                <!-- función que crea la lista de producto de la cotización NO BORRAR -->
-                
-
-                <!-- Modal -->
-                <div class="modal fade text-left" id="modalCotizar" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <div class="modal-dialog" role="document">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="exampleModalLabel">Cotización</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
-                                </button>
-                            </div>
-                            <div class="modal-body">
-                                {{ "cotizar" | print_form: "Gracias por contáctarnos", "Cotizar", "", false }}
-                            </div>
+            </div>
+        </div>
+        <!-- check terminos y condiciones: end -->
+        <div class="col-12 d-flex justify-content-between">
+            <button class="btn btn-secondary mr-3" title="Seguir Comprando" data-bs="cart.keepbuying">
+                Seguir comprando
+            </button>
+            {% if cotizador %}
+            <!--necesita formulario -->
+            <!-- Button trigger modal -->
+            <button type="button" data-bs="quote" class="btn btn-primary" data-toggle="modal"
+                data-target="#modalCotizar">
+                Cotizar
+            </button>
+            <!-- función que crea la lista de producto de la cotización NO BORRAR -->
+            <!-- Modal -->
+            <div class="modal fade text-left" id="modalCotizar" tabindex="-1" role="dialog"
+                aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Cotización</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            {{ "cotizar" | print_form: "Gracias por contáctarnos", "Cotizar", "", false }}
                         </div>
                     </div>
                 </div>
-                
-                {% else %}
-                <button
-                    class="btn btn-primary"
-                    title="Continuar"
-                    data-bs="cart.checkout"
-                >
-                    Continuar <i class="fas fa-arrow-right"></i>
-                </button>
-                {% endif %}
-                   
             </div>
+            {% else %}
+            <button class="btn btn-primary" title="Continuar" data-bs="cart.checkout">
+                Continuar <i class="fas fa-arrow-right"></i>
+            </button>
+            {% endif %}
         </div>
     </div>
+</section><!--col-12 cart.filled end-->
 {% endif %}
 ```
 
