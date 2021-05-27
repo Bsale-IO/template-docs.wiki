@@ -36,16 +36,16 @@ Al activar el carro como cotizador se ocultan todos los precios.
 Copia y pega este código para tener la ultima versión del carro en tu template (se necesita Bsale 4.0 o superior)
 
 ```django
-{% assign discount_format               = "tag" %}
+{% assign discount_format               = "star left"%}
 {% assign terminos_y_condiciones        = true %}
-{% assign modal_terminos_y_condiciones  = false %}
-{% assign cotizador                     = false %}
+{% assign modal_terminos_y_condiciones  = true %}
+{% assign cotizador                     = true %}
 
 {% if items > 0 %}
     {% for item in cart_d %}
-        <section data-bs="cart.item" data-info="{{ item.id }}" class="col-12 position-relative">
+        <section data-bs="cart.item" data-info="{{ item.id }}" class="col-12 position-relative border-bottom">
             <div class="row align-items-center">
-                <div class="col-11 col-md-6">
+                <div class="col-md-6">
                     <div class="row my-3">
                         <div class="col">
                             <div class="bs-img-square">
@@ -94,7 +94,7 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                 <div class="col-12 col-md-6">
                     <div class="row align-items-center">
                         <!-- quantity -->
-                        <div class="col-6">
+                        <div class="col-sm-6 mb-3 my-md-3">
                             <div class="input-group">
                                 <div class="input-group-prepend">
                                     <button class="btn btn-secondary" data-bs="cart.quantity.minus">
@@ -110,13 +110,13 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                             </div>
                         </div>
                         <!---- quantity:end ------>
-                        <div class="col-6 d-flex align-items-center justify-content-end">
+                        <div class="col-sm-6 mb-3 my-md-3 d-flex align-items-center justify-content-end">
                             {% if cotizador == false %}
-                            <strong data-bs="cart.item.finalPrice" class="mr-3">
+                            <strong data-bs="cart.item.finalPrice" class="mr-3 text-nowrap">
                                 {{ item.subTotal | money_filter }}
                             </strong>
                             {% endif %}
-                            <button data-bs="cart.remove" data-info="" class="btn btn-secondary">
+                            <button data-bs="cart.remove" data-info="" class="btn btn-danger">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
@@ -129,11 +129,11 @@ Copia y pega este código para tener la ultima versión del carro en tu template
         </section>
     {% endfor %}
     
-    <div class="col-12" data-bs="cart.filled">
+    <div class="col-12 mt-3" data-bs="cart.filled">
         <div class="row justify-content-between align-items-center text-center text-sm-right">
             {% unless cotizador %}
             <div class="col-12 text-right h3">
-                    Subtotal: <span data-bs='cart.subtotal'> {{ subtotal | money_filter }}</span>
+                    Subtotal: <span data-bs='cart.subtotal' class="text-nowrap"> {{ subtotal | money_filter }}</span>
             </div>
             {% endunless %}
             
@@ -184,25 +184,25 @@ Copia y pega este código para tener la ultima versión del carro en tu template
             </div>
             <!-- check terminos y condiciones: end -->
             
-            <div class="col-12 mb-3 d-flex justify-content-between">
-                <!-- botones -->
+            <div class="col-12 d-flex justify-content-between">
                 <button
-                  class="btn btn-secondary"
+                  class="btn btn-secondary mr-3"
                   title="Seguir Comprando"
                   data-bs="cart.keepbuying" 
                 >
                   Seguir comprando
                 </button>
-
-            <!-- botones --> 
-
+                
                 {% if cotizador %}
+                <!--necesita formulario -->
                 
                 <!-- Button trigger modal -->
                 <button type="button" data-bs="quote" class="btn btn-primary" data-toggle="modal" data-target="#modalCotizar">
                     Cotizar 
                 </button>
+                <!-- función que crea la lista de producto de la cotización NO BORRAR -->
                 
+
                 <!-- Modal -->
                 <div class="modal fade text-left" id="modalCotizar" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
@@ -214,7 +214,6 @@ Copia y pega este código para tener la ultima versión del carro en tu template
                                 </button>
                             </div>
                             <div class="modal-body">
-                                <!-- formulario -->
                                 {{ "cotizar" | print_form: "Gracias por contáctarnos", "Cotizar", "", false }}
                             </div>
                         </div>
