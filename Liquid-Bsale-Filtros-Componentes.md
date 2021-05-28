@@ -30,6 +30,15 @@
 {{ "nombre de componente" | get_brands }} 
 ```
 
+## Blog
+
+- Imprime componente con información la primera página del blog compuesta por artículos clasificados como tipo blog 
+- No considera atributos de la plantilla como páginado 
+
+```liquid
+{{ this | get_blog: "nombre de componente" }} 
+```
+
 ## Slider 
 
 - Imprime un componente con la información del Slider solicitado 
