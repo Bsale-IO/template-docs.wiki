@@ -7,6 +7,7 @@ Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
 
 #### Componente `facebook_pixel`
 ``` django
+<!-- facebook_pixel Bsale 5.5 -->
 {% if site.facebook_pixel_id.size > 0 %}
 <script>
   !function(f,b,e,v,n,t,s)
