@@ -7,6 +7,7 @@
 - Copiar y Pega este código dentro del componente `tagmanager_head`
 
 ```django
+<!-- tagmanager - head Bsale 5.5 -->
 {% if site.track_manager_id.size > 0 %}
     <script>
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
