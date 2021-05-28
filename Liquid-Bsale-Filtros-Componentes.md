@@ -3,7 +3,7 @@
 - Imprime componente dentro de otro componente o plantilla
 
 ```liquid
-{{ "nombre de componente" | get_product }}
+{{ "nombre de componente" | get_component }}
 ```
 
 ## Producto 
