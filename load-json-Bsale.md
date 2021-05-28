@@ -57,7 +57,7 @@ El componente **load head** debe ir dentro del [[componente head]] mediante
 ```
 #### Componente
 ```django
-<!--- load head ---------------------------------------------->
+<!--- load head Bsale 5.5 ------------------------------------>
 <script>
     window.INIT = {
         cart: {},
