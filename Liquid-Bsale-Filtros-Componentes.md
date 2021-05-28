@@ -47,10 +47,10 @@
 {{ "nombre del Slider" | get_slider:  "nombre de componente" }} 
 ```
 
-## Slider 
+## New Slider 
 
 - Imprime un componente con la información del Slider solicitado mediante un tag
 
 ```liquid
-{{ "nombre del tag" | new:get_slider:  "nombre de componente" }} 
+{{ "nombre del tag" | new_get_slider:  "nombre de componente" }} 
 ```
