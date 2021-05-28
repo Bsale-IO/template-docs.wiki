@@ -3,11 +3,12 @@
 Es un componente básico que debe ir dentro de la etiqueta `<head>`
 
 Dentro del componente **head** debes llamar a los siguientes componentes
-```
+
+```liquid
 {{ 'Metadata' | get_component }}
 {{ 'estilos css' | get_component }}
 {{ 'script js' | get_component }}
-{{ 'tagmanager_head' | get_component }}
+{{ 'tagmanager - head' | get_component }}
 {{ 'analytics' | get_component }}
 {{ 'facebook_pixel' | get_component }}
 {{ 'Google Ads Words' | get_component }}
