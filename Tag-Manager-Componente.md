@@ -1,10 +1,10 @@
 > ### ¡Importante! ⚠
 > Antes de actualizar este componente es necesario que actualices el componente [load head para Bsale 5.5](load-json-Bsale#load-head-para-bsale-55)
 
-## 1. Componente `tagmanager_head`
+## 1. Componente `tagmanager - head`
 
-- Busca el componente `tagmanager_head`
-- Copiar y Pega este código dentro del componente `tagmanager_head`
+- Busca el componente `tagmanager - head`
+- Copiar y Pega este código dentro del componente `tagmanager - head`
 
 ```django
 <!-- tagmanager - head Bsale 5.5 -->
@@ -22,7 +22,7 @@
 Revisa que el componente esté siendo llamado dentro de [[componente head]]
 
 ```js
-{{ "tagmanager_head" | get_component }}
+{{ "tagmanager - head" | get_component }}
 ```
 
 ## 2. Componente `tagmanager_body`
