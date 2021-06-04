@@ -1,6 +1,8 @@
 - Analytics GA4 o Google Analytics versión 4 es la Nueva Versión de analytics 
 - Para poder identificar si mi cuenta es de la versión GA4 tengo que revisar que el código de seguimiento comience con 
-`G-`
+```
+G-
+```
 
 ## ⚠ Requiere Actualización 
 Para poder actualizar a la versión GA4 necesitas:
