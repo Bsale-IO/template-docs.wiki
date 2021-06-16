@@ -111,7 +111,7 @@ Siempre tengo que igualar la configuración del slider con las clases agregadas
   >       "slidesToShow": 3 
   >   }
   >``` 
-  > debe tener las clases `breakpoint-676-show-3`
+  > debe tener las clases `breakpoint-576-show-3`
 
 # Preguntas 
 #### ¿puedo crear nuevos breakpoint?
