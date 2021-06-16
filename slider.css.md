@@ -14,7 +14,7 @@ Es un librería para mejorar el renderizado del sitio
 Se debe replicar la configuración del slider utilizando clases para permitir que el slider sea vea cómo está configurado aun cuando no se carga la librería JS
 
 ### Construcciones de las clases 
-Breakpoint | < 384px | < 576px | < 758px | < 992px | < 1200px | general
+Breakpoint | < 384px | < 576px | < 768px | < 992px | < 1200px | general
 -----------|-----|-----|-----|-----|------|--------
 Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
 Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
@@ -22,13 +22,8 @@ Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1
 1. Quiero que siempre muestre 6 elementos uso la clase `show-6`
 2. Quiero que tenga un breakpoint a los `768px` y muestre `4` elementos, uso la clase `breakpoint-768-show-4`
 
-
-
-
-
-
-
-El slider debe tener la clase `slick-horizontal` y la clase helper de los elementos a mostrar 
+### Importante
+Siempre tengo que igualar la configuración del slider con las clases helper
 
 #### Ejemplo
 ```html
@@ -72,11 +67,7 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 - Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 - El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 
-
-
-
-1. Quiero que se muestren `3` elementos en `576px`, `5` en `992px` y `6` si es mayor
-
+### Ejemplo combinar breakpoint
 ```django
 {% capture option_slider %}
         "slidesToShow": 6
@@ -95,3 +86,8 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 {% endcapture %}
 <div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6"...>  
  ```
+# Preguntas 
+### ¿puedo crear nuevos breakpoint?
+NO
+### ¿puedo crear más de 12 elementos a la vez?
+NO
