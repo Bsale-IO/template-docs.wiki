@@ -29,7 +29,7 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 ```
 - Configuración `option_slider` tiene `"slidesToShow": 6`
 - El slider tiene clase `slick-horizontal` y `show-6`
-- Siempre mostrará 6 elementos
+- **_Siempre mostrará 6 elementos_**
 
 #### Ejemplo con Breakpoint
 ```html
@@ -52,7 +52,7 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
     {% endfor %}
 </div>
 ```
-- Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6
-- El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; ; cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6
+- Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
+- El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 
  
