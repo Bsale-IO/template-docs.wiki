@@ -14,7 +14,7 @@ Es un librería para mejorar el renderizado del sitio
 El slider debe tener la clase `slick-horizontal` y la clase helper de los elementos a mostrar 
 
 #### Ejemplo
-```
+```html
 {% capture option_slider %}
         "slidesToShow": 6
 {% endcapture %}
@@ -32,7 +32,7 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 - Siempre mostrará 6 elementos
 
 #### Ejemplo con Breakpoint
-```
+```html
 {% capture option_slider %}
         "slidesToShow": 6
         "responsive": [
