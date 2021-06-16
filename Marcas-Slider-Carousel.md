@@ -1,3 +1,7 @@
+
+> ### ⚠️ Requiere parche [[slider.css]]
+
+
 ## Método de llamado
 
 Llamar con `get_brands` de esta forma
@@ -19,7 +23,7 @@ Llamar con `get_brands` de esta forma
 
 # Componente 
 
-**Usa [Slick Slider ](https://kenwheeler.github.io/slick/#settings)**
+**Usa [Slick Slider](https://kenwheeler.github.io/slick/#settings)**
 
 ```django
 {% if brand_list.size > 0 %}
