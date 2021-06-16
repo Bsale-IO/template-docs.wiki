@@ -11,8 +11,14 @@ Es un librería para mejorar el renderizado del sitio
 
 ## Forma de uso
 
-Se debe replicar la configuración del slider utilizando clases para permitir que el slider sea vea cómo está configurado aun cuando no se carga la librería JS
+Se debe replicar la configuración del slider utilizando clases para permitir que el slider sea vea igual a cómo está configurado aun cuando no se haya carga la librería JS
+- Si el slider tiene configuración `"slidesToShow": 6` debe tener las clases `slick-horizontal show-6`
+- Si el slider tiene configuración `"slidesToShow": 4` debe tener las clases `slick-horizontal show-4`
+- Si el slider tiene configuración `"slidesToShow": 1` debe tener las clases `slick-horizontal show-1`
+- Si el slider tiene configuración `"slidesToShow": 8` debe tener las clases `slick-horizontal show-8`
+- El numero máximo de items es 12, por tanto  `"slidesToShow": 12` debe tener las clases `slick-horizontal show-12`
 
+### Ejemplo
 ```html
 {% capture option_slider %}
         "slidesToShow": 6
