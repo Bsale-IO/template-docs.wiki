@@ -62,7 +62,23 @@ Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
 Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
 
 
-1. Quiero que se muestren 3 elementos en 576px, 5 en 992px y 6 si es mayor
-   > ```
-   > <div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6">  
-   > ```
+1. Quiero que se muestren `3` elementos en `576px`, `5` en `992px` y 6 si es mayor
+
+```
+{% capture option_slider %}
+        "slidesToShow": 6
+        "responsive": [
+            {
+                "breakpoint": 992,
+                "settings": {
+                    "slidesToShow": 6 
+                }
+            },{
+                "breakpoint": 992,
+                "settings": {
+                    "slidesToShow": 6 
+                }
+            }
+{% endcapture %}
+<div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6"...>  
+ ```
