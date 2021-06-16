@@ -16,7 +16,7 @@ Se debe replicar la configuración del slider utilizando clases para permitir qu
 - Si el slider tiene configuración `"slidesToShow": 4` debe tener las clases `slick-horizontal show-4`
 - Si el slider tiene configuración `"slidesToShow": 1` debe tener las clases `slick-horizontal show-1`
 - Si el slider tiene configuración `"slidesToShow": 8` debe tener las clases `slick-horizontal show-8`
-- El numero máximo de items es 12, por tanto  `"slidesToShow": 12` debe tener las clases `slick-horizontal show-12`
+- **El número máximo de ítems es 12**, por tanto  `"slidesToShow": 12` debe tener las clases `slick-horizontal show-12`
 
 ### Ejemplo
 ```html
@@ -39,48 +39,33 @@ Se debe replicar la configuración del slider utilizando clases para permitir qu
 - Elemento hijo del slider tiene clase `item`
 
 
-
-### Ejemplo
-
-El slider puede mostrar hasta 12 elementos a la vez 
-
-```html
-{% capture option_slider %}
-        "slidesToShow": 12
-{% endcapture %}
-
-<div class="slick-horizontal show-12" data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
-    {% for a in array %}
-        <div class="item">
-            ...
-        </div>
-    {% endfor %}
-</div>
-```
-- Configuración `option_slider` tiene `"slidesToShow": 12`
-- El slider tiene clase `slick-horizontal` y `show-12`
-- **_Siempre mostrará 12 elementos_**
-
-
 ## Breakpoints 
 
-Los _breakpoint_ son configuraciones según el ancho de pantalla que permiten indicar al slider que cuando se cumple la condición de ancho de la pantalla el slider debe mostrar una cantidad especifica de items
- 
+- Los _breakpoint_ son configuraciones según el ancho de pantalla que permiten indicar al slider que cuando se cumple la condición de ancho de la pantalla el slider debe mostrar una cantidad especifica de ítems
+- Se permiten 5 breakpoint
+
 Breakpoint | < 384px | < 576px | < 768px | < 992px | < 1200px 
 -----------|-----|-----|-----|-----|------
 items Máximos | 12 | 12 | 12 | 12 | 12 
 items Mínimos | 1 | 1 | 1 | 1 | 1 
 
 1. Quiero que siempre muestre 6 elementos uso la clase `show-6`
-2. Quiero que tenga un breakpoint cuando la pantalla sea menor a 768 `768px` y muestre `4` elementos, uso la clase `breakpoint-768-show-4`
+2. Quiero que cuando la pantalla tenga un ancho hasta `768px` y muestre `4` elementos, uso la clase 
+
+   >```
+   >breakpoint-768-show-4
+   >```
+
+3. Quiero que cuando la pantalla tenga un ancho hasta `768px` muestre `4` y además que cuando sea hasta `576px` muestre `3` elementos, uso las clases: 
+
+   >```
+   >breakpoint-768-show-4 breakpoint-576-show-3
+   >```
 
 ### Importante
-Siempre tengo que igualar la configuración del slider con las clases helper
+Siempre tengo que igualar la configuración del slider con las clases agregadas
 
-
-
-
-#### Ejemplo con Breakpoint
+#### Ejemplo
 ```html
 {% capture option_slider %}
         "slidesToShow": 6
@@ -90,10 +75,17 @@ Siempre tengo que igualar la configuración del slider con las clases helper
                 "settings": {
                     "slidesToShow": 4 
                 }
-            },
+            },{
+                "breakpoint": 576,
+                "settings": {
+                    "slidesToShow": 3
+                }
+            }
+         ]
 {% endcapture %}
 
-<div class="slick-horizontal show-6 breakpoint-768-show-4" data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
+<div class="slick-horizontal show-6 breakpoint-768-show-4 breakpoint-576-show-3" 
+     data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
     {% for a in array %}
         <div class="item">
             ...
@@ -101,28 +93,26 @@ Siempre tengo que igualar la configuración del slider con las clases helper
     {% endfor %}
 </div>
 ```
-- Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
-- El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
+- Si el slider tiene configuración `"slidesToShow": 6` debe tener las clases `slick-horizontal show-6`
+- Si el slider tiene configuración 
 
-### Ejemplo combinar breakpoint
-```django
-{% capture option_slider %}
-        "slidesToShow": 6
-        "responsive": [
-            {
-                "breakpoint": 992,
-                "settings": {
-                    "slidesToShow": 5 
-                }
-            },{
-                "breakpoint": 576,
-                "settings": {
-                    "slidesToShow": 3 
-                }
-            }
-{% endcapture %}
-<div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6"...>  
- ```
+  >```
+  >"breakpoint": 768,
+  >"settings": {
+  >       "slidesToShow": 4 
+  >   }
+  >``` 
+  > debe tener las clases `breakpoint-768-show-4`
+
+- Si el slider tiene configuración 
+  >```
+  >"breakpoint": 576,
+  >"settings": {
+  >       "slidesToShow": 3 
+  >   }
+  >``` 
+  > debe tener las clases `breakpoint-676-show-3`
+
 # Preguntas 
 #### ¿puedo crear nuevos breakpoint?
 NO
