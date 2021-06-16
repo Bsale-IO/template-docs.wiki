@@ -56,3 +56,7 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 - El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 
  
+Breakpoint | 384 | 576 | 758 | 992 | 1200 | general
+-----------|-----|-----|-----|-----|------|--------
+Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
+Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
