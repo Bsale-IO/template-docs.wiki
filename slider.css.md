@@ -11,6 +11,23 @@ Es un librería para mejorar el renderizado del sitio
 
 ## Forma de uso
 
+Se debe replicar la configuración del slider utilizando clases para permitir que el slider sea vea cómo está configurado aun cuando no se carga la librería JS
+
+### Construcciones de las clases 
+Breakpoint | < 384px | < 576px | < 758px | < 992px | < 1200px | general
+-----------|-----|-----|-----|-----|------|--------
+Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
+Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
+
+1. Quiero que siempre muestre 6 elementos uso la clase `show-6`
+2. Quiero que tenga un breakpoint a los `768px` y muestre `4` elementos, uso la clase `breakpoint-768-show-4`
+
+
+
+
+
+
+
 El slider debe tener la clase `slick-horizontal` y la clase helper de los elementos a mostrar 
 
 #### Ejemplo
@@ -55,28 +72,24 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 - Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 - El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 
-Construcciones de las clases 
-Breakpoint | < 384px | < 576px | < 758px | < 992px | < 1200px | general
------------|-----|-----|-----|-----|------|--------
-Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
-Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
 
 
-1. Quiero que se muestren `3` elementos en `576px`, `5` en `992px` y 6 si es mayor
 
-```
+1. Quiero que se muestren `3` elementos en `576px`, `5` en `992px` y `6` si es mayor
+
+```django
 {% capture option_slider %}
         "slidesToShow": 6
         "responsive": [
             {
                 "breakpoint": 992,
                 "settings": {
-                    "slidesToShow": 6 
+                    "slidesToShow": 5 
                 }
             },{
-                "breakpoint": 992,
+                "breakpoint": 576,
                 "settings": {
-                    "slidesToShow": 6 
+                    "slidesToShow": 3 
                 }
             }
 {% endcapture %}
