@@ -24,12 +24,14 @@ Se debe replicar la configuración del slider utilizando clases para permitir qu
         "slidesToShow": 6
 {% endcapture %}
 
-<div class="slick-horizontal show-6" data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
-    {% for a in array %}
+<div class="slick-horizontal show-6" 
+     data-bs='slider' 
+     data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
+     {% for a in array %}
         <div class="item">
             ...
         </div>
-    {% endfor %}
+     {% endfor %}
 </div>
 ```
 - Configuración `option_slider` tiene `"slidesToShow": 6`
