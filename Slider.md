@@ -33,6 +33,6 @@ En los templates de bsale hay 2 estructuras de slider una mediante un adminitrad
    > {{"nombre de componente" | get_component }}
    >```
 6. Sliders sin Administrador
-   - [[Slider de Marcas]]
-   - [[Slider de producto]]
-   - [[Slider de colección]]
+   - [[Marcas Slider Carousel]]
+   - [[Producto Slider Carousel]]
+   - [[Colección Slider Carousel]]
