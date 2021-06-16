@@ -11,17 +11,48 @@ Es un librería para mejorar el renderizado del sitio
 
 ## Forma de uso
 
-show | < 384px| < 576px| < 768px| < 992px| < 1200px| general
-:--------:|--------|--------|--------|--------|---------|----------
-1  | `breakpoint-384-show-1`| `breakpoint-576-show-1`| `breakpoint-768-show-1`| `breakpoint-992-show-1`| `breakpoint-1200-show-1` | `show-1`
-2  | `breakpoint-384-show-2`| `breakpoint-576-show-2`| `breakpoint-768-show-2`| `breakpoint-992-show-2`| `breakpoint-1200-show-2` | `show-2`
-3  | `breakpoint-384-show-3`| `breakpoint-576-show-3`| `breakpoint-768-show-3`| `breakpoint-992-show-3`| `breakpoint-1200-show-3` | `show-3`
-4  | `breakpoint-384-show-4`| `breakpoint-576-show-4`| `breakpoint-768-show-4`| `breakpoint-992-show-4`| `breakpoint-1200-show-4` | `show-4`
-5  | `breakpoint-384-show-5`| `breakpoint-576-show-5`| `breakpoint-768-show-5`| `breakpoint-992-show-5`| `breakpoint-1200-show-5` | `show-5`
-6  | `breakpoint-384-show-6`| `breakpoint-576-show-6`| `breakpoint-768-show-6`| `breakpoint-992-show-6`| `breakpoint-1200-show-6` | `show-6`
-7  | `breakpoint-384-show-7`| `breakpoint-576-show-7`| `breakpoint-768-show-7`| `breakpoint-992-show-7`| `breakpoint-1200-show-7` | `show-7`
-8  | `breakpoint-384-show-8`| `breakpoint-576-show-8`| `breakpoint-768-show-8`| `breakpoint-992-show-8`| `breakpoint-1200-show-8` | `show-8`
-1  | `breakpoint-384-show-9`| `breakpoint-576-show-9`| `breakpoint-768-show-9`| `breakpoint-992-show-9`| `breakpoint-1200-show-9` | `show-9`
-10  | `breakpoint-384-show-10`| `breakpoint-576-show-10`| `breakpoint-768-show-10`| `breakpoint-992-show-10`| `breakpoint-1200-show-10` | `show-10`
-11  | `breakpoint-384-show-11`| `breakpoint-576-show-11`| `breakpoint-768-show-11`| `breakpoint-992-show-11`| `breakpoint-1200-show-11` | `show-11`
-12  | `breakpoint-384-show-12`| `breakpoint-576-show-12`| `breakpoint-768-show-12`| `breakpoint-992-show-12`| `breakpoint-1200-show-12` | `show-12`
+El slider debe tener la clase `slick-horizontal` y la clase helper de los elementos a mostrar 
+
+#### Ejemplo
+```
+{% capture option_slider %}
+        "slidesToShow": 6
+{% endcapture %}
+
+<div class="slick-horizontal show-6" data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
+    {% for a in array %}
+        <div class="item">
+            ...
+        </div>
+    {% endfor %}
+</div>
+```
+- Configuración `option_slider` tiene `"slidesToShow": 6`
+- El slider tiene clase `slick-horizontal` y `show-6`
+- Siempre mostrará 6 elementos
+
+#### Ejemplo con Breakpoint
+```
+{% capture option_slider %}
+        "slidesToShow": 6
+        "responsive": [
+            {
+                "breakpoint": 768,
+                "settings": {
+                    "slidesToShow": 4 
+                }
+            },
+{% endcapture %}
+
+<div class="slick-horizontal show-6 breakpoint-768-show-4" data-bs='slider' data-info='{ {{option_slider | strip_newlines | replace: '    ', ''}} }'>
+    {% for a in array %}
+        <div class="item">
+            ...
+        </div>
+    {% endfor %}
+</div>
+```
+- Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6
+- El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; ; cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6
+
+ 
