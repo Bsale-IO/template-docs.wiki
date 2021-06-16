@@ -55,8 +55,14 @@ El slider debe tener la clase `slick-horizontal` y la clase helper de los elemen
 - Configuración `option_slider` tiene `"slidesToShow": 6` y tiene configurado un breakpoint a los 768 pixeles de 4; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 - El slider tiene clase `slick-horizontal`, `show-6` y `breakpoint-768-show-4`; _**cuando la pantalla sea inferior a 768px mostrará 4 elementos, si es mayor a 768 mostrará 6**_
 
- 
-Breakpoint | 384 | 576 | 758 | 992 | 1200 | general
+Construcciones de las clases 
+Breakpoint | < 384px | < 576px | < 758px | < 992px | < 1200px | general
 -----------|-----|-----|-----|-----|------|--------
 Elementos Máximos | 12 | 12 | 12 | 12 | 12 | 12
 Elementos Mínimos | 1 | 1 | 1 | 1 | 1 | 1 
+
+
+1. Quiero que se muestren 3 elementos en 576px, 5 en 992px y 6 si es mayor
+   > ```
+   > <div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6">  
+   > ```
