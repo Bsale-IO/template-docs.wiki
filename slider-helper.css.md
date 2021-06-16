@@ -13,7 +13,6 @@ Es un librería para mejorar el renderizado del sitio
 
 Se debe replicar la configuración del slider utilizando clases para permitir que el slider sea vea cómo está configurado aun cuando no se carga la librería JS
 
-### Ejemplo
 ```html
 {% capture option_slider %}
         "slidesToShow": 6
@@ -29,11 +28,14 @@ Se debe replicar la configuración del slider utilizando clases para permitir qu
 ```
 - Configuración `option_slider` tiene `"slidesToShow": 6`
 - El slider tiene clase `slick-horizontal` y `show-6`
-- **_Siempre mostrará 6 elementos_**
+- Elemento hijo del slider tiene clase `item`
+
+
 
 ### Ejemplo
 
 El slider puede mostrar hasta 12 elementos a la vez 
+
 ```html
 {% capture option_slider %}
         "slidesToShow": 12
@@ -54,15 +56,15 @@ El slider puede mostrar hasta 12 elementos a la vez
 
 ## Breakpoints 
 
-Los breakpoint son configuraciones de medida de pantalla que permiten indicar al slider que cuando la pantalla cumpla de un ancho especifico cargará una configuración particular, esto permite que el diseño del slider sea responsive 
+Los _breakpoint_ son configuraciones según el ancho de pantalla que permiten indicar al slider que cuando se cumple la condición de ancho de la pantalla el slider debe mostrar una cantidad especifica de items
  
 Breakpoint | < 384px | < 576px | < 768px | < 992px | < 1200px 
 -----------|-----|-----|-----|-----|------
-Elementos Máximos | 12 | 12 | 12 | 12 | 12 
-Elementos Mínimos | 1 | 1 | 1 | 1 | 1 
+items Máximos | 12 | 12 | 12 | 12 | 12 
+items Mínimos | 1 | 1 | 1 | 1 | 1 
 
 1. Quiero que siempre muestre 6 elementos uso la clase `show-6`
-2. Quiero que tenga un breakpoint a los `768px` y muestre `4` elementos, uso la clase `breakpoint-768-show-4`
+2. Quiero que tenga un breakpoint cuando la pantalla sea menor a 768 `768px` y muestre `4` elementos, uso la clase `breakpoint-768-show-4`
 
 ### Importante
 Siempre tengo que igualar la configuración del slider con las clases helper
