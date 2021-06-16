@@ -87,7 +87,7 @@ Siempre tengo que igualar la configuración del slider con las clases helper
 <div class="slick-horizontal breakpoint-576-show-3 breakpoint-992-show-5 show-6"...>  
  ```
 # Preguntas 
-### ¿puedo crear nuevos breakpoint?
+#### ¿puedo crear nuevos breakpoint?
 NO
-### ¿puedo crear más de 12 elementos a la vez?
+#### ¿puedo crear más de 12 elementos a la vez?
 NO
