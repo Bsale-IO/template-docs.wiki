@@ -1,5 +1,7 @@
 Es un librería para mejorar el renderizado del sitio
 
+- [slick slider](https://kenwheeler.github.io/slick/) 
+
 
 ## Instalación
 1. Descarga el archivo [slider-helper.css](https://raw.githubusercontent.com/Bsale-IO/template-docs/master/docs/helper/slider-helper.css)
