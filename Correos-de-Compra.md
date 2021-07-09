@@ -1,8 +1,15 @@
-# Compra Realizada
+Estas variables pueden ser usadas en las plantillas de correos de: 
+1. Compra realizada
+2. Listo para retirar
+3. Retirado
+4. Despachado
+5. Entregado
+6. Anulado (compra anulada)
+7. Carro abandonado
 
 ### Menú
-- [variable generales ](#variables-generales)
-- [información del cliente](#información-del-cliente)
+- [Variable Generales ](#variables-generales)
+- [Información del cliente](#información-del-cliente)
 - [Forma de Entrega](#forma-de-entrega)
   - _[Despacho](#despacho)_
   - _[Retiro en Tienda](#retiro-en-tienda)_
@@ -10,6 +17,9 @@
   - _[Transferencia Bancaria](#transferencia-bancaria)_
   - _[Tarjeta de Crédito o Debito](#tarjeta-de-crédito-o-debito)_
 - [Detalle de la compra](#detalle-de-la-compra)
+### Correos Especiales
+  - [carro abandonado](#carro-abandonado)
+  - [seguimiento de despacho](#seguimiento-de-despacho)
 
 
 ## Variables generales 
@@ -149,9 +159,48 @@ Si es retiro en tienda debes usar estas variables
 |`{{ item.discount }}`| Descuento del producto |
 |`{{ item.subTotal }}`| Precio Final (precio unitario x cantidad - descuento)|
 
-## Seguimiento
+## Carro Abandonado
+En el caso de los correos de carro abandonados, como no se ha completado la compra se pueden usar todas las variables menos las referentes a formas de entrega y de pago. 
+Una variable en particular del carro abandonado es 
+
+| variable | significado |
+|----------|-------------|
+|`{{ cart.recoverUrl }}`| Url que lleva a recuperar el carro perdido |
+
+### Forma de uso 
+```html
+<a href="{{ cart.recoverUrl }}"> Continuar mi compra</a>
+```
+
+
+
+## Seguimiento de Despacho
+
+En la plantilla de "Despachado" es posible agregar el código de seguimiento y la url del sitio de seguimiento 
+
+
 | variable | significado |
 |----------|-------------|
 |`{{ data.codeTracking }}`| Código de seguimiento |
 |`{{ data.urlTracking }}`| Url del sitio web de seguimiento |
+
+### Forma de uso
+```liquid
+{% if data.codeTracking %}
+   <p>El código de seguimiento de tu pedido es:</p>
+   <p>{{ data.codeTracking}}</p>
+{% endif %}
+{% if data.urlTracking %}
+   <a href="{{ data.urlTracking }}">Ver donde está mi compra</a>
+{% endif %}
+```
+
+En el correo se reemplazaran los datos según los administrados en la pantalla de pedidos 
+
+```html
+   <p>El código de seguimiento de tu pedido es:</p>
+   <p>43856849</p>
+   <a href="https://www.ups.com/track">Ver donde está mi compra</a>
+```
+
 
