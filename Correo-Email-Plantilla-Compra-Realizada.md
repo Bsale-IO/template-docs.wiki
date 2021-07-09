@@ -1,6 +1,15 @@
 # Compra Realizada
 
+### Menú
 - [variable generales ](#variables-generales)
+- [información del cliente](#información-del-cliente)
+- [Forma de Entrega](#forma-de-entrega)
+  - [Despacho](#despacho)
+  - [Retiro en Tienda](#retiro-en-tienda)
+- [Forma de Pago](#forma-de-pago)
+  - [Transferencia Bancaria](#transferencia-bancaria)
+  - [Tarjeta de Crédito o Debito](#tarjeta-de-crédito-o-debito)
+- [Detalle de la compra](#detalle-de-la-compra)
 
 
 ## Variables generales 
@@ -13,7 +22,7 @@
 |`{{ orderDetail.storePick }}`| `0` Despacho <br/> `1` Retiro en Tienda  |
 
 
-## Información del Cliente (Comprador)
+## Información del Cliente
 | variable | descripción | 
 | -------- | ----------- |
 |`{{ orderDetail.name }}`|Nombre|
