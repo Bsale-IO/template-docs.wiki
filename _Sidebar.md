@@ -1,4 +1,4 @@
-> Para usar el buscador haz clic en **pages**
+> Para usar el buscador haz clic en **Pages**
 * [[ Inicio | Home ]]
 * [[ Variables | Liquid Bsale Variables ]]
 * [[ Componentes | Componente ]]
