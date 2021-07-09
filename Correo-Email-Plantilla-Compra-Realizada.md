@@ -109,4 +109,9 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 |`{{ item.discount }}`| Descuento del producto |
 |`{{ item.subTotal }}`| Precio Final (precio unitario x cantidad - descuento)|
 
+## Seguimiento
+| variable | significado |
+|----------|-------------|
+|`{{ data.codeTracking }}`| Código de seguimiento |
+|`{{ data.urlTracking }}`| Url del sitio web de seguimiento |
 
