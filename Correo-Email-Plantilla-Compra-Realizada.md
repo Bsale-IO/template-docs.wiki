@@ -1,5 +1,9 @@
 # Compra Realizada
 
+- [variable generales ](#variables-generales)
+
+
+## Variables generales 
 | variable | descripción | 
 | -------- | ----------- |
 |`{{ site.logo }}`| logo de la empresa | 
