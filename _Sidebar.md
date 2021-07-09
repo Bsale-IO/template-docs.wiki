@@ -3,6 +3,7 @@
 * [[ Variables | Liquid Bsale Variables ]]
 * [[ Componentes | Componente ]]
 * [[ Plantillas ]]
+* [[ Correos de Compra ]]
 * [[ Funciones ]]
 
 ## Eventos
