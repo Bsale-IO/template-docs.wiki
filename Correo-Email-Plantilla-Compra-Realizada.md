@@ -87,7 +87,8 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 |`{{ orderDetail.total }}`| Total de la Compra ( Total de Productos + Despacho - Descuentos)|
 
 ### Detalle de productos comprados
-```js
+
+```liquid
 {% for item in cartDetail %}
    {{item.name}}
    {{item.sku}}
