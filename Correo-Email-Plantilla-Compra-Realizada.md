@@ -5,7 +5,7 @@
 |`{{ site.logo }}`| logo de la empresa | 
 |`{{ site.name }}`| nombre de la empresa | 
 |`{{ orderDetail.numberDocumentTax }}`| Número de documento |
-|`{{ orderDetail.createAtZone }}`|Fecha Pedido _**aplicar [[Filtros de Fecha]]**_|
+|`{{ orderDetail.createAtZone }}`|Fecha Pedido <br>- _aplicar [[ Filtro de Fecha \| Liquid Bsale Filtros de Fecha]]_|
 |`{{ orderDetail.storePick }}`| `0` Despacho <br/> `1` Retiro en Tienda  |
 
 
