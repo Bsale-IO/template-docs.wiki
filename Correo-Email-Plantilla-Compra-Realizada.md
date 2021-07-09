@@ -4,11 +4,11 @@
 - [variable generales ](#variables-generales)
 - [información del cliente](#información-del-cliente)
 - [Forma de Entrega](#forma-de-entrega)
-  - [Despacho](#despacho)
-  - [Retiro en Tienda](#retiro-en-tienda)
+  - _[Despacho](#despacho)_
+  - _[Retiro en Tienda](#retiro-en-tienda)_
 - [Forma de Pago](#forma-de-pago)
-  - [Transferencia Bancaria](#transferencia-bancaria)
-  - [Tarjeta de Crédito o Debito](#tarjeta-de-crédito-o-debito)
+  - _[Transferencia Bancaria](#transferencia-bancaria)_
+  - _[Tarjeta de Crédito o Debito](#tarjeta-de-crédito-o-debito)_
 - [Detalle de la compra](#detalle-de-la-compra)
 
 
@@ -38,7 +38,18 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 * `0` la forma de entrega es despacho
 * `1` la compra es un retiro en tienda
 
+```liquid
+{% if orderDetail.storePick == 0 %}
+   //es despacho
+{% else %}
+   // es  retiro en tienda 
+{% endif %}
+```
+
 ### Despacho 
+
+Si es despacho debes usar estas variables 
+
 | variable | descripción |
 |---------|------------|
 |`{{ orderDetail.postcode }}`|Código Postal |
@@ -52,6 +63,9 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 |`{{ orderDetail.shippingComment }}`| Comentario de Despacho |
 
 ### Retiro en Tienda
+
+Si es retiro en tienda debes usar estas variables 
+
 | variable | descripción |
 |----------|-------------|
 |`{{ orderDetail.shippingReceivable }}`|`boolean`|
@@ -63,19 +77,29 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 | variable | descripción |
 |----------|-------------|
 |`{{ orderDetail.pay.name }}`|Nombre Forma de Pago|
-|`{{ orderDetail.pay.id }}`|Tipo de entrega si es `2` es Transferencia Bancaria |
+|`{{ orderDetail.pay.id }}`| ID del medio de pago |
 |`{{ orderDetail.pay.img }}`| `url` Medio de Pago |
 |`{{ orderDetail.pay.commonData }}`| Información de cuenta de transferencia |
+
+#### ¿Cómo saber si el pago es por transferencia?
+```liquid
+{% if checkout.pay.commonData.PAY_BANK_NAME %}
+   // es transferencia
+{% else %}
+   // es pago con tarjeta
+{% endif %} 
+
+```
 
 ### Transferencia Bancaria
 | variable | descripción |
 |----------|-------------|
 |`{{ orderDetail.pay.commonData.ACCOUNT_NAME }}`|Nombre Titular|
-|`{{orderDetail.pay.commonData.PAY_BANK_RUT }}`|RUT|
-|`{{orderDetail.pay.commonData.PAY_BANK_TYPE }}`|Tipo de Cuenta|
-|`{{orderDetail.pay.commonData.PAY_BANK_NAME }}`|Nombre de Banco|
-|`{{orderDetail.pay.commonData.PAY_BANK_ACCOUNT }}`|N° de Cuenta|
-|`{{orderDetail.pay.commonData.PAY_BANK_EMAIL }}`|Email cuenta|
+|`{{ orderDetail.pay.commonData.PAY_BANK_RUT }}`|RUT|
+|`{{ orderDetail.pay.commonData.PAY_BANK_TYPE }}`|Tipo de Cuenta|
+|`{{ orderDetail.pay.commonData.PAY_BANK_NAME }}`|Nombre de Banco|
+|`{{ orderDetail.pay.commonData.PAY_BANK_ACCOUNT }}`|N° de Cuenta|
+|`{{ orderDetail.pay.commonData.PAY_BANK_EMAIL }}`|Email cuenta|
 
 ### Tarjeta de Crédito o Debito 
 | variable | descripción |
@@ -103,13 +127,15 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 
 ```liquid
 {% for item in cartDetail %}
-   {{item.name}}
-   {{item.sku}}
-   {{item.image}}
-   {{item.quantity}}
-   {{item.value}}
-   {{item.discount}}
-   {{item.subTotal}}
+
+   {{ item.name }}
+   {{ item.sku }}
+   {{ item.image }}
+   {{ item.quantity }}
+   {{ item.value }}
+   {{ item.discount }}
+   {{ item.subTotal }}
+
 {% endfor %}
 ```
 
