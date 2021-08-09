@@ -1,6 +1,11 @@
 <sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Schema</sup></sub>
 
-Este componente permite que google pueda gestionar la información de tu sitio web, debe ir dentro del [[Componente Body]] 
+Este componente permite que diferentes plataformas (google, facebook,etc...) puedan tomar la información de tu sitio web y mostrar información enriquecida de las paginas de tu sitios, debe ir dentro del [[Componente Body]] 
+
+### Test 
+Para poder revisar que los datos estén correctamente cargados puedes testear acá 
+- _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
+- _**[facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
 ## Versión Febrero 2021
 ```django
@@ -8,11 +13,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
     {{variant | json_encode}}
 </script>
 {% capture collection_description %} {{title}}: {%for product in collection%}{{product.title}}{% if forloop.last%}.{%else%}, {%endif%}{%endfor%}{%endcapture%}
-<script type="application/ld+json">
-    {
-    "@context": "http://schema.org/",
-    "@graph": [
+
+    {% capture json %}
+    <script type="application/ld+json">
         {
+            "@context": "http://schema.org/",
             "@type": "Store",
             "name": "{{site.name | replace: '"','&#34;'}}",
             "description": "{{site.description | replace: '"','&#34;'}}.",
@@ -24,7 +29,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                 "addressCountry": "{% if site.currency.isoCode == "CLP" %}CL{%else%}PE{%endif%}",
                 "streetAddress": "{{site.shop_address | replace: '"','&#34;'}}"
             }
-        },{
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "http://schema.org/",
             "@type": "Organization",
             "url": "{{canonical_url}}",
             "logo": "{{site.logo}}",
@@ -33,12 +42,15 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                 "telephone": "{% for tel in site.contact_numbers %}{%if forloop.first%}{{tel}}{%endif%}{%endfor%}",
                 "contactType": "customer service"
             }]
-        },
+        }
+    </script>   
         {%if current_url contains '/product/' %}
             {% for var in variant %}
+                <script type="application/ld+json">
                 {
                     {% assign _name = product.title | append:" "| append: var.title | replace: '"','&#34;' %}
                     {% assign _brand = brand.br_name | replace: '"','&#34;' %}
+                    "@context": "http://schema.org/",
                     "@type": "Product",
                     {% if brand.br_name %}"brand": {"@type": "Thing", "name": "{{_brand}}"},{% endif %}
                     "name": "{{_name}}",
@@ -50,26 +62,26 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                         "@type": "Offer",
                         "itemCondition": "https://schema.org/NewCondition",
                         "availability" : {% if var.allowNegativeStock > 0 or var.unlimitedStock > 0 %}"https://schema.org/InStock"{% else %} {% assign st =  var.id | get_stock_variant %}{% if st > 0 %}"https://schema.org/InStock"{%else%}"https://schema.org/OutOfStock"{%endif%}{%endif%},
-                        "price": {{ var.finalPrice }},
+                        "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
                         "priceCurrency": "{{site.currency.isoCode}}",
                         "priceValidUntil": "{{'today' | date: '%Y%m%d' | plus: 1}}",
                         "priceSpecification": [{
                             "@type":  "PriceSpecification",
                             "priceCurrency": "{{site.currency.isoCode}}",
-                            "price": {{var.finalPrice}},
+                            "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
                             "valueAddedTaxIncluded": "http://schema.org/True"
                         }],
                         "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"},
                         "url": "{{current_url}}"
                     }
-                },
+                }
+                </script>
             {% endfor %}
-        
-        
-            
             {% if product.brand or product.collections.size > 0 %}
                 {% if product.brand %}
+                <script type="application/ld+json">
                 {
+                    "@context": "http://schema.org/",
                     "@type": "BreadcrumbList",
                     "itemListElement": [
                         {
@@ -84,10 +96,13 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                             
                         }
                     ]
-                },
+                }
+                </script>
                 {%endif%}
                 {% for collection in product.collections %}
+                    <script type="application/ld+json">
                     {
+                        "@context": "http://schema.org/",
                         "@type": "BreadcrumbList",
                         "itemListElement": [
                             {
@@ -102,10 +117,12 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                         
                             }
                         ]
-                    },
+                    }</script>
                 {% endfor%}
             {% else %}
+                <script type="application/ld+json">
                 {
+                        "@context": "http://schema.org/",
                         "@type": "BreadcrumbList",
                         "itemListElement": [
                             {
@@ -115,10 +132,12 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                                 
                             }
                         ]
-                },
+                }</script>
             {% endif %}
         {% elsif current_url contains '/collection/' or current_url contains '/brand/' %}
+        <script type="application/ld+json">
         {
+            "@context": "http://schema.org/",
             "@type": "ItemList",
             "name": "{{ title | replace: '"','&#34;'}}",
             "description": "{%if collection.description.size > 0%}{{collection.description | strip_html | replace: '"','&#34;'}}{%else%}{{collection_description | strip_html | replace: '"','&#34;' }}{%endif%}",
@@ -142,7 +161,7 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                         "offers": {
                             "@type": "Offer",
                             "priceCurrency": "{{site.currency.isoCode}}",
-                            "price": "{{ product.finalPrice}}",
+                            "price": "{{ product.finalPrice | round: site.currency.roundDecimals}}",
                             "priceValidUntil": "{{'today' | date: '%Y%m%d'}}",
                             "itemCondition": "https://schema.org/NewCondition",
                             "availability": "https://schema.org/InStock",
@@ -157,7 +176,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                 }{%unless forloop.last%},{%endunless%}
             {% endfor %}
             ]
-        },{
+        }
+        </script>
+        <script type="application/ld+json">
+        {
+            "@context": "http://schema.org/",
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {
@@ -168,9 +191,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                     
                 }
             ]
-        },
+        }</script>
         {% elsif current_url contains '/article/' %}
+        <script type="application/ld+json">
         {
+            "@context": "http://schema.org/",
             "@type": "NewsArticle",
             "mainEntityOfPage": {
                 "@type": "WebPage",
@@ -193,9 +218,13 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                 }
             },
             "description": "{{article.content | strip_html | replace: '"','&#34;' | truncate: 100, "..."}}"
-        },{
+        }
+        </script>
+        <script type="application/ld+json">
+        {
+            "@context": "http://schema.org/",
             "@type": "BreadcrumbList",
-            "itemListElement": [
+            "itemListElement": [p
                 {
                     "@type": "ListItem",
                     "position": 1,
@@ -209,9 +238,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                     
                 }
             ]
-        },
+        }</script>
         {% elsif current_url.size > canonical_url.size %}
+        <script type="application/ld+json">
         {
+            "@context": "http://schema.org/",
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {
@@ -221,9 +252,11 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                     
                 }
             ]
-        },
+        }</script>
         {%endif%}
+        <script type="application/ld+json">
         {
+            "@context": "http://schema.org/",
             "@type": "WebSite",
             "url": "{{canonical_url}}",
             "potentialAction": {
@@ -232,7 +265,8 @@ Este componente permite que google pueda gestionar la información de tu sitio w
                 "query-input": "required name=search_term_string"
             }
         }
-    ]
-    }
-</script>
+        </script>
+
+    {% endcapture %}
+    {{ json | strip_newlines }}
 ```
