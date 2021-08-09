@@ -31,11 +31,12 @@ Los separadores de miles y separador de decimales son configurados seg√∫n el pa√
 ```
  $ 1.000
 ```
+
 ##### Moneda sin signo
 ```
 {{ 1000.5 |  round: site.currency.roundDecimals}}
 ```
-````
+```
 1000
 ```
 
