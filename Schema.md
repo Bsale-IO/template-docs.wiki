@@ -8,7 +8,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
 ## Versión Febrero 2021
-```django
+```liquid
 <script>
     {{variant | json_encode}}
 </script>
