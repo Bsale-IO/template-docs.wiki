@@ -15,7 +15,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 </script>
 {% capture collection_description %} {{title}}: {%for product in collection%}{{product.title}}{% if forloop.last%}.{%else%}, {%endif%}{%endfor%}{%endcapture%}
 
-    {% capture json %}
+{% capture json %}
     <script type="application/ld+json">
         {
             "@context": "http://schema.org/",
@@ -118,7 +118,8 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                         
                             }
                         ]
-                    }</script>
+                    }
+                </script>
                 {% endfor%}
             {% else %}
                 <script type="application/ld+json">
@@ -133,7 +134,8 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                                 
                             }
                         ]
-                }</script>
+                }
+            </script>
             {% endif %}
         {% elsif current_url contains '/collection/' or current_url contains '/brand/' %}
         <script type="application/ld+json">
