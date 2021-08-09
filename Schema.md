@@ -5,10 +5,11 @@ Este componente permite que diferentes plataformas (google, facebook,etc...) pue
 ### Test 
 Para poder revisar que los datos estén correctamente cargados puedes testear acá 
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
-- _**[facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
+- _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión Febrero 2021
+## Versión Agosto 2021
 ```liquid
+<!-- versión agosto 2021-->
 <script>
     {{variant | json_encode}}
 </script>
