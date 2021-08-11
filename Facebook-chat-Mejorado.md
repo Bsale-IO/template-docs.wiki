@@ -47,13 +47,13 @@ window.fbAsyncInit = function() {
 #### Componente facebook chat
 ```html
 <!-- Load Facebook SDK for JavaScript -->
-      <div id="fb-root"></div>
+<div id="fb-root"></div>
 
-      <!-- Your Chat Plugin code -->
-      <div class="fb-customerchat"
-        attribution="setup_tool"
-        page_id="417747428406400">
-      </div>
+<!-- Your Chat Plugin code -->
+<div class="fb-customerchat"
+     attribution="setup_tool"
+     page_id="417747428406400">
+</div>
 ```
 
 ## 2. Pega el siguiente script dentro del componente facebook chat 
@@ -83,12 +83,13 @@ window.fbAsyncInit = function() {
 ```html
 <!-- Load Facebook SDK for JavaScript -->
 <div id="fb-root"></div>
+
 <!-- Your Chat Plugin code -->
 <div class="fb-customerchat"
      attribution="setup_tool"
      page_id="102798265189364">
 </div>
-<!-- mejora facebook chat -->
+
 <!-- mejora facebook chat -->
 <script>
    function loadButton(e) {
