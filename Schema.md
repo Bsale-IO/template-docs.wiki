@@ -228,7 +228,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     {
         "@context": "http://schema.org/",
         "@type": "BreadcrumbList",
-        "itemListElement": [p
+        "itemListElement": [
             {
                 "@type": "ListItem",
                 "position": 1,
