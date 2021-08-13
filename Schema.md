@@ -244,7 +244,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         ]
     }
     </script>
-{% elsif current_url.size > canonical_url.size %}
+{% elsif current_url.size > canonical_url.size and title %}
     <script type="application/ld+json">
     {
         "@context": "http://schema.org/",
