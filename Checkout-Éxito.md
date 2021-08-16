@@ -5,9 +5,9 @@ Corresponde al detalle de la venta.
 
 | variable | dato |
 | -------- | ---- |
-|`{{checkout.numberDocumentTax}}` | numero de documento tributario |
+|`{{checkout.numberDocumentTax}}` | numero de documento tributario, numero de la compra en la pantalla de pedidos |
 |`{{checkout.storePick}}`| tipo de retiro (en tienda o despacho)|
-|`{{checkout.id}}`| ID checkout |
+|`{{checkout.id}}`| ID del carro |
 | **Comprador**| |
 |`{{checkout.name}}`| Nombre Comprador |
 |`{{checkout.lastName}}`| Apellido Comprador|
