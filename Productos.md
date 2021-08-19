@@ -165,9 +165,8 @@ Donde:
 Corresponde a un grupo/arreglo de accesorios de un producto.
 
 Se utiliza:
-```
-
-{% for product in accessories%}
+```liquid
+{% for product in accessories %}
 	{{product.title}}
 	{{product.id}}
 	{{product.id_producto}}
@@ -184,10 +183,7 @@ Se utiliza:
 	{{product.discount_name}}
 	{{product.discount_cant}}
 	{{product.final_price}}
-{% endfor%}
-
-
-
+{% endfor %}
 ```
 
 
@@ -197,9 +193,8 @@ Se utiliza:
 Corresponde al grupo/arreglo relacionados a un producto.
 
 Se utiliza:
-```
-
-{% for product in related%}
+```liquid
+{% for product in related %}
 	{{product.title}}
 	{{product.id}}
 	{{product.id_producto}}
@@ -216,12 +211,12 @@ Se utiliza:
 	{{product.discount_name}}
 	{{product.discount_cant}}
 	{{product.final_price}}
-{% endfor%}
+{% endfor %}
 ```
 ## Atributos del producto
 
-funciona si el producto no tiene variantes
-```js
+Funciona si el producto no tiene variantes
+```liquid
     /*seleccion los atributos que no deseas mostrar */
     {% assign deleteAttributes = "Material,Color" | split: ',' %}
     
