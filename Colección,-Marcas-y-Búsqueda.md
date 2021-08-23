@@ -55,6 +55,9 @@ Se utiliza:
   {{product.finalPrice}}
   {{product.fpWithoutDiscount}}
   {{product.taxPrice}}
+  {{product.variantMaxDiscount}}
+  {{product.variantMaxFinalPrice}}
+  {{product.variantMinFinalPrice}}
   {{product.brand}}
   {{product.totalStock}}
   {{product.allowNegativeStock}}
@@ -84,6 +87,9 @@ Se utiliza:
 |`{{product.finalPrice}}`| Precio del producto con descuento |
 |`{{product.fpWithoutDiscount}}`| precio final sin descuento | 
 |`{{product.taxPrice}}`| **new** Impuestos aplicados al precio | 
+|`{{product.variantMaxDiscount}}`| **new** descuento máximo de una variante del producto | 
+|`{{product.variantMaxFinalPrice}}`| **new** precio máximo de una variante del producto | 
+|`{{product.variantMinFinalPrice}}`| **new** precio mínimo de la variante del producto | 
 |~`{{product.hasDecimal}}`~| `DESCONTINUADA` indica si el producto permite venta en decimales |
 |~{{product.discountName}}~| `DESCONTINUADA` Nombre del descuento del producto |
 |**Marca**||
