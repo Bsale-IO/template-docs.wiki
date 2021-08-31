@@ -1,12 +1,12 @@
 
 
-## Componente `Google Ads Words`
+## Componente `Google Ads`
 
 ### Código del componente
 
 Copia y pega este código dentro del componente `Google Ads Words`
-```django
-{% assign GoogleAdsCode = "" %}<!-- pon acá el código ej: AW-123456789 -->
+```liquid
+{% assign GoogleAdsCode = "" %}<!-- pon acá el código ej: "AW-123456789" -->
 
 {% if site.google_analytics_id.size > 0 %}
    <script>gtag('config', '{{GoogleAdsCode}}');</script>
@@ -26,19 +26,21 @@ Este componente debe ir al final del [[Componente HEAD]]
 {{ "Google Ads Words" | get_component }}
 
 ```
-## Componente `Conversión Google Ads`
+## Componente `Google Ads Conversion`
 
-```jinja
-{% assign send_to = "" %}<!-- Ejemplo AW-123456789/7qiwCOf0lHgQvYDv2QM -->
+```liquid
+{% assign send_to = "" %}<!-- Ejemplo "AW-123456789/7qiwCOf0lHgQvYDv2QM" -->
 
+{% if send_to.size > 0 %}
 <script>
   gtag('event', 'conversion', {
     'send_to': '{{send_to}}',
     'value': {{checkout.total}},
     'currency': '{{site.currency.isoCode}}',
-    'transaction_id':'{{checkout.id}}'
+    'transaction_id':'{{checkout.numberDocumentTax}}'
   });
 </script>
+{% endif %}
 ```
 
 | variable | significado | 
