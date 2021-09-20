@@ -1,4 +1,11 @@
-Es posible obtener los productos relacionados y accesorios desde el carro de compra siempre que los productos agregados al carro posean productos relacionados y/o accesorios  
+Es posible obtener los productos relacionados y accesorios desde el carro de compra siempre que los productos agregados al carro posean productos relacionados y/o accesorios
+
+Se _**mostrará un máximo de 25 accesorios y 25 productos relacionados**_, los productos a mostrar dependerá de cuantos productos haya en carro. 
+
+- Si hay 5 productos en el carro y cada uno de ellos tiene 8 productos relacionados, se mostrarán 5 productos relacionados por cada producto en carro.
+- Si hay 2 productos en el carro, uno de ellos tiene 8 productos relacionados y otro no tiene productos relacionados se mostrarán los 8 productos del primero 
+- Si hay 26 productos en carro y cada uno tiene 2 o más productos relacionados, se mostrarán  1 producto relacionado por cada uno de los 25 primeros productos agregados. 
+- Si hay dos productos en el carro y ambos tienen los mismos productos relacionados, estos sólo se mostrarán los productos relacionados del primero (no se repetirán productos relacionados)  
 
 ## Accesorios 
 ```liquid
