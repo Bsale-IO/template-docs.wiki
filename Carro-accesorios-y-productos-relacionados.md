@@ -1,4 +1,4 @@
-Es posible obtener los productos relacionados y accesorios desde el carro de compra si los productos agregados a estos poseen productos relacionados o accesorios  
+Es posible obtener los productos relacionados y accesorios desde el carro de compra siempre que los productos agregados al carro posean productos relacionados y/o accesorios  
 
 ## Accesorios 
 ```liquid
