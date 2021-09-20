@@ -1,3 +1,5 @@
+> ### ⚠️ Este desarrollo está en beta y probablemente aun no lo puedas implementar en tu template
+
 Es posible obtener los productos relacionados y accesorios desde el carro de compra siempre que los productos agregados al carro posean productos relacionados y/o accesorios
 
 Se _**mostrará un máximo de 25 accesorios y 25 productos relacionados**_, los productos a mostrar dependerá de cuantos productos haya en carro. 
