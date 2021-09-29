@@ -12,15 +12,11 @@ Los sitios de Bsale utilizan cookie `_bsalemarket_session` para guardar los prod
 
 ## Cookies de Terceros 
 
-### Google Analtytics 
+### Google Analytics 
 Sólo se carga si tienes habilitado google analytics ([más información](https://developers.google.com/analytics/devguides/collection/analyticsjs/cookie-usage?hl=es-419))
 
+### Facebook Pixel 
 
-Nombre de la cookie | 	Duración  | predeterminada Descripción
----|----|----
-`_ga`	|2 años	|Se usa para distinguir a los usuarios.
-`_gid`	|24 horas	|Se usa para distinguir a los usuarios.
-`_ga_<container-id>`|	2 años	|Se usa para mantener el estado de la sesión.
-`_gac_gb_<container-id>`|	90 días	|Incluye información relacionada con la campaña. Si has vinculado tus cuentas de Google Analytics y Google Ads, las etiquetas de conversión en sitio web de Google Ads leerán esta cookie, a menos que la inhabilites. Más información
+Sólo se carga si tienes habilitado Facebook Pixel ([Más información](https://www.facebook.com/business/help/471978536642445?id=1205376682832142))
 
  
