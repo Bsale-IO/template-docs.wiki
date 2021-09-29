@@ -9,9 +9,18 @@ Se _**mostrará un máximo de 25 accesorios y 25 productos relacionados**_, los 
 - Si hay 26 productos en carro y cada uno tiene 2 o más productos relacionados, se mostrarán  1 producto relacionado por cada uno de los 25 primeros productos agregados. 
 - Si hay dos productos en el carro y ambos tienen los mismos productos relacionados, sólo se mostrarán los productos relacionados del primero (no se repetirán productos relacionados)  
 
+Los componentes de productos relacionados y accesorios, pueden ser utilizados juntos o por separado.
+
 ## Accesorios 
+
+Se debe agregar en el componente Carro lo siguiente: 
+
 ```liquid
-{{ card_d | get_accessories_cart: "nombre del componente"}}
+{% if items > 0 %}
+   <div class="col-12">
+     {{ cart_d | get_accessories_cart: "carro> accesorios relacionados" }}
+   </div>
+{% endif %}
 ```
 ### Estructura 
 
@@ -36,10 +45,16 @@ Se _**mostrará un máximo de 25 accesorios y 25 productos relacionados**_, los 
 {% endfor %}
 ```
 
-## Productos relacionados 
+## Productos relacionados
+ 
+Se debe agregar en el componente Carro lo siguiente: 
 
 ```liquid
-{{ card_d | get_related_cart: "nombre del componente"}}
+{% if items > 0 %}
+   <div class="col-12">
+     {{ cart_d | get_related_cart: "carro> productos relacionados" }}
+   </div>
+{% endif %}
 ```
 
 ### Estructura 
