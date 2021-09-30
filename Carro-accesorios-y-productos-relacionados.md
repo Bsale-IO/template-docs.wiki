@@ -15,7 +15,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
 
 ### Para agregar los accesorios, debes: 
 
- **1- Agregar el  siguiente componente con el nombre carro> accesorios relacionados o culquiera sea de tu preferencia, en tu lista de componentes: **
+ **1-** Agregar el  siguiente componente con el nombre carro> accesorios relacionados o culquiera sea de tu preferencia, en tu lista de componentes:
 
 ```liquid
 {% if accessories.size > 0 %}
@@ -130,7 +130,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
 {%endif %}
 
 ```
-** 2- Se debe agregar en el componente Carro lo siguiente: **
+ **2-** Se debe agregar en el componente Carro lo siguiente: 
 
 ```liquid
 {% if items > 0 %}
@@ -167,7 +167,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
 
 ### Para agregar los productos relacionados, debes: 
 
- **1- Agregar el  siguiente componente con el nombre carro> productos relacionados o culquiera sea de tu preferencia, en tu lista de componentes: **
+ **1-** Agregar el  siguiente componente con el nombre carro> productos relacionados o culquiera sea de tu preferencia, en tu lista de componentes: 
 
 ```liquid
 {% if related.size > 0 %}
@@ -283,7 +283,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
 
 ```
  
-** 2- Se debe agregar en el componente Carro lo siguiente: **
+ **2-** Se debe agregar en el componente Carro lo siguiente: 
 
 ```liquid
 {% if items > 0 %}
