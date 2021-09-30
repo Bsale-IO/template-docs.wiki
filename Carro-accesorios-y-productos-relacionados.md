@@ -128,7 +128,6 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
         </div>
     </section>
 {%endif %}
-
 ```
  **2-** Se debe agregar en el componente Carro lo siguiente: 
 
@@ -279,8 +278,6 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
         </div>
     <section>
 {%endif %}
-
-
 ```
  
  **2-** Se debe agregar en el componente Carro lo siguiente: 
