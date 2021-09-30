@@ -19,11 +19,11 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
 
 ```liquid
 {% if accessories.size > 0 %}
-
     {% assign left = "fa-angle-left" %} 
         {% assign right = "fa-angle-right" %}
         {% assign discount_format = ""%}
             
+        <!-- configurar el slider -------------------------------------------------------------------->
         {% capture option_slider %}
             "lazyLoad": "ondemand",
             "infinite": true,
@@ -49,9 +49,6 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
                 }
             ]
         {% endcapture %}
-
-
-
     <section class="bs-product-accessories" style=" margin-top: 20px">
         <h2 class="h3">ACCESORIOS</h2>
         <div class="col-12">
@@ -59,6 +56,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
             class="bs-collection bs-horizontal-slider slider-left">
                 {% for product in accessories | limit: 8 %}
                     {% assign st = product.id | get_product_stock%}
+                    <!-- producto:start ---------------------------------------------------------------->
                     <a class="d-flex " href="{{product.link}}">
                         <div class="bs-product" data-bs="product" data-info="{{product.id}}">
                             <div class="bs-img-square hover">
@@ -71,6 +69,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
                                     <div class="bs-stock">Sin stock</div>
                                 {% endif%}
                                 <picture>
+                                    <!--------------------------------------------------->
                                     <img
                                        
                                         src="{{pixel}}"
@@ -96,6 +95,7 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
                                             {% endif%}
                                         {% endfor %}
                                     {% endif %}
+                                    <!--------------------------------------------------->
                                 </picture>
                             </div>
                             <div class="bs-product-info">
@@ -123,11 +123,13 @@ Los componentes de productos relacionados y accesorios, pueden ser utilizados ju
                             </div>
                         </div>
                     </a>
+                    <!-- producto:end ---------------------------------------------------------------->
                 {% endfor %}
             </div>
         </div>
     </section>
 {%endif %}
+
 ```
  **2-** Se debe agregar en el componente Carro lo siguiente: 
 
