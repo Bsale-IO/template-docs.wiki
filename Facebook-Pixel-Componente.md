@@ -36,6 +36,8 @@ Insertar el componente facebook_pixel en [[Componente HEAD]]
 
 ### Errores 
 
+#### window.fbq
+
 Si comentas o borras este componente es posible que se levante un mensaje de error con el texto 
 
 ```
