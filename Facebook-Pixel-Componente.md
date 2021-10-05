@@ -34,6 +34,16 @@ Insertar el componente facebook_pixel en [[Componente HEAD]]
 {{ 'facebook_pixel' | get_component }}
 ```
 
+### Errores 
+
+Si comentas o borras este componente es posible que se levante un mensaje de error con el texto 
+
+```
+window.fbq is not a function
+```
+
+Para evitar ello no borres el componente. 
+
 ## Componente Antiguo _(hasta `Bsale 5.4`)_
 
 Se debe crear un componente llamado facebook_pixel y pegar el siguiente código
