@@ -146,7 +146,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
 | nueva variable               | descripción                    |
 | ---------------------------- | ------------------------------ |
 | `{{ slider.options }}`       | `json` opciones del slider para inicializarlo mediante `js`| 
-| `{{ slider.slide }}`         | `array` contiene todos los slide del slider (carrusel) |
+| `{{ slider.slides }}`         | `array` contiene todos los slide del slider (carrusel) |
 | `{{ slide.id }}`             |   id del slide                 |
 | `{{ slide.imageUrl }}`       | url imagen desktop             |
 | `{{ slide.imageMobileUrl }}` | url imagen mobile              |
