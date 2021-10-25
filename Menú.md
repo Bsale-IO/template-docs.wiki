@@ -1,5 +1,3 @@
-<sub><sup>[[Home]] > [[Componentes]] > Menú </sup></sub>
-
 Este componente depende de los Menús de navegación que son configurados en
 
  `Tienda en Linea > Navegación` para más información [clic aquí](https://bsalehelp.zendesk.com/hc/es/articles/360004530854-CONFIGURACI%C3%93N-NAVEGACI%C3%93N)
