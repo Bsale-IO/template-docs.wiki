@@ -14,30 +14,47 @@ Debe crear un componente nuevo con `filtro a usar: get_component` dentro de este
 **Menú**
 * Camisetas
 * Pantalones
-#### Estructura Básica
-```js
+
+### Estructura Básica
+
+```liquid
+
 {% for item in menu %}
-   {{item.ml_name}}
-   {{item.ml_link}}
+   {{ item.ml_name }}
+   {{ item.ml_link }}
+   {{ item.ty_id }}
 {% endfor %}
+
 ```
-#### Estructura en html
-```html
+
+### Estructura en html
+
+```liquid
+
 <ul>
    {% for item in menu %}
-      <li><a href="{{item.ml_link}}">{{item.ml_name}}</a></li> 
+      <li>
+         <a href="{{ item.ml_link }}" title="{{ item.ml_name }}">
+            {{ item.ml_name }}
+         </a>
+       </li> 
    {% endfor %}
 </ul>
+
 ```
 
 #### Resultado
 ```html
 <ul>
     <li>
-        <a href="/collection/camisetas">Camisetas</a>
+        <a href="/collection/camisetas" title="Camisetas">
+           Camisetas
+        </a>
     </li>
     <li>
-        <a href="/collection/Pantalones">Pantalones</a>
+        <a href="/collection/Pantalones" title="Pantalones">
+           Pantalones
+        </a>
     </li> 
 </ul>
 ```
@@ -49,41 +66,78 @@ Debe crear un componente nuevo con `filtro a usar: get_component` dentro de este
 * Pantalones
   * pantalones de hombre
   * pantalones de mujer
+    * jeans
+    * tela
 
-```html
+```liquid
 <ul>
-   {% for item in menu %}
-      {% assign submenu = item.ml_id | get_sub %} 
-      <li>
-          {% if submenu.size > 0 %}
-          <a>{{item.ml_name}}</a>
-             <ul>
-                {% for subitem in submenu %}
-                   <li>
-                       <a href="{{subitem.ml_link}}">{{subitem.ml_name}}</a>
-                   </li>
-                {% endfor%}
-             </ul>
-          {% else %}
-             <a href="{{item.ml_link}}">{{item.ml_name}}</a>
-          {% endif%}
-      </li> 
-   {% endfor %}
-</ul>
+    {% for item in menu %} 
+        <li>
+            <!-- item nivel 1-->
+            <a href="{{ item.ml_link }}" title="{{ item.ml_name }}">
+                {{ item.ml_name }}
+            </a>
+            {% assign menuLv2 = item.ml_id | get_sub %} 
+            {% if menuLv2.size > 0 %}<!-- tamaño de menulv2 es mayor a 0 -->
+                <ul><!-- menu nivel 2-->
+                    {% for itemLv2 in menuLv2 %}
+                    <li>
+                        <!-- item nivel 2-->
+                        <a href="{{ itemLv2.ml_link }}" title="{{ itemLv2.ml_name }}">
+                            {{ itemLv2.ml_name }}
+                        </a>
+                        {% assign menuLv3 = itemLv2 | get_sub %}
+                        {% if menuLv3.size > 0 %}<!-- tamaño de menulv3 es mayor a 0 -->
+                            <ul><!-- menu nivel 3-->
+                                {% for itemLv3 in menuLv3 %}
+                                <li>
+                                    <!-- item nivel 3-->
+                                    <a href="{{ itemLv3.ml_link }}" title="{{ itemLv3.ml_name }}">
+                                        {{ itemLv3.ml_name }}
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% endif%}
+        </li> 
+    {% endfor %}
+ </ul>
 ```
+
 #### Resultado
 ```html
-<ul>
-      <li><a href="/collection/camisetas">Camisetas</a></li>
-      <li>
-          <a href="/collection/Pantalones">Pantalones</a>
-          <ul>
-              <li><a href="/product/camisetas-de-hombre">Camisetas de Hombre</a></li>
-              <li><a href="/product/camisetas-de-mujer">Camisetas de Mujer</a></li>
-          </ul>
-     </li> 
+ <ul>
+    <li><a href="/collection/camisetas" title="Camisetas">Camisetas</a></li>
+    <li>
+        <a href="/collection/Pantalones" title="Pantalones">Pantalones</a>
+        <ul>
+            <li>
+                <a href="/collection/camisetas-de-hombre" title="Pantalones de Hombres">
+                    Pantalones de Hombre
+                </a>
+            </li>
+            <li>
+                <a href="/collection/camisetas-de-mujer" title="Pantalones de Mujer">
+                    Pantalones de Mujer
+                </a>
+                <ul>
+                    <li>
+                        <a href="/product/jeans" title="Jeans">Jeans</a>
+                    </li>
+                    <li>
+                        <a href="/product/tela" title="Tela">Tela</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+   </li> 
 </ul>
 ```
+
 
 ## Implementación Componente Menú
 Para implementar el menú en cualquier componente o plantilla debes llamar de la siguiente forma
@@ -97,6 +151,6 @@ Ejemplo:
 {{ 'Menú Cabecera' | get_menu: 'Cabecera - Menu' }}
 ```
 
-## Ver tambien
+## Ver también
 * [[Cabecera | Componente Cabecera]]
 * [[Pie de Página | Componente Pie de Página]]
