@@ -23,7 +23,7 @@ Para trabajar con submenú debes definir una variable local y usar el filtro `ge
 ```
 #### Construcción de submenú
 
-```js
+```liquid
    {% for item in menú %}
       <!-- nivel 1 -->
       
