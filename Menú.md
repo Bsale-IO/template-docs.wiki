@@ -121,25 +121,31 @@ Debe crear un componente nuevo con `filtro a usar: get_component` dentro de este
 
 #### Resultado
 ```html
- <ul>
-    <li><a href="/collection/camisetas" title="Camisetas">Camisetas</a></li>
-    <li>
-        <a href="/collection/Pantalones" title="Pantalones">Pantalones</a>
-        <ul>
-            <li>
+<ul>
+    <li><!-- menu nivel 1-->
+        <a href="/collection/camisetas" title="Camisetas">
+            Camisetas
+        </a>
+    </li>
+    <li><!-- menu nivel 1-->
+        <a href="/collection/Pantalones" title="Pantalones">
+            Pantalones
+        </a>
+        <ul><!-- menu nivel 2-->
+            <li><!-- item nivel 2-->
                 <a href="/collection/camisetas-de-hombre" title="Pantalones de Hombres">
                     Pantalones de Hombre
                 </a>
             </li>
-            <li>
+            <li><!-- item nivel 2-->
                 <a href="/collection/camisetas-de-mujer" title="Pantalones de Mujer">
                     Pantalones de Mujer
                 </a>
-                <ul>
-                    <li>
+                <ul><!-- menu nivel 3-->
+                    <li><!-- item nivel 3-->
                         <a href="/product/jeans" title="Jeans">Jeans</a>
                     </li>
-                    <li>
+                    <li><!-- item nivel 3-->
                         <a href="/product/tela" title="Tela">Tela</a>
                     </li>
                 </ul>
