@@ -113,7 +113,7 @@ Debe crear un componente nuevo con `filtro a usar: get_component` dentro de este
                     </li>
                     {% endfor %}
                 </ul>
-            {% endif%}
+            {% endif %}
         </li> 
     {% endfor %}
  </ul>
