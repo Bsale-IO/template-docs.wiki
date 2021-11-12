@@ -90,8 +90,8 @@ Una vez que se realiza una acción pueden existir cambios en los receptores, aum
 |---|---|
 |`data-bs="cart.item.discount"` | Se oculta si el producto no tiene descuento, aparece si el producto posee un descuento |
 |`data-bs="cart.item.discount.value"` | Imprime el valor del descuento | 
-|`data-bs="cart.item.oldPrice"` | precio Unitario del producto, sin descuento
-|`data-bs="cart.item.unitPrice"` | precio Unitario del producto, con descuento descuento |
+|`data-bs="cart.item.oldPrice"` | precio Unitario del producto, Sin descuento
+|`data-bs="cart.item.unitPrice"` | precio Unitario del producto, Con descuento |
 |`data-bs="cart.item.finalPrice"` | Precio con descuento multiplicado por la cantidad | 
 
  
