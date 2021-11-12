@@ -33,6 +33,52 @@ Imprime sku de variante seleccionada
 - Al presionar `data-bs="product.quantity.minus"` se resta una unidad a la cantidad, si la cantidad es `1` no ocurrirá la resta
 - Al presionar `data-bs="product.quantity.plus"` se suma una unidad a la cantidad, si la cantidad igual al stock habilitado del producto no ocurrirá nada 
 
+## Selección variante 
+
+Si `data-bs="product.variant"` no esta en la página agregará sólo la variante por defecto.
+
+### Mediante Select 
+```liquid
+<select data-bs="product.variant">
+   {% for var in variant %}
+      <option data-info='{{var.id}}' value="{{ forloop.index }}"
+              {% if var.id == product.variantId %} selected {% endif %}>
+              {{var.sku}} {{ var.title }}
+      </option>
+   {% endfor %}
+</select>
+```
+
+### Mediante radio button
+
+```liquid
+{% for var in variant %}
+   <input data-bs="product.variant" data-info="{{var.id}}"
+          type="radio" 
+          value="{{ forloop.index }}" 
+          id="var{{forloop.index}}"
+          name="variants"
+          {% if var.id == product.variantId %} checked {% endif %}>
+    <label for="var{{forloop.index}}">
+       {{var.title}}
+    </label>
+{% endfor %}
+```
+
+## Agregar al Carro 
+
+```html
+<button data-bs='cart.add'>
+Agregar al Carro
+</button>
+```
+
+#### ⚠ I M P O R T A N T E 
+
+Es necesario que la pagina tenga al menos `data-bs="product.quantity"` para poder agregar al carro
+
+
+
 
 
 
