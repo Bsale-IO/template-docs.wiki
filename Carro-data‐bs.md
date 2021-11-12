@@ -65,7 +65,15 @@ Sólo pueden ser consumidas en la plantilla de carro
 {% endfor %}
 ```
 
-#### Acciones 
+### Acciones 
+
+Las acciones de borrar o modificar un producto del carro es necesario realizarlas dentro de un identificar `cart.item` ya que este le permite a los botones identificar el `ID` del producto mediante `data-info="{{item.id}}"` y poder identificar el item sobre el cual se realizaran los cambios.
+
+```html
+<div data-bs="cart.item" data-info="{{item.id}}">
+
+</div>
+```
 
 | identificador | acción | descripción |
 |---|---|---| 
@@ -74,7 +82,7 @@ Sólo pueden ser consumidas en la plantilla de carro
 |`data-bs="cart.quantity.plus"`| click | Aumenta cantidad del producto en `data-bs="cart.quantity"` en +1, no puede aumentar más que el stock del producto si este controla stock |
 | `data-bs="cart.remove"` | click | Elimina producto del carro |
 
-#### Receptores 
+### Receptores
 
 Una vez que se realiza una acción pueden existir cambios en los receptores, aumentando o disminuyendo el precio del producto o activando o desactivando un descuento. 
 
