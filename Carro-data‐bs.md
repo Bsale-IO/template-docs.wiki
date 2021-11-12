@@ -5,14 +5,14 @@ Las variables generales de `data-bs` para `cart` pueden ser impresas en cualquie
 ## Items del carro
 
 ```html
-<div class="cart.items>0</div>
+<div class="cart.items">0</div>
 ```
 Imprime la cantidad de items del carro de forma dinámica
 
 ## Precio total del carro 
 
 ```html
-<div class="cart.total>{{ 0 | money_filter }}</div>
+<div class="cart.total">{{ 0 | money_filter }}</div>
 ```
 Imprime el precio total del carro de forma dinámica 
 
@@ -44,12 +44,17 @@ Sólo pueden ser consumidas en la plantilla de carro
    </button>
 
    <!-- input cantidad-->
-   <input data-bs="product.quantity" value="{{ item.quantity }}" min="1">
+   <input data-bs="cart.quantity" value="{{ item.quantity }}" min="1">
 
    <!-- boton más -->
-   <button data-bs="product.quantity.plus">
+   <button data-bs="cart.quantity.plus">
      +
    </button>
+
+   <div data-bs="cart.item.finalPrice">
+      {{ item.subTotal | money_filter }}
+   </div>
+
 
    <!-- boton de borrar -->
    <button data-bs="cart.remove">
@@ -60,7 +65,29 @@ Sólo pueden ser consumidas en la plantilla de carro
 {% endfor %}
 ```
 
-### Acciones 
+#### Acciones 
+
+| identificador | acción | descripción |
+|---|---|---| 
+|`data-bs="cart.quantity"`| change | cambia la cantidad de producto en el carro, no puede ser menor a 1, ni mayor al stock del producto si este controla stock| 
+|`data-bs="cart.quantity.minus"`| click | Disminuye cantidad del producto en `data-bs="cart.quantity"` en -1, no se puede disminuir a menos de 1 |
+|`data-bs="cart.quantity.plus"`| click | Aumenta cantidad del producto en `data-bs="cart.quantity"` en +1, no puede aumentar más que el stock del producto si este controla stock |
+| `data-bs="cart.remove"` | click | Elimina producto del carro |
+
+#### Receptores 
+
+Una vez que se realiza una acción pueden existir cambios en los receptores, aumentando o disminuyendo el precio del producto o activando o desactivando un descuento. 
+
+| identificador | descripción |
+|---|---|
+|`data-bs="cart.item.discount"` | Se oculta si el producto no tiene descuento, aparece si el producto posee un descuento |
+|`data-bs="cart.item.discount.value"` | Imprime el valor del descuento | 
+|`data-bs="cart.item.oldPrice"` | precio Unitario del producto, sin descuento
+|`data-bs="cart.item.unitPrice"` | precio Unitario del producto, con descuento descuento |
+|`data-bs="cart.item.finalPrice"` | Precio con descuento multiplicado por la cantidad | 
+
+ 
+
 
 
 
