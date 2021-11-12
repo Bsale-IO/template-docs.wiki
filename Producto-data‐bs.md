@@ -40,18 +40,18 @@ variables | valor
 `{finalPrice}` | precio con descuento 
 `{discountCant}` | cantidad mínima de productos para aplicar descuento
 
-
+### liquid
 ```liquid
 <!-- define plantilla según tipo de descuento -->
     {% capture discProgresive %}
-        <div class="h5"> Precio Normal {price}</div>
-        <div class="h3">Sólo {finalPrice}</div>
-        <small>Por compras sobre {discountCant} unidades</small>
+        Precio Normal {price}
+        Sólo {finalPrice}
+        Por compras sobre {discountCant} unidades
     {% endcapture %}
         
     {% capture discSingle %}
-        <div>Antes <strong><del>{price}</del></strong></div>
-        <div> Ahora <span class="h2">{finalPrice}<span></div>
+        Antes {price}
+        Ahora {finalPrice}
     {% endcapture %}
         
 <!-- donde se carga el precio --> 
@@ -60,13 +60,37 @@ variables | valor
      data-info='{
         "progresive" : "{{ discProgresive | strip_newlines | replace: '"','\"' | replace: "'" , '\"'}}",
         "single": "{{ discSingle | strip_newlines | replace: '"','\"' | replace: "'" , '\"'}}"}'>
-        
-        <!-- plantilla precio por defecto -->
        
-        <span class="h2" data-bs="product.finalPrice">{{ product.finalPrice | money_filter }}</span>
-       
-        <!-- pantilla precio por defecto // fin --> 
-    
+        <span data-bs="product.finalPrice">{{ product.finalPrice | money_filter }}</span>
+         
+</div>
+```
+### Renderizado
+
+#### No tiene descuento 
+```html
+<div data-bs="product.completePrice" 
+     data-info='{ "progresive" : "Precio Normal {price} Sólo {finalPrice} Por compras sobre {discountCant} unidades",
+                  "single": "Antes {price} Ahora {finalPrice}"}'>
+     <span data-bs="product.finalPrice">$ 10.000</span>  
+</div>
+```
+
+#### Tiene Descuento 
+```html
+<div data-bs="product.completePrice" 
+     data-info='{ "progresive" : "Precio Normal {price} Sólo {finalPrice} Por compras sobre {discountCant} unidades",
+                  "single": "Antes {price} Ahora {finalPrice}"}'>
+     Antes $ 10.000 Ahora $ 5.000 
+</div>
+```
+
+#### Tiene Descuento por Cantidad de productos
+```html
+<div data-bs="product.completePrice" 
+     data-info='{ "progresive" : "Precio Normal {price} Sólo {finalPrice} Por compras sobre {discountCant} unidades",
+                  "single": "Antes {price} Ahora {finalPrice}"}'>
+     Precio Normal $ 10.000 Sólo $ 5.000 Por compras sobre 3 unidades
 </div>
 ```
 
