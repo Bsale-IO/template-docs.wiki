@@ -24,6 +24,9 @@ Sólo pueden ser consumidas en la plantilla de carro
 ## Item del carro 
 
 ```liquid
+
+{% for item in cart_d %}
+
 <div data-bs="cart.item" data-info="{{item.id}}">
    <div data-bs="cart.item.discount">
      <span data-bs="cart.item.discount.value">
@@ -49,9 +52,17 @@ Sólo pueden ser consumidas en la plantilla de carro
    </button>
 
    <!-- boton de borrar -->
+   <button data-bs="cart.remove">
+      Borrar Producto
+   </button>
 
-</div>
+</div><!-- cart.item end -->
+{% endfor %}
 ```
+
+### Acciones 
+
+
 
 
 
