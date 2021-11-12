@@ -26,8 +26,8 @@ Sólo pueden ser consumidas en la plantilla de carro
 ```liquid
 <div data-bs="cart.item" data-info="{{item.id}}">
    <div data-bs="cart.item.discount">
-     <span data-bs="data-bs="cart.item.discount.value">
-        - {{ item.discount }} %
+     <span data-bs="cart.item.discount.value">
+        -{{ item.discount }}%
      </span>
    </div>
 
