@@ -5,13 +5,14 @@
 * [[ Plantillas ]]
 * [[ Correos de Compra ]]
 
-## Objeto Bsale
-* [[ Objeto Bsale ]]
+## [[ Objeto Bsale ]]
+
+## Data-bs
 * [[Acciones en template, data-bs  | Acciones-en-template,--data‐bs]]
 * [[Cabecera data‐bs | Cabecera-data‐bs ]]
 * [[Carro data‐bs | Carro-data‐bs ]]
 * [[Producto data‐bs | Producto-data‐bs ]]
-* [[Slider data‐bs | Slider-data‐bs
+* [[Slider data‐bs | Slider-data‐bs ]]
 
 ## Eventos
 * [[Analytics]]
