@@ -11,6 +11,7 @@
 * [[Cabecera data‐bs | Cabecera-data‐bs ]]
 * [[Carro data‐bs | Carro-data‐bs ]]
 * [[Producto data‐bs | Producto-data‐bs ]]
+* [[Slider data‐bs | Slider-data‐bs
 
 ## Eventos
 * [[Analytics]]
