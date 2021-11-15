@@ -8,6 +8,8 @@
 ## Objeto Bsale
 * [[ Objeto Bsale ]]
 * [[Acciones en template, data-bs  | Acciones-en-template,--data‐bs]]
+* [[Carro data‐bs | Carro-data‐bs ]]
+* [[Producto data‐bs | Producto-data‐bs ]]
 
 ## Eventos
 * [[Analytics]]
