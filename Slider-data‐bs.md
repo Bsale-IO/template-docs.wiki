@@ -32,4 +32,4 @@ Es posible consumir diferentes array como por ejemplo
 - Productos de una colección 
 - Marcas
 - Imagenes de un producto
-- Slider generado con el administrador de Slider 
+- [[Slider generado con el administrador de Slider | Slider Carrusel ]]
