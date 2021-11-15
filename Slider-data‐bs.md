@@ -25,3 +25,11 @@ El administrador de slider en Bsale carga la libreria owlcarousel, para que se i
    {% endfor %}
 </div>
 ```
+
+## Arreglos
+
+Es posible consumir diferentes array como por ejemplo 
+- Productos de una colección 
+- Marcas
+- Imagenes de un producto
+- Slider generado con el administrador de Slider 
