@@ -4,6 +4,7 @@
 * [[ Componentes | Componente ]]
 * [[ Plantillas ]]
 * [[ Correos de Compra ]]
+* [[ Objeto Bsale ]]
 * [[ Funciones ]]
 
 ## Eventos
