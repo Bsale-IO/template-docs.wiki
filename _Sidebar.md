@@ -7,7 +7,7 @@
 
 ## Objeto Bsale
 * [[ Objeto Bsale ]]
-* [[ Funciones ]]
+* [[Acciones en template, data‐bs]]
 
 ## Eventos
 * [[Analytics]]
