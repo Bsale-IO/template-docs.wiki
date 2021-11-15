@@ -17,25 +17,25 @@ Es necesario que estén cargados los componentes [[load json Bsale]].
   }
 ```
 
-### Ejemplo de Consulta
+## Ejemplo de Consulta
 
 Para acceder a los diferentes niveles de **JSON Bsale** sólo debes agregar un `.` y el nivel al que quieres ingresar, por ejemplo
 
 
-#### 1. Consultar Producto 
+### 1. Consultar Producto 
 > Es necesario que esté parado en una página de producto para acceder a toda la información de un producto, de lo contrario la respuesta puede dar error. 
 
 ```js
  Bsale.products
 ```
 
-#### 2. Consultar Variables de un producto 
+### 2. Consultar Variables de un producto 
 
 ```js
  Bsale.products[0].variants
 ```
 
-#### 3. Consultar Stock de una Variable de un Producto
+### 3. Consultar Stock de una Variable de un Producto
 
 ```js
  Bsale.products[0].variants[0].stock
