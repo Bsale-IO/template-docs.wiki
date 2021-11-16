@@ -68,15 +68,13 @@ Llamar con `get_brands` de esta forma
     {% endcapture %}
     
     <!-- carga slider ---------------------------------------------------------------------------->
-    <section class="row">
-        <div class="col-12">
-            <h2>Mis marcas</h2>
+
             <div data-bs='slider' data-info='{ {{option_slider | strip_newlines}} }' 
                  class="bs-horizontal-slider slider-left">
                 {% for brand in brand_list%}
                     {% if brand.br_count > 0 %}
                         {% if brand.br_url_logo %}
-                        <div class="px-2">
+                       
                             <a class="item" href="{{brand.link}}" title="{{brand.br_name}}">
                                 <div class="bs-img-square">
                                     <picture>
@@ -87,12 +85,10 @@ Llamar con `get_brands` de esta forma
                                     </picture>
                                 </div>
                             </a>
-                        </div>
+                     
                         {% endif %}
                     {% endif %}
                 {%endfor%}
             </div>
-        </div>
-    </section>
 {% endif %} 
 ```
