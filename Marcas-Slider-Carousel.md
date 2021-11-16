@@ -1,5 +1,5 @@
 
-> ### ⚠️ Requiere parche [[slider.css]]
+> ### ⚠️ Requiere parche [[slider helper.css]]
 
 
 ## Método de llamado
