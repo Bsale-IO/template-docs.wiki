@@ -134,8 +134,11 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
             <meta name="twitter:image" content="{{collection.image | image_url : 'X'}}"/>
         {%else%}
             {% for col in collection %}
-                <meta property="og:image" content="{{col.defaultImage | image_url : 'L'}}"/>
-                <meta name="twitter:image" content="{{col.defaultImage | image_url : 'L'}}"/>
+                {% if col.defaultImage.size > 0 %}
+                   <meta property="og:image" content="{{col.defaultImage | image_url : 'L'}}"/>
+                   <meta name="twitter:image" content="{{col.defaultImage | image_url : 'L'}}"/>
+                   {% break %} 
+                {% endif %}
             {%endfor%}
         {%endif%}
     <!-- end meta brand, collection, search  -->
