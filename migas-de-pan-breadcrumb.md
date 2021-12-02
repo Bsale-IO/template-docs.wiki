@@ -28,6 +28,13 @@
             </li>
             <li class="breadcrumb-item active" aria-current="page">{{title}}</li>
 
+        <!-- si es politica -->
+        {% elsif current_url contains "/policies/" %}
+            <li class="breadcrumb-item">
+                <a href="/policies" title="Políticas">Políticas</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">{{title}}</li>
+
         <!-- si es busqueda -->  
         {% elsif current_url contains "?search_text=" %}
 
