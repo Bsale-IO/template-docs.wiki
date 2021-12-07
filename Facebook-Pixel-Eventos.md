@@ -58,7 +58,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
         contents: [{
           id: 1234,                    // sku del producto
           quantity: 1,                 // cantidad agregada
-          price: 1000                  // precio del producto
+          price: 7.5                  // precio del producto
         }]
       }
     }
