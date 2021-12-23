@@ -36,11 +36,11 @@ if(navbarExpand){
     var mediaQuery = window.matchMedia(setMedia(navbarExpand.classList)); //tamaño pantalla
 
     function setMedia(classList){
-        //devuelve el valor del breakpoint no funciona en internet explorer 
-        if(classList.contains("navbar-expand-xl")){         return "(hover: hover) and (min-width:1200px)";
-        }else if (classList.contains("navbar-expand-lg")){  return "(hover: hover) and (min-width:996px)";
-        }else if  (classList.contains("navbar-expand-md")){ return "(hover: hover) and (min-width:768px)";
-        }else if (classList.contains("navbar-expand-sm")){  return "(hover: hover) and (min-width:576px)";
+        //devuelve el valor del breakpoint
+        if(classList.contains("navbar-expand-xl")){     return "(hover: hover) and (min-width:1200px)";
+        }else if (classList.contains("navbar-expand-lg")){return "(hover: hover) and (min-width:996px)";
+        }else if  (classList.contains("navbar-expand-md")){return "(hover: hover) and (min-width:768px)";
+        }else if (classList.contains("navbar-expand-sm")){return "(hover: hover) and (min-width:576px)";
         }
     }
     
@@ -49,15 +49,15 @@ if(navbarExpand){
         e.target.classList.add("show")
         e.target.querySelector(".dropdown-menu").classList.add("show")
     }
-     
+    
     function closeMenu(e){
-        //cierra menu
+        //cierra menu 
        e.target.classList.remove("show")
        e.target.querySelector(".dropdown-menu").classList.remove("show")
     }
-     
+    
     function menuHover(media){
-        //activa eventos de hover
+        //activa eventos de hover 
         var dropdown = navbarExpand.querySelectorAll(".dropdown");
         
         if(media.matches){
@@ -75,6 +75,6 @@ if(navbarExpand){
     //ejecuta al cargar     
     menuHover(mediaQuery)
     //ejecuta cuando cambia de tamaño la pantalla
-    screenSize.addListener(mediaQuery)
-}//menuHover:fin
+    mediaQuery.addListener(menuHover)
+}//Menu Hover :fin
 ```
