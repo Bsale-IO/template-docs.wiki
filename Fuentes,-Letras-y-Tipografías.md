@@ -44,12 +44,17 @@ Si quieres que sólo los títulos (`h1`,`h2`,`h3`, etc...) usen una fuente en pa
 
 ## Cargar de tipografías mediante @font-face
 
-Si necesitas cargar una tipografía que no esté presente en ninguna librería de las antes presentadas puedes cargar una fuente directamente en el menú archivos mediante `@font-face`
-Para esto debes hacer lo siguiente: 
+❌ **NO USAR** `TTF`, `OTF`, `PostScript`, etc...
 
-En este tutorial cargaremos la fuente **Roboto**
+✔️ **SÓLO USAR** `WOFF`
 
-1. Obtener la fuente en formato `ttf`, en este caso `Roboto-Regular.ttf`, y transformarla a formato `woff` ([transforma tu tipografia aquí](https://convertio.co/es/ttf-woff/)) que es el formato para fuentes de web, para un mejor desempeño también puedes usar `woff2` pero este no es soportado por algunos navegadores como safari.
+### Transformar a WOFF
+* [TTF a WOFF](https://convertio.co/es/ttf-woff/)
+* [OTF a WOFF](https://convertio.co/es/otf-woff/)
+
+### Cargar Fuente en Bsale
+
+1. Necesitas que la fuente este en formato `WOFF`
 
 2. Carga la fuente (`Roboto-Regular.woff`) en el menú `diseño` > `archivos`
 
@@ -61,17 +66,6 @@ En este tutorial cargaremos la fuente **Roboto**
 >     font-weight: normal;
 > }
 > ```
-> #### Alternativa `WOFF2`
-> Para emplear woff2 es necesario cargar tanto woff como woff2 e indicar su formato, esto para que los navegadores que no soportan woff2 puedan cargar la tipografía en woff 
-> ```css
-> @font-face{
->     font-family: "Roboto";
->     src: url("{{'Roboto-Regular.woff2'  | asset_url }}") format("woff2"),
->          url("{{'Roboto-Regular.woff'  | asset_url }}") format("woff");
->     font-weight: normal;
-> }
-> ```
-
 > | configuración | significado |
 > | ------------- | ----------- |
 > | font-family | nombre que tendrá la familia |
