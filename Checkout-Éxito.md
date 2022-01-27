@@ -43,7 +43,7 @@ Corresponde al detalle de la venta.
 ## Detalle de carro:
 mantiene estructura de `cart_d`.
 
-```js
+```liquid
 
 {% for item in cart %}
      {{item.quantity}}
@@ -79,7 +79,7 @@ mantiene estructura de `cart_d`.
 
 ## Medio pago Transferencia 
 
-SI el medio de pago es una transferencia bancaria la variable checkout.pay.commonData.PAY_BANK_NAME vendrá definida por el nombre del banco a transferir
+SI el medio de pago es una transferencia bancaria la variable `checkout.pay.commonData.PAY_BANK_NAME` vendrá definida por el nombre del banco a transferir
 
 | variable | valor | 
 | -------- | ----- |
@@ -89,6 +89,17 @@ SI el medio de pago es una transferencia bancaria la variable checkout.pay.commo
 |`{{checkout.pay.commonData.ACCOUNT_NAME}}` | Titular de la cuenta|
 |`{{checkout.pay.commonData.PAY_BANK_RUT}}` | Identificación del titular |
 |`{{checkout.pay.commonData.PAY_BANK_EMAIL}}` | Correo del titular|
+
+De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medio de pago 
+
+```liquid
+{% if checkout.pay.commonData.PAY_BANK_NAME %}
+   pago con transferencia 
+{% else %}
+   pago con otro medio de pago
+{% endif %}
+```
+
 
 
 ## Componentes
@@ -103,7 +114,7 @@ SI el medio de pago es una transferencia bancaria la variable checkout.pay.commo
 
 
 ### Checkout éxito
-```django
+```liquid
 {{ 'load checkout' | get_component }}
 <!-- v2 --->
 <div class="container">
