@@ -77,7 +77,18 @@ mantiene estructura de `cart_d`.
 |`{{item.link}}`|link del producto en el sitio|
 |`{{item.description}}`|descripción del producto|
 
+## Medio pago Transferencia 
 
+SI el medio de pago es una transferencia bancaria la variable checkout.pay.commonData.PAY_BANK_NAME vendrá definida por el nombre del banco a transferir
+
+| variable | valor | 
+| -------- | ----- |
+|`{{checkout.pay.commonData.PAY_BANK_NAME }}` | Nombre del banco   |                   
+|`{{checkout.pay.commonData.PAY_BANK_TYPE}}` | Tipo de Cuenta|
+|`{{checkout.pay.commonData.PAY_BANK_ACCOUNT}}` | Numero de cuenta |
+|`{{checkout.pay.commonData.ACCOUNT_NAME}}` | Titular de la cuenta|
+|`{{checkout.pay.commonData.PAY_BANK_RUT}}` | Identificación del titular |
+|`{{checkout.pay.commonData.PAY_BANK_EMAIL}}` | Correo del titular|
 
 
 ## Componentes
