@@ -156,7 +156,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
             </div>
         </section>
         <section class="col-md-6 col-lg-4">
-            {%if checkout.storePick == 0%}
+            {% if checkout.storePick == 0 %}
                 <div class="card mb-3">
                     <h5 class="card-header">Despacho a Domicilio</h5>
                     <ul class="list-group list-group-flush">
@@ -174,9 +174,9 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                                 </div>
                                 <div class="col pl-0">
                                     {{checkout.street | capitalize }}
-                                    {% if checkout.buildingNum %} Depto. {{checkout.buildingNum}} {%endif%}</br>
+                                    {% if checkout.buildingNum %} Depto. {{checkout.buildingNum}} {% endif %}</br>
                                     {{checkout.cityZone | capitalize }}</br>
-                                    {{checkout.state | capitalize }}{% if checkout.postcode.size > 0 %}, {{checkout.postcode}}{%endif%}
+                                    {{checkout.state | capitalize }}{% if checkout.postcode.size > 0 %}, {{checkout.postcode}}{% endif %}
                                 </div>
                             </div>
                         </li>
@@ -209,9 +209,9 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                                     {% endif %}
                                     {% if storeDeliveredInfo.country %}
                                         {{storeDeliveredInfo.country}}
-                                    {%endif%}
+                                    {% endif %}
                                     <div class="mt-2">
-                                        {% capture map %}{{storeDeliveredInfo.address}} {{storeDeliveredInfo.municipality}} {{storeDeliveredInfo.city }} {{storeDeliveredInfo.country}}{%endcapture%} 
+                                        {% capture map %}{{ storeDeliveredInfo.address }} {{ storeDeliveredInfo.municipality }} {{ storeDeliveredInfo.city }} {{storeDeliveredInfo.country}}{% endcapture %} 
                                         <a  class="d-print-none btn-sm btn-primary" 
                                             href="https://www.google.com/maps/place/{{map | url_encode}}"
                                             target="_blank">Ver Mapa</a>
@@ -230,7 +230,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                             <span class="badge badge-pill badge-light">
                             {% case site.countryIso %}
                                 {% when "cl" %}Rut
-                                {%else %}DNI
+                                {% else %}DNI
                             {% endcase %}
                             </span>
                             {{checkout.pickCode}}
@@ -294,7 +294,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                                     <span class="badge badge-pill badge-light">
                                         {% case site.countryIso %}
                                             {% when 'cl'%}Rut
-                                            {%else%}DNI
+                                            {% else %}DNI
                                         {% endcase %}
                                     </span>
                                 </div>
@@ -320,7 +320,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                 {% endif %}
                 <div class="card-footer d-print-none">
                     <small class="text-muted">
-                        Una vez confirmado el pago habilitaremos tu compra para <strong>{%if checkout.storePick == 0%} Despacho{% else %} Retiro en tienda {%endif%}</strong> 
+                        Una vez confirmado el pago habilitaremos tu compra para <strong>{% if checkout.storePick == 0 %} Despacho{% else %} Retiro en tienda {% endif %}</strong> 
                     </small>
                     <div class="input-group mt-2 d-print-none">
                         <select id="irbanco" class="custom-select item">
@@ -382,7 +382,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                     </div><!-- input-group -->
                 </div>
        <!-- si el tipo de pago es yape imprime imagen QR --> 
-        {% elsif  checkout.pay.name == "Yape"%}
+        {% elsif  checkout.pay.name == "Yape" %}
             <div class="row ">
                 <div class="col-md-6 col-lg-12">  
                     <div class="card-body">
@@ -410,8 +410,8 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                     <li>Abre tu <strong>Aplicación Yape</strong></li>
                     <li>Escanea este Código QR</li>
                     <li>Una vez confirmado el pago podemos habilitar tu compra para 
-                    <strong>{%if checkout.storePick == 0%} Despacho
-                        {% else %} Retiro en tienda {%endif%}</strong></li>
+                    <strong>{% if checkout.storePick == 0 %} Despacho
+                        {% else %} Retiro en tienda {% endif %}</strong></li>
                 </ul>
             </div>
         {% else %}
@@ -456,7 +456,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                 <img src="{{site.logo}}" style="transform: rotate(-45deg);">
             </div>
             <!-- marca de agua:fin -->
-            {%for item in cart%}
+            {% for item in cart %}
                     <div class="row text-lg-right {% unless forloop.last %}mb-2{% endunless %}">
                         <!-- imagen --> 
                         <div class="col-2 col-md-1 pr-0">
@@ -488,7 +488,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                         </section>
                     </div>
                 </li>
-            {%endfor%}
+            {% endfor %}
         </div>
         <div class="card-footer">
             <div class="row text-right">
@@ -508,7 +508,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                     </div>
               
                 {% endif %}
-                {%if checkout.shippingReceivable == 0%}
+                {% if checkout.shippingReceivable == 0%}
                     <div class="col-6 col-md-9">
                         Despacho
                     </div>
