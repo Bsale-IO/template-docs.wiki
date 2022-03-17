@@ -4,7 +4,8 @@
 G-
 ```
 
-## ⚠ Requiere Actualización 
+## ⚠ Requiere Actualización si tienes un template anterior a 2022
+
 Para poder actualizar a la versión GA4 necesitas:
 
 1. Revisar que tu template este usando la versión [⚠Bsale 5.5](Bsale-Versión#55-beta)
