@@ -4,7 +4,7 @@
 * [[ Componentes | Componente ]]
 * [[ Plantillas ]]
 * [[ Correos de Compra ]]
-* [[ plug in ]]
+* [[ Plugins ]]
 
 ### [[ Objeto Bsale ]]
 
