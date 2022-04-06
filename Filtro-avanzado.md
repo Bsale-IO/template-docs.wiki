@@ -10,25 +10,25 @@
 ## Ocultar Atributos 
 Escribe el nombre del atributo a borrar en la lista deleteAttributes
 ```django
-{% assign deleteAttibutes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
+{% assign deleteAttributes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
 ```
 ### Ocultar atributo color
 ```django
-{% assign deleteAttibutes = "Color" | split: ',' %}
+{% assign deleteAttributes = "Color" | split: ',' %}
 ```
 ### Ocultar atributo Color y Talla
 ```django
-{% assign deleteAttibutes = "Color,Talla" | split: ',' %}
+{% assign deleteAttributes = "Color,Talla" | split: ',' %}
 ```
 ### Ocultar marca de producto y atributo Talla
 ```django
-{% assign deleteAttibutes = "Brands,Talla" | split: ',' %}
+{% assign deleteAttributes = "Brands,Talla" | split: ',' %}
 ```
 
 
 ## Componente "Coleccion - Buscador - Marca > filtros"
 ```django
-{% assign deleteAttibutes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
+{% assign deleteAttributes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
 
 <div class="col-lg-3">
     <aside class="bs-collection-filter">
@@ -87,7 +87,7 @@ Escribe el nombre del atributo a borrar en la lista deleteAttributes
            
                 {% for attr in collection.attributes %}
                     {%assign flagAttr = false %}
-                    {% for del in deleteAttibutes %}
+                    {% for del in deleteAttributes %}
                         {% if attr[0] == del %}
                             {%assign flagAttr = true %}
                             {{break}}
