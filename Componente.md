@@ -36,7 +36,7 @@
   * [[Facebook messenger Whatsapp]]
   * [[Facebook comentarios]]
 * [[Compartir en redes sociales]]
-* [[Body | Componente BODY]]
+* [[Collection lazy load | Componente Collection lazy load]]
 
 ## Componentes Funcionales
 
