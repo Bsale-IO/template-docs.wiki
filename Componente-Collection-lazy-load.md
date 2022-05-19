@@ -2,8 +2,7 @@ Componente cascarón
 
 Nombre: `Inicio > coleccion lazy load`
 
-`
-
+```css
 {% for collection in collections %}
     <section class="row" style="height: 100vh;">
         <div class="col-12 lazy__load"
@@ -18,5 +17,5 @@ Nombre: `Inicio > coleccion lazy load`
         </div>
     </section>
 {%endfor %}
+```
 
-`
