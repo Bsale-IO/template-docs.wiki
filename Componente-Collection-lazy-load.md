@@ -2,7 +2,9 @@
 
 Nombre: `Inicio > coleccion lazy load`
 
-Este componente se encarga de agregar el "Esqueleto" de las colecciones lazy load
+Este componente es utilizado internamente en el filtro `get_lazy_collection`
+y se encarga de agregar el "Esqueleto" de las colecciones lazy load
+
 > Para que un contenedor pueda tener "lazy loading" debe tener la clase **"lazy__load"**
 
 ```css
@@ -184,20 +186,80 @@ Bsale.collections.push(new Collection({
 
 Nombre: `Lazy loading skeleton`
 
-Este componente dibuja elementos que simulan la carga de una colección y sus productos
+Este componente dibuja elementos que simulan la carga de una colección y sus productos.
+
+Uso del componente con el filtro `get_lazy_collection`:
 ```css
-{% for collection in collections %}
-    <section class="row" style="height: 100vh;">
-        <div class="col-12 lazy__load"
-             data-slug="{{collection.link}}"
-             data-param-limit="{{collection.limit}}"
-             data-param-offset="{{collection.offset}}"
-             data-param-title="{{collection.title}}"
-             data-param-style_component="{{collection.style_component}}">
-            <div class="product__content">
-                {{ 'Lazy loading skeleton' | get_component }}
+ @products_lazy_load: Plantilla de colección
+ @limit: Cantidad de productos a obtener de la colección
+ @offset: Posición inicial para obtener los productos
+
+ {{ "Collection1;Collection2;Collection3;..." | get_lazy_collection: @products_lazy_load, @limit, @offset }}
+```
+
+Es totalmente configurable y adaptable al diseño de la tienda.
+```css
+<style>
+    .lazy_box_loading {
+      background-image: linear-gradient(to right, dimgray, rgba(0, 0, 0, 0.2), dimgray);
+      background-size: 400% 400%;
+      animation: anim__products 3s ease infinite;
+    }
+    
+    .lazy_box {
+      width: 255px;  
+    }
+    
+    .lazy_box_coll_name {
+      display: block;
+      width: 50%;
+      height: 36px;
+      margin: auto;
+      margin-bottom: 1em;
+    }
+    
+    .lazy_box_picture {
+      width: 100%;
+      height: 255px;
+      margin-bottom: 0.5em;
+    }
+    
+    .lazy_box_title {
+      width: 100%;
+      height: 19px;
+      margin-bottom: 0.5em;
+    }
+    
+    .lazy_box_price {
+      width: 50%;
+      height: 24px;
+      margin-bottom: 0.5em;
+      float: right;
+    }
+    
+    @keyframes anim__products {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+</style>
+
+<div class="lazy_loading_container">
+<a class="lazy_box_loading lazy_box_coll_name"><h2 class="bs-title"></h2></a>
+    <div class="row justify-content-between">
+        {% for i in (1..6) %}
+            <div class="lazy_box">
+                <div class="lazy_box_loading lazy_box_picture"></div>
+                <h6 class="lazy_box_loading lazy_box_title"></h6>
+                <div class="lazy_box_loading lazy_box_price"></div>
             </div>
-        </div>
-    </section>
-{%endfor %}
+        {% endfor %}
+    </div>
+</div>
 ```
