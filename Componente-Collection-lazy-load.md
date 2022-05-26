@@ -1,9 +1,9 @@
-Componente cascarón
+### Componente cascarón
 
 Nombre: `Inicio > coleccion lazy load`
-> Para que un contenedor pueda tener "lazy loading" debe tener la clase **"lazy__load"**
 
 Este componente se encarga de agregar el "Esqueleto" de las colecciones lazy load
+> Para que un contenedor pueda tener "lazy loading" debe tener la clase **"lazy__load"**
 
 ```css
 {% for collection in collections %}
@@ -21,12 +21,13 @@ Este componente se encarga de agregar el "Esqueleto" de las colecciones lazy loa
     </section>
 {%endfor %}
 ```
-
-Componente de productos de la colección
+***
+### Componente de productos de la colección
 
 Nombre: `Productos lazy load`
 
-En este componente se carga los productos a las colecciones lazy load
+En este componente se carga los productos por cada colección lazy load
+> Este componente puede ser reemplazado por otro que sea más acorde al diseño de la tienda
 ```css
 {% assign discount_format = "tag"%}
 
@@ -177,4 +178,26 @@ Bsale.collections.push(new Collection({
         {% endfor %}
     </div>
 </div>
+```
+***
+### Componente de carga (pantalla de carga de colección)
+
+Nombre: `Lazy loading skeleton`
+
+Este componente dibuja elementos que simulan la carga de una colección y sus productos
+```css
+{% for collection in collections %}
+    <section class="row" style="height: 100vh;">
+        <div class="col-12 lazy__load"
+             data-slug="{{collection.link}}"
+             data-param-limit="{{collection.limit}}"
+             data-param-offset="{{collection.offset}}"
+             data-param-title="{{collection.title}}"
+             data-param-style_component="{{collection.style_component}}">
+            <div class="product__content">
+                {{ 'Lazy loading skeleton' | get_component }}
+            </div>
+        </div>
+    </section>
+{%endfor %}
 ```
