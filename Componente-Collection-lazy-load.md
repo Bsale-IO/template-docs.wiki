@@ -207,7 +207,9 @@ Es totalmente configurable y adaptable al diseño de la tienda.
     }
     
     .lazy_box {
-      width: 255px;  
+      width: 255px;
+      margin: auto;
+      margin-bottom: 1em;
     }
     
     .lazy_box_coll_name {
@@ -253,7 +255,7 @@ Es totalmente configurable y adaptable al diseño de la tienda.
 <div class="lazy_loading_container">
 <a class="lazy_box_loading lazy_box_coll_name"><h2 class="bs-title"></h2></a>
     <div class="row justify-content-between">
-        {% for i in (1..6) %}
+        {% for i in (1..4) %}
             <div class="lazy_box">
                 <div class="lazy_box_loading lazy_box_picture"></div>
                 <h6 class="lazy_box_loading lazy_box_title"></h6>
