@@ -1,3 +1,5 @@
+# Beta, requiere servidor beta
+
 ### Componente cascarón
 
 Nombre: `Inicio > coleccion lazy load`
