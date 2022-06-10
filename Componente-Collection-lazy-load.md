@@ -9,7 +9,7 @@ y se encarga de agregar el "Esqueleto" de las colecciones lazy load
 
 ```css
 {% for collection in collections %}
-    <section class="row" style="height: 100vh;">
+    <section class="row">
         <div class="col-12 lazy__load"
              data-slug="{{collection.link}}"
              data-param-limit="{{collection.limit}}"
