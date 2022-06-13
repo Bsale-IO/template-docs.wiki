@@ -50,14 +50,6 @@ En este componente se carga los productos por cada colección lazy load
 
 {% assign pixel = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' %}
 
-<script>
- // script necesario para inicializar los productos de la coleccion en el objetivo Bsale y que se puedan agregar al carro.
-Bsale.collections.push(new Collection({
-    name: '{{title}}',
-    items: {{collection | json_encode}}
-}));
-</script>
-
 <div class="bs-collection">
 
     <div class id="bs-collection-summary"></div>
