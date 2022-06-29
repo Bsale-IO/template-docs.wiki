@@ -157,7 +157,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{product.title | replace: '"','&#34;'}} {{product.finalPrice | money_filter}} {%endif%}",
                     {% if product.brand.name %}
                         "brand": {
-                        "@type": "Thing",
+                        "@type": "Brand",
                         "name": "{{product.brand.name | replace: '"','&#34;'}}"
                         },
                     {% endif %}
