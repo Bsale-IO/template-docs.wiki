@@ -7,9 +7,9 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión Agosto 2021
+## Versión Junio 2022
 ```liquid
-<!-- versión agosto 2021-->
+<!-- versión junio 2022-->
 <script>
     {{variant | json_encode}}
 </script>
@@ -53,7 +53,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             {% assign _brand = brand.br_name | replace: '"','&#34;' %}
             "@context": "http://schema.org/",
             "@type": "Product",
-            {% if brand.br_name %}"brand": {"@type": "Thing", "name": "{{_brand}}"},{% endif %}
+            {% if brand.br_name %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
             "name": "{{_name}}",
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
             "url": "{{current_url}}",
