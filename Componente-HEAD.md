@@ -15,7 +15,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ 'script js' | get_component }}
 {{ 'Google Ads Words' | get_component }}
 <!-- extensions -->
-{{ site | get_extensions }}
+{{ this | get_extensions }}
 ```
 
 Donde poner el componente **head** dentro de una [[Plantilla | Plantillas]]
