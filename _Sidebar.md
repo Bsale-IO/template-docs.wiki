@@ -4,7 +4,7 @@
 * [[ Componentes | Componente ]]
 * [[ Plantillas ]]
 * [[ Correos de Compra ]]
-* [[ Extensiones ]] 🆕
+* [[ Extensiones ]] 🟠_nuevo_
 
 ### [[ Objeto Bsale ]]
 
