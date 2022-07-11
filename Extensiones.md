@@ -12,5 +12,5 @@ Para poder agregar extensiones a tu sitio web es necesario agregar el filtro `ge
 {{ 'script js' | get_component }}
 {{ 'Google Ads Words' | get_component }}
 <!-- extensions -->
-{{ site | get_extensions }}
+{{ this | get_extensions }}
 ```
