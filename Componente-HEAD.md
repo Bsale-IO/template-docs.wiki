@@ -5,13 +5,17 @@ Es un componente básico que debe ir dentro de la etiqueta `<head>`
 Dentro del componente **head** debes llamar a los siguientes componentes
 
 ```liquid
-{{ 'Metadata' | get_component }}
-{{ 'estilos css' | get_component }}
-{{ 'script js' | get_component }}
-{{ 'tagmanager - head' | get_component }}
+<!-- head Bsale 5.5 -->
+{{ 'load head' | get_component }}
+{{ 'metadata' | get_component }}
+{{ 'style css' | get_component }}
 {{ 'analytics' | get_component }}
+{{ 'tagmanager - head' | get_component }}
 {{ 'facebook_pixel' | get_component }}
+{{ 'script js' | get_component }}
 {{ 'Google Ads Words' | get_component }}
+<!-- extensions -->
+{{ site | get_extensions }}
 ```
 
 Donde poner el componente **head** dentro de una [[Plantilla | Plantillas]]
