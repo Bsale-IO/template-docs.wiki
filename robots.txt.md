@@ -8,60 +8,60 @@ Para cargar el robots en tu ecommerce debes:
 
 ```liquid
 {% if canonical_url contains 'bsalemarket' %}
-    User-agent: *  
-    Disallow: /
+User-agent: *  
+Disallow: /
 {% else %}
-    # @Bsale {{'today'| date: '%Y'}}
-    
-    {% capture allow %}
-    Allow: /$
-    Allow: /product/*
-    Allow: /collection/*
-    Allow: /brand/*
-    Allow: /sheet/*
-    Allow: /article/*
-    Allow: /blog
-    Allow: /policies/*
-    Allow: /robots.txt
-    Allow: /sitemap.xml
-    Disallow: /
-    {% endcapture %}
+# @Bsale {{'today'| date: '%Y'}}
 
-    # Buscadores 
-    
-    User-agent: Googlebot {{allow}} 
-    User-agent: Googlebot-image {{allow}}
-    User-agent: Googlebot-video {{allow}}
-    User-agent: Googlenot-news {{allow}}
-    User-agent: Mediapartners-Google {{allow}} 
-    User-agent: AdsBot-Google {{allow}} 
-    User-agent: AdsBot-Google-Mobile {{allow}} 
-    User-agent: AdsBot-Google-Mobile-Apps {{allow}} 
-    User-agent: Storebot-Google {{allow}} 
-    User-agent: Bingbot {{allow}}     
-    User-agent: Applebot {{allow}}   
+{% capture allow %}
+Allow: /$
+Allow: /product/*
+Allow: /collection/*
+Allow: /brand/*
+Allow: /sheet/*
+Allow: /article/*
+Allow: /blog
+Allow: /policies/*
+Allow: /robots.txt
+Allow: /sitemap.xml
+Disallow: /
+{% endcapture %}
 
-    # Redes Sociales
-    
-    User-agent: FacebookExternalHit {{allow}} 
-    User-agent: Twitterbot {{allow}} 
-    User-agent: LinkedInBot {{allow}} 
-    User-agent: Pinterestbot {{allow}}
+# Buscadores 
 
-    # Marketing Robots
-    
-    User-agent: ia_archiver {{allow}}
-    User-agent: rogerbot {{allow}}
-    User-agent: DotBot  {{allow}}
+User-agent: Googlebot {{allow}} 
+User-agent: Googlebot-image {{allow}}
+User-agent: Googlebot-video {{allow}}
+User-agent: Googlenot-news {{allow}}
+User-agent: Mediapartners-Google {{allow}} 
+User-agent: AdsBot-Google {{allow}} 
+User-agent: AdsBot-Google-Mobile {{allow}} 
+User-agent: AdsBot-Google-Mobile-Apps {{allow}} 
+User-agent: Storebot-Google {{allow}} 
+User-agent: Bingbot {{allow}}     
+User-agent: Applebot {{allow}}   
 
-    # Resto de agentes sólo el home
-    User-agent: *
-    Crawl-delay:120
-    Allow: /$
-    Disallow: /
+# Redes Sociales
 
-    # Sitemap
-    Sitemap: {{canonical_url}}/sitemap.xml
+User-agent: FacebookExternalHit {{allow}} 
+User-agent: Twitterbot {{allow}} 
+User-agent: LinkedInBot {{allow}} 
+User-agent: Pinterestbot {{allow}}
+
+# Marketing Robots
+
+User-agent: ia_archiver {{allow}}
+User-agent: rogerbot {{allow}}
+User-agent: DotBot  {{allow}}
+
+# Resto de agentes sólo el home
+User-agent: *
+Crawl-delay:120
+Allow: /$
+Disallow: /
+
+# Sitemap
+Sitemap: {{canonical_url}}/sitemap.xml
 {% endif %}
 ```
 > * Si la URL contiene bsalemarket bloquea todos los robots
