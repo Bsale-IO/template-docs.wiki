@@ -28,6 +28,7 @@ Disallow: /
 {% endcapture %}
 
 User-agent: Googlebot {{allow}} 
+User-agent: Googlebot-image {{allow}}
 User-agent: Mediapartners-Google {{allow}} 
 User-agent: AdsBot-Google-Mobile {{allow}} 
 User-agent: AdsBot-Google {{allow}} 
