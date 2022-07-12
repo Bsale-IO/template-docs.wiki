@@ -6,9 +6,7 @@ Para cargar el robots en tu ecommerce debes:
    > Es importante que el archivo tenga el nombre **_robots.txt_**, no puede tener otro nombre
 3. En dicho archivo debes pegar el siguiente código. 
 
-```django
-
-
+```liquid
 {% if canonical_url contains 'bsalemarket' %}
 User-agent: *  
 Disallow: /
@@ -23,6 +21,7 @@ Allow: /brand/*
 Allow: /sheet/*
 Allow: /article/*
 Allow: /blog
+Allow: /policies/*
 Allow: /robots.txt
 Allow: /sitemap.xml
 Disallow: /
@@ -49,8 +48,6 @@ Disallow: /
 # Sitemap
 Sitemap: {{canonical_url}}/sitemap.xml
 {% endif %}
-
-
 ```
 > * Si la URL contiene bsalemarket bloquea todos los robots
 > * De los robots de **Google, Bing y Apple** permite las páginas de Productos, Colecciones, Marcas, Páginas (sheet), Artículos, robots y sitemap
