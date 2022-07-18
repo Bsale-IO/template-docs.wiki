@@ -32,6 +32,8 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 1.  [[certificacion]]
 
 
+## Implementación
+
 Donde poner el componente **head** dentro de una [[Plantilla | Plantillas]]
 ```html
 <!DOCTYPE html>
