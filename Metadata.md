@@ -34,27 +34,26 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
         {% endif %}
     {% endfor %}
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-<!-- canonical -->
-    <!-- canonical: sólo se indica cuando no hay filtros aplicados -->
-    {% unless canonical_url contains "?" %}
-        <link rel="canonical" href="{{current_url}}"/>
-    {% endunless %}
-    
+
+    <!-- URL -->
     <meta property="og:url" content="{{current_url}}">
     <meta property="og:site_name" content="{{ site.name }}" />
-    
-    <!-- prev page -->
+    {% unless current_url contains "?" %}
+        <!-- canonical: sólo se indica cuando no hay filtros aplicados -->
+        <link rel="canonical" href="{{current_url}}"/>
+    {% endunless%}
     {% if pagination.prev %}
-    <link rel="prev" href="{{site.url | prepend:'https://' | append: pagination.prev }}"/>
-    {% endif %}
-    <!-- next page -->
+        <!-- prev page -->
+        <link rel="prev" href="{{site.url | prepend:'https://' | append: pagination.prev }}"/>
+    {% endif -%}
     {% if pagination.next %}
-    <link rel="next" href="{{site.url | prepend:'https://' | append: pagination.next }}"/>
+        <!-- next page -->
+        <link rel="next" href="{{site.url | prepend:'https://' | append: pagination.next }}"/>
     {% endif %}
 <!-- robots -->
     {% if current_url contains 'bsalemarket.com' or current_url contains '/products' or product.collections.size <= 0 %}
         <meta name="robots" content="noindex, nofollow" />
-    {%elsif current_url contains '/cart' or current_url contains '?'  %}
+    {% elsif current_url contains '/cart' or current_url contains '?'  %}
         <meta name="robots" content="noindex, follow" />
     {%else%}
         <meta name="robots" content="index, follow" />
@@ -209,7 +208,6 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
         <meta property="og:image" content="{{site.logo | image_url}}">
 <!-- end meta home -->
 {%endif%}
-{{'metadata > certification'| get_component }}
 ```
 
 ## Componente metadata > certification
