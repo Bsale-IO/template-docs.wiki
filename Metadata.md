@@ -9,15 +9,12 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 - [Linkedin](https://www.linkedin.com/post-inspector/)
 - [Pinterest](https://developers.pinterest.com/tools/url-debugger/)
 
-
-
-
 ## Componente Metadata
 
 - Este componente debe ponerlo dentro del [[Componente Head]], 
 
 ```liquid
-<!-- meta generico -->
+<!-- meta generico version JULIO 2022 -->
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -208,15 +205,3 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
         <meta property="og:image" content="{{site.logo | image_url}}">
 <!-- end meta home -->
 {%endif%}
-```
-
-## Componente metadata > certification
-
-Es un componente que te permite pegar meta-etiquetas de certicación cómo por ejemplo certificación de dominio de facebook 
-
-### Ejemplo
- 
-No copies este código, el código de certificación es exclusiva de cada cuenta de facebook 
-```html
-<meta name="facebook-domain-verification" content="qfksux0hk38iknbpm8purryfk4uw2d" />
-```
