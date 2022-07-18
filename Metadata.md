@@ -16,10 +16,7 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 
 - Este componente debe ponerlo dentro del [[Componente Head]], 
 
-```django
-<script>console.log('%cBsale:','padding:3px;color:#fff;background-color:#ff6815', '{{site.cpnId}} | {{site.name}}');</script>
-
-<meta name="theme-color" content="#c4c4c4"><!-- color de barra de chrome, por defecto gris-->
+```liquid
 <!-- meta generico -->
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -38,17 +35,30 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
     {% endfor %}
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <!-- canonical -->
-    <link rel="canonical" href="{{current_url}}"/>
+    <!-- canonical: sólo se indica cuando no hay filtros aplicados -->
+    {% unless canonical_url contains "?" %}
+        <link rel="canonical" href="{{current_url}}"/>
+    {% endunless %}
+    
     <meta property="og:url" content="{{current_url}}">
     <meta property="og:site_name" content="{{ site.name }}" />
+    
+    <!-- prev page -->
+    {% if pagination.prev %}
+    <link rel="prev" href="{{site.url | prepend:'https://' | append: pagination.prev }}"/>
+    {% endif %}
+    <!-- next page -->
+    {% if pagination.next %}
+    <link rel="next" href="{{site.url | prepend:'https://' | append: pagination.next }}"/>
+    {% endif %}
 <!-- robots -->
     {% if current_url contains 'bsalemarket.com' or current_url contains '/products' or product.collections.size <= 0 %}
         <meta name="robots" content="noindex, nofollow" />
-    {%elsif current_url contains '/cart' or current_url contains '?search'  %}
+    {%elsif current_url contains '/cart' or current_url contains '?'  %}
         <meta name="robots" content="noindex, follow" />
     {%else%}
         <meta name="robots" content="index, follow" />
-    {%endif%}   
+    {%endif%}    
 <!-- end meta generico -->
 <!-- favicon-->
 {% if site.favicon.size > 0 %}
