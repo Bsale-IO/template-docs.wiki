@@ -1,4 +1,4 @@
-Es un componente no puede pegar certificaciones para verificar el dominio de tu sitio requeridas por terceros, por ejemplo 
+Es un componente ubicado dentro del [[componente HEAD]] no puede pegar certificaciones para verificar el dominio de tu sitio requeridas por terceros, por ejemplo 
 
 ⚠️ NO COPIES es código, solo es un ejemplo
 
