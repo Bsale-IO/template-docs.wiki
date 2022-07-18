@@ -20,6 +20,10 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ this | get_extensions }}
 ```
 
+### Componentes
+- [[template version]]
+- [[load head | load-json-Bsale#load-head ]]
+
 Donde poner el componente **head** dentro de una [[Plantilla | Plantillas]]
 ```html
 <!DOCTYPE html>
