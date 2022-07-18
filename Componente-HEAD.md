@@ -6,6 +6,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 
 ```liquid
 <!-- head Bsale 5.5 -->
+{{ 'template version' | get_component }}
 {{ 'load head' | get_component }}
 {{ 'metadata' | get_component }}
 {{ 'style css' | get_component }}
@@ -14,6 +15,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ 'facebook_pixel' | get_component }}
 {{ 'script js' | get_component }}
 {{ 'Google Ads Words' | get_component }}
+{{ 'certificacion' | get_component }}
 <!-- extensions -->
 {{ this | get_extensions }}
 ```
