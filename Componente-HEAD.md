@@ -15,7 +15,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ 'facebook_pixel' | get_component }}
 {{ 'script js' | get_component }}
 {{ 'Google Ads Words' | get_component }}
-{{ 'certificacion' | get_component }}
+{{ 'certification' | get_component }}
 <!-- extensions -->
 {{ this | get_extensions }}
 ```
@@ -29,7 +29,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 1.  [[facebook_pixel | Facebook Pixel]]
 1.  [[script js]]
 1.  [[Google Ads Words]]
-1.  [[certificacion]]
+1.  [[certification]]
 
 
 ## Implementación
