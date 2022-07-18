@@ -1,4 +1,5 @@
 Componente ubicado al inicio del componente head, indica la version del template. 
+
 Por favor no borres este componente 
 
 ```liquid
