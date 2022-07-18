@@ -1,4 +1,4 @@
-<sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Metadata</sup></sub>
+<sub><sup>[[Home]] > [[Componente]] > Metadata</sup></sub>
 ## Metadatos 
 - En el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
 
