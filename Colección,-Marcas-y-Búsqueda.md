@@ -241,7 +241,7 @@ En bsale puedes obtener el número de productos por cada página de la colecció
 - Colección de 33 productos
 - Configuracion para mostrar 20 productos por página
 
-```html
+```liquid
 Mostrando {{ collection.products.size }} de {{collection.size}}
 ```
 
