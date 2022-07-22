@@ -233,32 +233,29 @@ En bsale puedes obtener el número de productos por cada página de la colecció
 
 | variable | descripción |
 | -------- | ----------- |
-| `{{item_per_page}}` | número de productos por pagina definido por el cliente | 
-| `{{total_item}}` | número total de productos en la colección | 
+| `collection.products.size` | número de productos visibles en la página de colección |
+| `collection.size` | número total de productos en la colección | 
 
-Sin embargo, para definir el número de productos que esta mostrando la pagina de la colección debe crear una nueva variable 
-`{{item_in_page}}`
+### Utilización 
 
+- Colección de 33 productos
+- Configuracion para mostrar 20 productos por página
 
-
-```js
-{% assign item_in_page = item_per_page %}
-{% for i in collection %}
-   {%if forloop.last %} 
-      {% if forloop.index < item_per_page %} 
-         {% assign item_in_page = forloop.index %}
-      {%endif%}
-   {%endif%}
-{% endfor %}
-{%if total_item == 0%}
-   {% assign item_in_page = 0 %}
-{% endif %}
-```
-
-Utilización 
 ```html
-<span>{{item_in_page}}</span> de <span>{{total_item}}</small>
+Mostrando {{ collection.products.size }} de {{collection.size}}
 ```
+
+#### Página 1
+```html
+Mostrando 20 de 33
+```
+
+#### Página 2
+```html
+Mostrando 13 de 33
+```
+
+
 
 ## Imágen en la colección
 
