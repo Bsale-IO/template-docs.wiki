@@ -21,23 +21,21 @@ Se utiliza:
 
 | variable | descripción |
 | -------- | ----------- |
-| `{{collection.title}}` | Corresponde al Nombre de la Colección |
-| `{{collection.link}}` | Corresponde al **Link** de la Colección |
-| `{{collection.size}}` | Corresponde a la **Cantidad de ítem** en la Colección |
+| `{{collection.title}}` | Nombre de la Colección |
+| `{{collection.link}}` | **Link** de la Colección |
 | `{{collection.limitPrice}}` | `objeto` que trae el precio más alto y más bajo en un producto dentro de la colección |
 | `{{collection.limitPrice.maxPrice}}` | precio mas alto |
 | `{{collection.limitPrice.minPrice}}` | precio mas bajo |
 | `{{collection.attributes}}` | `objeto` Atributos de los productos asociados en la Colección. |
-| `{{collection.sorting}}` | ***en Beta*** |
-| `{{collection.products}}` | `objeto` Corresponde a los **Productos** de la colección.|
+| `{{collection.sorting}}` | `objeto` lista de filtros de orden |
+| `{{collection.size}}` | Cantidad de items totales de la colección |
+| `{{collection.products.size}}` | Cantidad de productos en la página renderizada de colección |
 | `{{collection.image}}` | Corresponde a la **Url** de la imágen en la colección. |
-
-
 
 ## Mostrar los productos de una colección
 
 ``` css
-{% for product in collection.products %}
+{% for product in collection %}
   {{product.id}}
   {{product.productId}}
   {{product.title}}
