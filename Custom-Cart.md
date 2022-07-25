@@ -1,9 +1,10 @@
 ## Componente inicial:
 Componente que itera los items del carrito y se utiliza para personalizar el carro desplegable.
 
-* component: Objeto que contiene datos generales del componente como el nombre
-* cartItems: Arreglo de items del carrito
-* item: Item del carrito
+* **component**: Objeto que contiene datos generales del componente como el nombre
+* **cartItems**: Arreglo de items del carrito
+* **item**: Item del carrito
+* **component.name**: Nombre del componente
 
 ## Nuevo filtro
 El nuevo filtro 'get_cart_component' esta especialmente diseñado para ser utilizado para obtener este tipo de componente, sin embargo, igual es posible llamarlos mediante el componente normal 'get_component'.
