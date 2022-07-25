@@ -5,13 +5,150 @@ Componente que itera los items del carrito y se utiliza para personalizar el car
 * cartItems: Arreglo de items del carrito
 * item: Item del carrito
 
-```css
+## Nuevo filtro
+El nuevo filtro 'get_cart_component' esta especialmente diseñado para ser utilizado para obtener este tipo de componente, sin embargo, igual es posible llamarlos mediante el componente normal 'get_component'.
+```html
+<div class="container">
+   {{ 'Carro desplegable' | get_cart_component }}
+</div>
+```
+## Contenido
+```html
 <!-- ícono y textos en caso de que el carro esté vacío -->
 {% assign iconCart = '<i class="fas fa-shopping-cart"></i>' %}
-{% assign txtCartEmpty  = 'Bro, tu carro está vacío qwerty.' %}
+{% assign txtCartEmpty  = 'Tu carro está vacío :c' %}
 
+<style>
 
-<div id="cart_dropdown" style="background-color: red;" data-bs="cart.dropdown" class="dropdownContent cart_dropdown" data-component-name="{{ component.name }}">
+/*****************************************************/
+/* Estilos para el carro desplegable  */
+/*****************************************************/
+
+.general_container {
+  display: flex;
+  max-width: calc(100% - 24em);
+}
+
+.container_header_main {
+  width: 100%;
+}
+
+.cart_container {
+  position: sticky;
+  bottom:0;
+  min-width: 24em;
+  background-color: white;
+}
+
+.cart_dropdown {
+  position: sticky;
+  bottom: 0;
+  top: 12%;
+  right: 10.5px;
+  width: 22.5em;
+  height: 85vh;
+  display: flex;
+  border: 1px solid dimgray;
+  border-radius: 0.5em;
+  margin: 0rem auto;
+  flex-direction: column;
+  justify-content: center;
+  transition: top bottom 0.4s;
+}
+
+.cart_dropdown_no_follow {
+  position: absolute;
+  top: auto;
+  left: 5px;
+  right: 5px;
+  bottom: 10px;
+}
+ 
+.quantityButtons {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.quantityButtons > div:nth-child(1) {
+    width: 60%;
+}
+
+button[data-bs="btnCloseDropdown"] {
+    display: none;
+}
+ 
+@media screen and (max-width: 830px) {
+    .general_container {
+        max-width: 100%;
+    }
+    .cart_container {
+        width: 0em;
+        min-width: 0em;
+    }
+    .cart_dropdown {
+        right: initial;
+        top: initial;
+        left: 0;
+        width: 100%;
+    }
+    .cart_dropdown {
+      position: fixed;
+      bottom: 0;
+      top: initial;
+      right: 0px;
+      width: 95%;
+      height: 50vh;
+      flex-direction: column;
+      justify-content: center;
+      transition: top bottom 0.4s;
+    }
+    .containerItemCart {
+      display: flex;
+      justify-content: space-between;
+      max-height: 50vh;
+      height: 8em;
+      margin: 1.1rem 0;
+    }
+    .detailItemCart {
+        margin-bottom: 0em;
+    }
+    .quantityButtons {
+        position: relative;
+        width: 45%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .quantityButtons > div:nth-child(1) {
+        width: 100%;
+    }
+    button[data-bs="btnCloseDropdown"] {
+        display: initial;
+    }
+    .containerItemsCart .cart__item {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        margin-bottom: 1.5em;
+    }
+    .containerItemsCart .cart__item:last-child() {
+        border-bottom: none;
+        margin-bottom: 0em;
+    }
+    .btn_cart_remove {
+        position: absolute;
+        top: -15px;
+        right: 0px;
+        border-radius: 50%;
+        background-color: transparent;
+        color: #2f9001;
+    }
+}
+
+</style>
+
+<!-- CAMBIAR ctName por component.name-->
+<div id="cart_dropdown" data-bs="cart.dropdown" class="dropdownContent cart_dropdown" data-component-name="{{ component.name }}">
     <!-- Carrito vacío -->
     <div id="containerCartEmpty" data-bs="cart.empty" class="containerCartEmpty d-none">
       <i class="fas fa-shopping-cart"></i>
@@ -76,7 +213,7 @@ Componente que itera los items del carrito y se utiliza para personalizar el car
     </div>
     
     <!-- Resumen del carrito -->
-    <div id="footerDropdownCart" data-bs="cart.filled" class="footerDropdownCart d-none"> 
+    <div id="footerDropdownCart" data-bs="cart.filled" class="footerDropdownCart"> 
         <hr>
         <div class="containerSubtotal">
           <h5>
@@ -90,9 +227,10 @@ Componente que itera los items del carrito y se utiliza para personalizar el car
     
         
         <div class="containerButtonGoToPay">
-          <button data-bs="btnCloseDropdown" class="btn btn-secondary mx-1">Cerrar</button>
+          <button type="button" data-bs="btnCloseDropdown" class="btn btn-secondary mx-1">Cerrar</button>
           <a data-bs="cart.continue" href="/cart/display/" class="btn btn-primary mx-1"> Continuar <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </div>
+
 ```
