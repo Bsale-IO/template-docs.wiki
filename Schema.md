@@ -7,16 +7,17 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión Junio 2022
+## Versión agosto 2022
+
 ```liquid
-<!-- versión junio 2022-->
+<!-- versión agosto 2022-->
 <script>
     {{variant | json_encode}}
 </script>
 {% capture collection_description %} {{title}}: {%for product in collection%}{{product.title}}{% if forloop.last%}.{%else%}, {%endif%}{%endfor%}{%endcapture%}
 
 {% capture json %}
-<script type="application/ld+json">
+<script type="application/ld+json" data-schema="Store">
     {
         "@context": "http://schema.org/",
         "@type": "Store",
@@ -32,7 +33,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         }
     }
 </script>
-<script type="application/ld+json">
+<script type="application/ld+json" data-schema="Organization">
     {
         "@context": "http://schema.org/",
         "@type": "Organization",
@@ -47,7 +48,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 </script>
 {%if current_url contains '/product/' %}
     {% for var in variant %}
-        <script type="application/ld+json">
+        <script type="application/ld+json" data-schema="Product">
         {
             {% assign _name = product.title | append:" "| append: var.title | replace: '"','&#34;' %}
             {% assign _brand = brand.br_name | replace: '"','&#34;' %}
@@ -80,7 +81,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     {% endfor %}
     {% if product.brand or product.collections.size > 0 %}
         {% if product.brand %}
-            <script type="application/ld+json">
+            <script type="application/ld+json" data-schema="BreadcrumbList">
             {
                 "@context": "http://schema.org/",
                 "@type": "BreadcrumbList",
@@ -101,7 +102,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             </script>
         {%endif%}
         {% for collection in product.collections %}
-            <script type="application/ld+json">
+            <script type="application/ld+json" data-schema="BreadcrumbList">
             {
                 "@context": "http://schema.org/",
                 "@type": "BreadcrumbList",
@@ -122,7 +123,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             </script>
         {% endfor%}
     {% else %}
-        <script type="application/ld+json">
+        <script type="application/ld+json" data-schema="BreadcrumbList">
         {
                 "@context": "http://schema.org/",
                 "@type": "BreadcrumbList",
@@ -138,7 +139,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         </script>
     {% endif %}
 {% elsif current_url contains '/collection/' or current_url contains '/brand/' %}
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema="itemList">
     {
         "@context": "http://schema.org/",
         "@type": "ItemList",
@@ -181,7 +182,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         ]
     }
     </script>
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema="BreadcrumbList">
     {
         "@context": "http://schema.org/",
         "@type": "BreadcrumbList",
@@ -197,7 +198,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     }
     </script>
 {% elsif current_url contains '/article/' %}
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema="NewsArticle">
     {
         "@context": "http://schema.org/",
         "@type": "NewsArticle",
@@ -224,7 +225,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         "description": "{{article.content | strip_html | replace: '"','&#34;' | truncate: 100, "..."}}"
     }
     </script>
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema="BreadcrumbList">
     {
         "@context": "http://schema.org/",
         "@type": "BreadcrumbList",
@@ -245,7 +246,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     }
     </script>
 {% elsif current_url.size > canonical_url.size and title %}
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-schema="BreadcrumbList">
     {
         "@context": "http://schema.org/",
         "@type": "BreadcrumbList",
@@ -260,7 +261,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     }
     </script>
 {%endif%}
-<script type="application/ld+json">
+<script type="application/ld+json" data-schema="WebSite">
     {
     "@context": "http://schema.org/",
     "@type": "WebSite",
