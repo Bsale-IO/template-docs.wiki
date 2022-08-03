@@ -31,6 +31,7 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 1.  [[script js]]
 1.  [[Google Ads Words]]
 1.  [[certification]]
+1.  [[schema]]
 
 
 ## Implementación
