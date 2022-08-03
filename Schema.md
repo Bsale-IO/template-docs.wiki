@@ -1,6 +1,10 @@
 <sub><sup>[[Home]] > [[Componente]] > [[Componentes SEO]] > Schema</sup></sub>
 
-Este componente permite que diferentes plataformas (google, facebook,etc...) puedan tomar la información de tu sitio web y mostrar información enriquecida de las paginas de tu sitios, debe ir dentro del [[Componente Body]] 
+Este componente permite que diferentes plataformas (google, facebook,etc...) puedan tomar la información de tu sitio web y mostrar información enriquecida de las paginas de tu sitios, debe ir dentro del [[Componente Head]] 
+
+# ⚠️ Importante
+
+Este componente debe estar dentro del <ins>[[Componente Head]]</ins>, su tu template no lo tiene dentro del <ins>[[Componente Head]]</ins> puede generar problemas con algunas extensiones 
 
 ### Test 
 Para poder revisar que los datos estén correctamente cargados puedes testear acá 
@@ -10,7 +14,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 ## Versión agosto 2022
 
 ```liquid
-<!-- versión agosto 2022-->
+<!-- versión Agosto 2022-->
 <script>
     {{variant | json_encode}}
 </script>
@@ -54,6 +58,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             {% assign _brand = brand.br_name | replace: '"','&#34;' %}
             "@context": "http://schema.org/",
             "@type": "Product",
+            "@id": "{{var.id}}",
             {% if brand.br_name %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
             "name": "{{_name}}",
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
@@ -73,8 +78,8 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
                     "valueAddedTaxIncluded": "http://schema.org/True"
                 }],
-                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"},
-                "url": "{{current_url}}"
+                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"}
+                
             }
         }
         </script>
@@ -120,7 +125,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     }
                 ]
             }
-            </script>
+            </script>p
         {% endfor%}
     {% else %}
         <script type="application/ld+json" data-schema="BreadcrumbList">
