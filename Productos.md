@@ -146,7 +146,7 @@ Corresponde a un grupo/arreglo de imágenes del producto.
 ```css
 {% for image in product.images %}
    {{image.id}}
-   {{image.LegendImage}}
+   {{image.legendImage}}
    {{image.href}}
    {{image.state}}
 {%endfor%}
