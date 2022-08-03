@@ -37,7 +37,7 @@
   * [[Facebook comentarios]]
 * [[Compartir en redes sociales]]
 * [[Collection lazy load | Componente Collection lazy load]]
-* [[Customizable Dropdown Cart | Customizable Dropdown Cart]]
+* [[Customizable Shopping Cart | Customizable Shopping Cart]]
 
 ## Componentes Funcionales
 
