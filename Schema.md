@@ -58,7 +58,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             {% assign _brand = brand.br_name | replace: '"','&#34;' %}
             "@context": "http://schema.org/",
             "@type": "Product",
-            "@id": "{{var.id}}",
+            "@id": "{{product.id}}_{{var.id}}",
             {% if brand.br_name %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
             "name": "{{_name}}",
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
@@ -78,9 +78,14 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
                     "valueAddedTaxIncluded": "http://schema.org/True"
                 }],
-                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"}
-                
-            }
+                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"},
+                 "url": "{{current_url}}"
+            },
+            "additionalProperty": [{
+                "@type": "PropertyValue",
+                "propertyID": "item_group_id",
+                "value": "{{product.id}}"
+            }]
         }
         </script>
     {% endfor %}
@@ -125,7 +130,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     }
                 ]
             }
-            </script>p
+            </script>
         {% endfor%}
     {% else %}
         <script type="application/ld+json" data-schema="BreadcrumbList">
