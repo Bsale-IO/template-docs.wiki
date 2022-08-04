@@ -21,6 +21,18 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 {% capture collection_description %} {{title}}: {%for product in collection%}{{product.title}}{% if forloop.last%}.{%else%}, {%endif%}{%endfor%}{%endcapture%}
 
 {% capture json %}
+<script type="application/ld+json" data-schema="WebSite">
+    {
+    "@context": "http://schema.org/",
+    "@type": "WebSite",
+    "url": "{{canonical_url}}",
+    "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{canonical_url}}/search?search_text={search_term_string}",
+        "query-input": "required name=search_term_string"
+    }
+    }
+</script>
 <script type="application/ld+json" data-schema="Store">
     {
         "@context": "http://schema.org/",
@@ -271,18 +283,6 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     }
     </script>
 {%endif%}
-<script type="application/ld+json" data-schema="WebSite">
-    {
-    "@context": "http://schema.org/",
-    "@type": "WebSite",
-    "url": "{{canonical_url}}",
-    "potentialAction": {
-        "@type": "SearchAction",
-        "target": "{{canonical_url}}/search?search_text={search_term_string}",
-        "query-input": "required name=search_term_string"
-    }
-    }
-</script>
 {% endcapture %}
 {{ json | strip_newlines }}
 ```
