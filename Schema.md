@@ -14,11 +14,10 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 ## Versión agosto 2022
 
 ```liquid
-<!-- versión Agosto 2022-->
+<!-- versión Agosto 2022 B-->
 <script>
     {{variant | json_encode}}
 </script>
-{% capture collection_description %} {{title}}: {%for product in collection%}{{product.title}}{% if forloop.last%}.{%else%}, {%endif%}{%endfor%}{%endcapture%}
 
 {% capture json %}
 <script type="application/ld+json" data-schema="WebSite">
@@ -30,7 +29,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         "@type": "SearchAction",
         "target": "{{canonical_url}}/search?search_text={search_term_string}",
         "query-input": "required name=search_term_string"
-    }
+        }
     }
 </script>
 <script type="application/ld+json" data-schema="Store">
@@ -166,7 +165,6 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         "@context": "http://schema.org/",
         "@type": "ItemList",
         "name": "{{ title | replace: '"','&#34;'}}",
-        "description": "{%if collection.description.size > 0%}{{collection.description | strip_html | replace: '"','&#34;'}}{%else%}{{collection_description | strip_html | replace: '"','&#34;' }}{%endif%}",
         "itemListElement": [
         {% for product in collection %}
             {
@@ -284,5 +282,5 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     </script>
 {%endif%}
 {% endcapture %}
-{{ json | strip_newlines }}
+{{json | strip_newlines}}
 ```
