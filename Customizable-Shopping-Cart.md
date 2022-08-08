@@ -8,15 +8,11 @@ Nombre: `Carro de compras` (puede llevar cualquier otro nombre)
 > Uso de get_cart_component: {{ 'Nombre de componente de carrito de compras' | get_cart_component }}
 
 ```css
-<!-- ícono y textos en caso de que el carro esté vacío -->
-{% assign iconCart = '<i class="fas fa-shopping-cart"></i>' %}
-{% assign txtCartEmpty  = 'Tu carrito está vacío' %}
-
 <div data-bs="cart.dropdown" class="dropdownContent" data-component-name="{{ component.name }}">
     <!-- Carrito vacío -->
     <div data-bs="cart.empty" class="containerCartEmpty d-none">
       <i class="fas fa-shopping-cart"></i>
-      <p>{{ txtCartEmpty }}</p>
+      <p>Tu carrito está vacío</p>
       <button data-bs="btnCloseDropdown" class="btn btn-primary mx-1 w-50">Cerrar</button>
     </div>
     
