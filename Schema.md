@@ -14,7 +14,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 ## Versión agosto 2022
 
 ```liquid
-<!-- versión Agosto 2022 B-->
+<!-- versión Agosto 2022 C-->
 <script>
     {{variant | json_encode}}
 </script>
@@ -91,7 +91,6 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "valueAddedTaxIncluded": "http://schema.org/True"
                 }],
                 "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"}
-                
             },
             "additionalProperty": [{
                 "@type": "PropertyValue",
