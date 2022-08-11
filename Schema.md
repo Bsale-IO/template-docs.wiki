@@ -78,6 +78,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             "image":[{% for i in images %}"{{i.href}}"{% unless forloop.last %},{% endunless %}{%endfor%}],
             "offers":{
                 "@type": "Offer",
+                "url": "{{current_url}}",
                 "itemCondition": "https://schema.org/NewCondition",
                 "availability" : {% if var.allowNegativeStock > 0 or var.unlimitedStock > 0 %}"https://schema.org/InStock"{% else %} {% assign st =  var.id | get_stock_variant %}{% if st > 0 %}"https://schema.org/InStock"{%else%}"https://schema.org/OutOfStock"{%endif%}{%endif%},
                 "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
@@ -89,8 +90,8 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
                     "valueAddedTaxIncluded": "http://schema.org/True"
                 }],
-                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"},
-                 "url": "{{current_url}}"
+                "seller": {"@type": "Organization","name": "{{ site.name | replace: '"','&#34;' }}","url": "{{canonical_url}}"}
+                
             },
             "additionalProperty": [{
                 "@type": "PropertyValue",
