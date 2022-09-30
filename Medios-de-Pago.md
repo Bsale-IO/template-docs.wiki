@@ -39,22 +39,21 @@ Desde 2019 es posible obtener los logos de los medios de pago en sus versiones b
 ```
 #### Un ejemplo utilizando `bootstrap 4.3` basado en [template base beta](https://templatebasebeta.bsalemarket.com)
 
-```django
+```liquid
    <section class="row justify-content-center">
       {% assign color = "c" %} <!-- puede ser: "b", "w" o "c" (b = black, w = white, c = color) -->
       {% for pay in pay_types %}
          {% if pay.image != null %}
             <picture class="col-6 col-md">
-               <img class="img-fluid" 
-                    src="{% case color %}
-                            {%when "w" %}
-                               {{ pay.image | replace: ".png","_w.png" }}
-                            {%when "b" %}
-                               {{ pay.image | replace: ".png","_b.png"}}
-                            {%else%}
-                               {{pay.image}}
-                            {%endcase%}" 
-                     title="{{pay.name}}" alt="{{pay.name}}">
+               {% capture image %}
+                  {% case color %}
+                     {%when "w" %}{{ pay.image | replace: ".png","_w.png" }}
+                     {%when "b" %}{{ pay.image | replace: ".png","_b.png"}}
+                     {%else%}{{pay.image}}
+                  {%endcase%}
+               {% endcapture %}
+               <img class="img-fluid" loading="lazy" src="{{image}}" alt="{{pay.name}}"
+                    onerror="this.onerror=null;this.src='{{pay.image}}';">
              </picture>
           {%endif%}
         {% endfor %}
