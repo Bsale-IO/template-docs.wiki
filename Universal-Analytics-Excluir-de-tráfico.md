@@ -15,3 +15,4 @@
 - paypal.com
 - gw.pagofacil.cl
 - pagofacil.cl
+- webpay3g.transbank.cl
