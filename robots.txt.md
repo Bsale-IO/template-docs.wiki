@@ -11,19 +11,25 @@ Para cargar el robots en tu ecommerce debes:
 User-agent: *  
 Disallow: /
 {% else %}
-# @Bsale {{'today'| date: '%Y'}}
+# @Bsale {{'today'| date: '%Y'}} | version 10/2022
 
 {% capture allow %}
+User-agent: Googlebot
 Allow: /$
 Allow: /product/*
 Allow: /collection/*
 Allow: /brand/*
 Allow: /sheet/*
 Allow: /article/*
-Allow: /blog
+Allow: /form/*
 Allow: /policies/*
+Allow: /blog
+Allow: /login
 Allow: /robots.txt
 Allow: /sitemap.xml
+
+Disallow: /*/error/*
+Disallow: /*/save/*
 Disallow: /
 {% endcapture %}
 
