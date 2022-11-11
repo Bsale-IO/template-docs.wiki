@@ -1,6 +1,6 @@
 - Necesita bootstrap 4 para funcionar 
 
-```
+```liquid
 {% assign chat_icon = '<i class="fas fa-comment-dots"></i>' %}
 {% assign close_icon = '<i class="fas fa-times"></i>' %}
 {% assign image = site.logo %}
