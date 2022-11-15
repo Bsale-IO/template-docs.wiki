@@ -2,5 +2,5 @@
 - [[Tag Manager Componente]] `update`
 
 ### Eventos
-- [[Tag Manager con Analytics GA4 Eventos]]
-- [[Tag Manager con Universal Analytics Eventos]]
+- [[Analytics GA4|Tag Manager con Analytics GA4 Eventos]]
+- [[Universal Analytics |Tag Manager con Universal Analytics Eventos]]
