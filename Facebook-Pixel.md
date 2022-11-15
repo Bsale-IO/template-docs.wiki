@@ -13,7 +13,7 @@ Con la nueva versión de iOS para dispositivos móviles apple vino una actualiza
 
 ## Eventos
 
-[[ Facebook Pixel Eventos ]]
-
+- [[ Facebook Pixel Eventos ]]
+- [[Medición de eventos agrupados | Facebook Pixel Eventos Agrupados]]
 
 
