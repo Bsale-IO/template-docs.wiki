@@ -1,2 +1,3 @@
-- [[Universal Analytics]]
-- [[Analytics GA4]] `nuevo`
+## Versiones de Analytics 
+- [[Universal Analytics]] `UA-`
+- [[Analytics GA4]] `G-`
