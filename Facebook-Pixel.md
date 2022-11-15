@@ -10,7 +10,7 @@ Con la nueva versión de iOS para dispositivos móviles apple vino una actualiza
 
 ## Componente 
 
-[[Facebook Pixel Componente]]
+- [[Facebook Pixel Componente]]
 
 ## Eventos
 
