@@ -7,6 +7,7 @@ UA-
 - [[Crear Cuenta | Universal Analytics crear cuenta ]]
 ### Eventos
 - [[Universal Analytics Eventos]]
+- [[Tag Manager con Universal Analytics Eventos]]
 ### Filtros
 - [[Embudo |Universal Analytics configurar embudo, funnel]]
 - [[Excluir tráfico | Universal Analytics Excluir de tráfico]]
