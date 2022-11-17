@@ -1,6 +1,6 @@
 Para dar nuevo diseño a la selección de atributos tanto en la vista de los productos como en los filtros de las colecciones. Se debe reemplazar el codigo actual por los presentados a continuación.
 
-## **Componente Producto > detalle > atributos**
+# **Componente Producto > detalle > atributos**
 
 ```
 {% assign mostrar_selector_atributos = true %}          <!-- true = dibuja atributos, false = oculta atributos -->
@@ -397,7 +397,32 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
 </style>
 ```
 
-## **Coleccion Buscador Marca > Filtros**
+El dato json que llega al componente se ve modificado en _attributes_ donde se agregan los atributos **isColor** y **colors**
+
+```
+attributes: [
+  {
+   name: "Color",
+     values: ["azul","rojo"],
+     isColor: 1,
+     required: 1
+     colors: [
+   	{ "name": "azul", "code": "#2661DE" },
+        { "name": "rojo", "code": "#DE2C26" },
+        { "name": "verde", "code": "#29DE26" }
+     ]
+},
+Talla: {
+   name: "Marca",
+   values: ["L", "M"],
+   isColor: 0,
+   required: 1,   
+   colors: []
+}
+]
+```
+
+# **Coleccion Buscador Marca > Filtros**
 
 ```
 {% assign deleteAttibutes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
