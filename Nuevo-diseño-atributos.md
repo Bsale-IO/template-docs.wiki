@@ -580,3 +580,28 @@ Talla: {
     </form>
 </aside>
 ```
+
+El dato json que llega al componente ahora se contiene dos nuevos atributos **isColor** y **attrDetails**. El primero indicando si el atributo es de tipo color (1 si, 0 no), y el segundo los colores del atributo (nombre y codigo hexadecimal).
+
+```
+{
+  color: {
+   name: "color",
+   code: "attr_color",
+     values: ["azul","rojo","verde"],
+     **isColor**: 1,
+     **attrDetails**: [
+   	{ "name": "azul", "code": "#2661DE" },
+        { "name": "rojo", "code": "#DE2C26" },
+        { "name": "verde", "code": "#29DE26" }
+     ]
+},
+talla: {
+   name: "Talla",
+   code: "attr_talla",
+   values: ["S","M","L"],
+   isColor: 0,
+   attrDetails: []
+}
+}
+```
