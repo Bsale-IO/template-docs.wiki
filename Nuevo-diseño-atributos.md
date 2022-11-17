@@ -3,7 +3,11 @@ Para los atribut
 
 ## **Componente Producto > detalle > atributos**
 
-`
+
+
+## **Coleccion Buscador Marca > Filtros**
+
+```
 {% assign deleteAttibutes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
 
 {% comment %} VERSION SEPTIEMBRE 2022{% endcomment %}
@@ -158,6 +162,4 @@ Para los atribut
         </section>
     </form>
 </aside>
-`
-
-## **Coleccion Buscador Marca > Filtros**
+```
