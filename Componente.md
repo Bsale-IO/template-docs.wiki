@@ -31,6 +31,7 @@
     * [Modal Encargar Producto](Modal-Producto#modal-encargar-modal--encargar-producto)
 * **Producto**
   * [[Mensaje Stock]]
+  * [[ Producto detalle atributo]]
 * **Facebook**
   * [[Facebook Pixel]]
   * [[Facebook messenger Whatsapp]]
