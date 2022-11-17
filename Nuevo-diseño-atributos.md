@@ -3,7 +3,400 @@ Para los atribut
 
 ## **Componente Producto > detalle > atributos**
 
+```
+{% assign mostrar_selector_atributos = true %}          <!-- true = dibuja atributos, false = oculta atributos -->
+{% assign mostrar_selector_atributos_desde = 1 %}       <!-- para que se muestren siempre atributos dejar en 1, sino dejar en 2 -->
+{% assign radioButton_como_selector_variante = false %} <!-- true = radio button, false = selector -->
+{% assign encargar = true %}
+{% assign dropdownAttr = false %}
 
+
+{% assign atributosRequeridos = 0 %}<!--no modificar esta variable -->
+{% for sizeAttr in product.attributes %}
+    {% if sizeAttr[1].required == 1 %}
+        <!-- si el atributo es requerido se suma -->
+        {% assign atributosRequeridos = atributosRequeridos | plus : 1 %}
+    {% endif %}
+{% endfor %}
+
+<div class="form" id="bs-product-form"> 
+    <!-- si tiene al menos un atributo requerido y tiene definido mostrar atributos -->
+    {%if atributosRequeridos >= mostrar_selector_atributos_desde and mostrar_selector_atributos == true %}
+        {% for pAttr in product.attributes%}
+            {% if pAttr[1].required > 0 %}
+                {% if dropdownAttr == true %}
+                    {% if pAttr[1].isColor == 1 %}{% comment %} ES COLOR {% endcomment %}
+                    <div class="dropdown attr-dropdown">
+                        <button class="btn dropdown-toggle" data-toggle="dropdown">
+                            <label  class="bs-product__label " 
+                                    data-bs="{{pAttr[0]}}" data-info="" 
+                                    class-labelError="is-invalid" >
+                                    {{pAttr[0] | capitalize}}:
+                            </label>
+                        </button>
+                        <div class="dropdown-menu">
+                            {% for val in  pAttr[1].colors %}
+                                    <button
+                                        class="dropdown-item"
+                                        data-bs="product.attributes"
+                                        class-selected="attr-selected"
+                                        class-disable="attr-disabled"
+                                        data-info="{{pAttr[0]}}"
+                                        value='{{val.name}}'
+                                    >
+                                    <span class="attr-color-ball" style="--color-attr: {{val.code}};"></span> {{val.name | capitalize}}
+                                    </button>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% else %}{% comment %} NO ES COLOR {% endcomment %}
+                        <div class="dropdown  attr-dropdown">
+                        <button class="btn dropdown-toggle" data-toggle="dropdown">
+                            <label  class="bs-product__label " 
+                                    data-bs="{{pAttr[0]}}" data-info="" 
+                                    class-labelError="is-invalid" >
+                                    {{pAttr[0] | capitalize}}:
+                            </label>
+                        </button>
+                        <div class="dropdown-menu">
+                                {% for val in  pAttr[1].values %}
+                                        <button
+                                            class="dropdown-item"
+                                            data-bs="product.attributes"
+                                            class-selected="attr-selected"
+                                            class-disable="attr-disabled"
+                                            data-info="{{pAttr[0]}}"
+                                            value='{{val}}'
+                                        >
+                                        {{val}}
+                                        </button>
+                                {% endfor %}
+                        </div>
+                    </div>
+                    {%endif%}
+                {% else %}
+                <div class="form-group row mx-0 " >
+                    <label class="bs-product__label col-12 px-1 mb-1" data-bs="{{pAttr[0]}}" data-info="" class-labelError="is-invalid">
+                        {{pAttr[0] | capitalize}}:
+                    </label>
+                    {% if pAttr[1].isColor == 1 %}{% comment %} ES COLOR {% endcomment %} 
+                        {% for val in  pAttr[1].colors %}
+                            <div class="col-auto px-1 pb-1 ">
+                                <button
+                                    class="btn-attr btn-color"
+                                    data-bs="product.attributes"
+                                    class-selected="attr-selected"
+                                    class-disable="attr-disabled"                                  
+                                    data-info="{{pAttr[0]}}"
+                                    value='{{val.name}}'
+                                >
+                                <span class="attr-color-ball" tooltip="{{val.name | capitalize }}" style="--color-attr: {{val.code}};"></span>
+                                </button>
+                            </div>
+                        {% endfor %}    
+                    {% else %}{% comment %} NO ES COLOR {% endcomment %} 
+                        
+                        {% for val in  pAttr[1].values %}
+                            <div class="col-auto px-1 pb-1 ">
+                                <button
+                                    class="btn-attr"
+                                    data-bs="product.attributes"
+                                    class-selected="attr-selected"
+                                    class-disable="attr-disabled" 
+                                    data-info="{{pAttr[0]}}"
+                                    value='{{val}}'
+                                >
+                                    {{val}}
+                                </button>
+                            </div>
+                        {% endfor %}  
+                    
+                    {% endif %}
+                </div><!-- form-group -->
+                {% endif %}{%comment%} dropdownAttr {%endcomment%}
+            {% endif %}
+        {% endfor %}
+        
+    {% elsif variant.size > 1 %}
+        <!-- si es variante -->
+        {% if radioButton_como_selector_variante %}
+            <!-- si es radio button -->
+            <div class="col-12">
+                {% for var in variant %}
+                    <div class="custom-control custom-radio">
+                        <input 
+                            data-bs="product.variant"
+                            data-info="{{var.id}}"
+                            type="radio" 
+                            value="{{ forloop.index }}" 
+                            id="var{{forloop.index}}"
+                            name="variantes"
+                            {% if var.id == product.variantId %} checked {% endif %}
+                            class="custom-control-input {% if products.classification != 1 %}{% unless var.unlimitedStock > 0 or var.allowNegativeStock > 0 %}{% assign st = var.id | get_stock_variant %}{% if st <= 0 %}disabled{% endif %}{% endunless %}{% endif %}"
+                        >
+                        <label class="custom-control-label d-none" for="var{{forloop.index}}">
+                            {% if var.title.size > 0 %}{{var.title}}{% else %}{{var.sku}}{%endif%}
+                        </label>
+                    </div><!-- custom control -->
+                {% endfor %}
+            </div><!-- col-12 -->
+        {% else %}
+            <!-- si es select -->
+            <div class="col-12">
+                <div class="form-group">
+                    <label class="bs-product__label">Opciones</label>
+                    <select data-bs="product.variant" class="form-control">
+                        {% for var in variant %}
+                            <option
+                                {% assign outStock = false %}
+                                {% if products.classification != 1 %}{% unless var.unlimitedStock > 0 or var.allowNegativeStock > 0 %}{% assign st = var.id | get_stock_variant %}{% if st <= 0 %}class="disabled"{% assign outStock = true %}{% endif %}{% endunless %}{% endif %}
+                            
+                                data-info='{{var.id}}'
+                                value="{{ forloop.index }}"
+                                {% if var.id == product.variantId %} selected {% endif %}>
+                                {% if var.title.size > 0 %}{{var.title}}{% else %}{{var.sku}}{%endif%}
+                                {% if outStock %} × Sin Stock {%endif %} 
+                          
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div><!-- col-12 -->
+        {% endif %}
+    {% endif %}
+</div>
+<div class="form-row mt-1">       
+        <!------------------ cantidad ----------------------------->
+        <div class="col-6 pr-1 form-group">
+            <div class="input-group">
+                <div class="input-group-prepend">
+                    <button data-bs="product.quantity.minus" class="btn btn-secondary px-2">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+                <input data-bs="product.quantity" class="form-control text-center px-1 "  value="1" min="1">
+                <div class="input-group-append">
+                    <button data-bs="product.quantity.plus" class="btn btn-secondary  px-2">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-------------------- add to cart ------------------------>
+        <div class="col-6 pl-1 form-group ">
+            <button class="btn btn-primary d-none w-100 h-100" data-bs="cart.add">
+               Agregar <span class="d-none d-sm-inline">al carro</span>
+            </button>
+            {% if encargar %}
+                <button class="btn btn-danger d-none w-100" data-bs="product.order">
+                    Encargar
+                </button>
+            {% else %}
+             
+            {% endif %}
+        </div>
+    </div>
+
+<style id="style-attributes">
+    :root{
+        --check-icon:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26l2.974 2.99L8 2.193z'/%3e%3c/svg%3e");
+        --disabled-color: silver;
+    }
+    /*dropdown*/
+    .attr-dropdown{
+        border:1px solid silver;
+        border-radius:var(--default-border-radius);
+        margin-bottom:1rem;
+    }
+    .attr-dropdown .dropdown-toggle{
+        width:100%;
+        text-align:left;
+        display:flex;
+        align-items:center;
+    }
+    .attr-dropdown .dropdown-toggle::after{
+            display: inline-block;
+    margin-left: 0.255em;
+    vertical-align: 0.255em;
+    content: "";
+    border-top: 0.3em solid;
+    border-right: 0.3em solid transparent;
+    border-bottom: 0;
+    border-left: 0.3em solid transparent;
+    }
+    .attr-dropdown .bs-product__label{
+        margin:0;
+        width:100%
+    }
+    .attr-dropdown .dropdown-menu{
+        max-height: 280px;
+        overflow-y: auto;
+    }
+    .attr-dropdown .dropdown-item{
+    display:flex;
+    align-items:center;
+    }
+    .attr-dropdown .dropdown-item.attr-none-stock,
+    .attr-dropdown .dropdown-item.attr-disabled{
+      color: silver;
+    }
+    .attr-dropdown .dropdown-item.attr-none-stock::after,
+    .attr-dropdown .dropdown-item.attr-disabled::after{
+        content: "No Disponible";
+        display:inline-block;
+        padding:4px;
+        border-radius:var(--default-border-radius);
+        background:var(--disabled-color);
+        color:white;
+        font-size:80%;
+        margin-left:1rem;
+
+    }
+    .attr-dropdown .attr-color-ball{
+        margin-right:.5rem;
+        --color-size:2rem;
+        }
+   
+
+    /* buttons */
+    .bs-product__label{
+        display:block;
+    }
+    .bs-product__label::after{
+        content: attr(data-info);
+        font-weight: var(--font-bold);
+        text-transform: capitalize;
+    }
+    
+    .bs-product__label[data-info=""]::after{
+        content: '"Selecciona una opción"';
+        font-weight:inherit;
+        text-transform:inherit;
+        opacity:.6;
+    }
+    .bs-product__label.is-invalid{
+        color: var(--danger-color);
+        font-weight: var(--font-bold);
+    }
+    .btn-attr{
+        
+        border:none;
+        position:relative;
+        display:flex;
+        justify-content:center;
+        padding:  .75rem 1.25rem;
+        color:inherit;
+        border-radius: var(--default-border-radius);
+        border: 2px solid var(--disabled-color);
+        background:transparent;
+    }
+   
+    button.btn-attr.attr-selected,
+    button.btn-attr.attr-selected:focus{
+        border-color: var(--primary-color) !important;
+
+    }
+    .btn-attr.attr-selected::after{
+        content:"";
+        width:1rem;
+        height:1rem;
+        display:block;
+        position:absolute;
+        bottom:-2px;
+        right:-2px;
+        background-image: var(--check-icon);
+        background-repeat: no-repeat;
+        background-position:center center;
+        background-color:var(--primary-color, black);
+        border-radius:var(--default-border-radius);
+        border: 2px solid white;
+    }
+    .btn-attr:not(.btn-color).attr-selected::after{
+        border-color:var(--primary-color);
+    }
+    .btn-color{
+        padding:2px;
+        border-radius:3rem;
+    }
+    .attr-color-ball{
+    --color-size:3rem;
+        width:var(--color-size);
+        height:var(--color-size);
+    }
+    .attr-color-ball::after{
+        width:var(--color-size);
+        height:var(--color-size);
+        content:"";
+        background: var(--color-attr);
+        box-shadow: 0px 0px 0px 2px rgba(0,0,0,0.5) inset;
+        
+        border-radius:3rem;
+        display:flex;
+        align-items:center;
+        justify-content:center; 
+    }
+
+    .btn-color.attr-none-stock::before,
+    .btn-color.attr-disabled::before{
+    content:"";
+    border-top: solid var(--disabled-color) 2px;
+    display: block;
+    width:100%;
+    position:absolute;
+    transform: rotate(-45deg);
+    top:50%;
+    }
+
+    .btn-attr.attr-disabled,
+    .btn-attr.attr-none-stock{
+        border-style: dashed !important;
+        color:var(--disabled-color);
+
+    }
+
+    .attr-disabled > .attr-color-ball::after,
+    .attr-none-stock > .attr-color-ball::after{
+        opacity:0.5;
+    }
+    /*********** 
+    tooltip 
+    ************/
+    .attr-color-ball{
+        position:relative;
+        display:flex;
+        justify-content:center;
+    }
+    
+    .btn-color:hover .attr-color-ball::before,
+    .attr-disabled:not(.btn-color):hover::before,
+    .attr-none-stock:not(.btn-color):hover::before{  
+        position:absolute;
+        top:100%;
+        font-size:80%;
+        background:black;
+        color:white;
+        z-index:1000;
+        white-space: pre;
+        padding:4px;
+        border-radius:var(--default-border-radius);
+    }
+    .btn-color:hover .attr-color-ball::before{
+        content:attr(tooltip);
+    }
+    .attr-disabled:not(.btn-color):hover::before,
+    .attr-none-stock:not(.btn-color):hover::before{
+        content:"No disponible";
+    }
+    .btn-color.attr-none-stock:hover .attr-color-ball::before,
+    .btn-color.attr-disabled:hover .attr-color-ball::before{
+        content:attr(tooltip) "\a" " (No disponible)";
+    }
+
+    .bs-error-stock{
+        display:inline-block;
+    }
+</style>
+```
 
 ## **Coleccion Buscador Marca > Filtros**
 
