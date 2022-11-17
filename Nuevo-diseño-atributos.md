@@ -1,5 +1,4 @@
-Para los atribut
-
+Para dar nuevo diseño a la selección de atributos tanto en la vista de los productos como en los filtros de las colecciones. Se debe reemplazar el codigo actual por los presentados a continuación.
 
 ## **Componente Producto > detalle > atributos**
 
