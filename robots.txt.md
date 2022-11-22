@@ -29,6 +29,7 @@ Allow: /blog
 Allow: /login
 Allow: /robots.txt
 Allow: /sitemap.xml
+Allow: /gateway/plugins/*
 
 Disallow: /*/error/*
 Disallow: /*/save/*
