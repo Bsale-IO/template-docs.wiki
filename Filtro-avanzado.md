@@ -27,7 +27,7 @@ Escribe el nombre del atributo a borrar en la lista deleteAttributes
 
 
 ## Componente "Coleccion - Buscador - Marca > filtros"
-```django
+```liquid
 {% assign deleteAttributes = "Atributo_borrado1,Atributo_borrado2" | split: ',' %}
 
 <div class="col-lg-3">
@@ -140,7 +140,3 @@ Escribe el nombre del atributo a borrar en la lista deleteAttributes
     </aside>
 </div>
 ```
-
-## Ocultar atributos en los filtros
-
-Si existe algún atributo que no quieras mostrar 
