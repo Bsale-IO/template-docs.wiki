@@ -2,7 +2,7 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
 
 # **Componente Producto > detalle > atributos**
 
-```
+```liquid
 {% assign mostrar_selector_atributos = true %}          <!-- true = dibuja atributos, false = oculta atributos -->
 {% assign mostrar_selector_atributos_desde = 1 %}       <!-- para que se muestren siempre atributos dejar en 1, sino dejar en 2 -->
 {% assign radioButton_como_selector_variante = false %} <!-- true = radio button, false = selector -->
@@ -199,7 +199,6 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
 <style id="style-attributes">
     :root{
         --check-icon:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26l2.974 2.99L8 2.193z'/%3e%3c/svg%3e");
-        --disabled-color: silver;
     }
     /*dropdown*/
     .attr-dropdown{
@@ -245,7 +244,7 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
         display:inline-block;
         padding:4px;
         border-radius:var(--default-border-radius);
-        background:var(--disabled-color);
+        background:var(--disabled-color, silver);
         color:white;
         font-size:80%;
         margin-left:1rem;
@@ -286,7 +285,7 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
         padding:  .75rem 1.25rem;
         color:inherit;
         border-radius: var(--default-border-radius);
-        border: 2px solid var(--disabled-color);
+        border: 2px solid var(--disabled-color, silver);
         background:transparent;
     }
    
@@ -338,7 +337,7 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
     .btn-color.attr-none-stock::before,
     .btn-color.attr-disabled::before{
     content:"";
-    border-top: solid var(--disabled-color) 2px;
+    border-top: solid var(--disabled-color, silver) 2px;
     display: block;
     width:100%;
     position:absolute;
@@ -349,7 +348,7 @@ Para dar nuevo diseño a la selección de atributos tanto en la vista de los pro
     .btn-attr.attr-disabled,
     .btn-attr.attr-none-stock{
         border-style: dashed !important;
-        color:var(--disabled-color);
+        color:var(--disabled-color, silver);
 
     }
 
@@ -583,7 +582,7 @@ Talla: {
 
 El dato json que llega al componente ahora se contiene dos nuevos atributos **isColor** y **attrDetails**. El primero indicando si el atributo es de tipo color (1 si, 0 no), y el segundo los colores del atributo (nombre y codigo hexadecimal).
 
-```
+```json
 {
   color: {
    name: "color",
