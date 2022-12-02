@@ -469,7 +469,7 @@ Talla: {
             {% for attr in collection.attributes %}
                 {%assign flagAttr = false %}
                 {% for del in deleteAttibutes %}
-                    {% if attr[0] == del %}
+                    {% if attr[1].name == del %}
                         {%assign flagAttr = true %}
                         {{break}}
                     {% endif %}
