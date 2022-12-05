@@ -16,7 +16,7 @@
 
 ```liquid
 <div class="d-none d-md-block bs-breadcrumb" aria-label="breadcrumb">
-    <nav class="container-xxl container">
+    <nav class="container-xxl">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
                 <a href="/" title="{{site.name | capitalize}}">Inicio</a>
