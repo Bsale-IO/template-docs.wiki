@@ -88,7 +88,7 @@ Escribe el nombre del atributo a borrar en la lista deleteAttributes
                 {% for attr in collection.attributes %}
                     {%assign flagAttr = false %}
                     {% for del in deleteAttributes %}
-                        {% if attr[0] == del %}
+                        {% if attr[1].name == del %}
                             {%assign flagAttr = true %}
                             {{break}}
                         {% endif %}
