@@ -16,7 +16,7 @@
 * [[Slider data‐bs | Slider-data‐bs ]]
 
 ### Eventos
-* [[Analytics]]
+* [[Analytics GA4]]
 * [[Tag Manager]]
 * [[Facebook Pixel]]
 * [[Google Ads | Google Ads Words]]
