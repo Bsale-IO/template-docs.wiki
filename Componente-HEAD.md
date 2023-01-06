@@ -25,7 +25,6 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 1.  [[load head | load-json-Bsale#load-head ]]
 1.  [[metadata]]
 1.  [[style css]]
-1.  [[analytics]]
 1.  [[facebook_pixel | Facebook Pixel]]
 1.  [[script js]]
 1.  [[Google Ads Words]]
