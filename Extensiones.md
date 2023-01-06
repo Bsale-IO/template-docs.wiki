@@ -6,7 +6,6 @@ Para poder agregar extensiones a tu sitio web es necesario agregar el filtro `ge
 {{ 'load head' | get_component }}
 {{ 'metadata' | get_component }}
 {{ 'style css' | get_component }}
-{{ 'analytics' | get_component }}
 {{ 'tagmanager - head' | get_component }}
 {{ 'facebook_pixel' | get_component }}
 {{ 'script js' | get_component }}
