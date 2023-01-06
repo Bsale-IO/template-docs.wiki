@@ -10,7 +10,6 @@ Dentro del componente **head** debes llamar a los siguientes componentes
 {{ 'load head' | get_component }}
 {{ 'metadata' | get_component }}
 {{ 'style css' | get_component }}
-{{ 'analytics' | get_component }}
 {{ 'tagmanager - head' | get_component }}
 {{ 'facebook_pixel' | get_component }}
 {{ 'script js' | get_component }}
