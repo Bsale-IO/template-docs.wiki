@@ -25,7 +25,7 @@ Para poder actualizar a la versión GA4 necesitas:
 ## ¿Tienes problemas con el registro de compras en Analytics?
 
 Algunas razones por lo que esto ocurre son: 
-1. Utilizas código de analytics `UA-`, debes migrar a la version `G-`  
+1. Utilizas código de analytics `UA-`, debes migrar a la versión `G-`  
 2. Pegaste un código de analytics dentro de tu template, esto provoca que los eventos de ecommerce no se envien correctamente. Sólo necesitas insertarlo dentro de la configuración de tu tienda en línea.
 3. Utilizas Analytics y Tagmanager con el mismo código de seguimiento de analytics, basta con que insertes el código en la configuracion de analytics. 
 4. No estas utilizando el token [ver video](https://user-images.githubusercontent.com/30732226/210891532-8e5d3f18-54ad-4efd-96b1-dd63f4d4374a.mp4), si no utilizas el token bloqueadores de publicidad cuando bloquear el correcto uso de analytics. 
