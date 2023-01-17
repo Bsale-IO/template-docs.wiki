@@ -11,10 +11,10 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión agosto 2022
+## Versión Enero 2023
 
 ```liquid
-<!-- versión Agosto 2022 C-->
+<!-- versión Enero 2023-->
 <script>
     {{variant | json_encode}}
 </script>
@@ -70,7 +70,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             "@context": "http://schema.org/",
             "@type": "Product",
             "@id": "{{product.id}}_{{var.id}}",
-            {% if brand.br_name %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
+            {% if brand.br_name.size > 0 %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
             "name": "{{_name}}",
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
             "url": "{{current_url}}",
@@ -101,7 +101,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         </script>
     {% endfor %}
     {% if product.brand or product.collections.size > 0 %}
-        {% if product.brand %}
+        {% if product.brand.size > 0 %}
             <script type="application/ld+json" data-schema="BreadcrumbList">
             {
                 "@context": "http://schema.org/",
@@ -176,7 +176,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                     "url": "{{canonical_url}}{{link}}#product-{{product.id}}",
                     "image": "{{product.defaultImage| image_url}}",
                     "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{product.title | replace: '"','&#34;'}} {{product.finalPrice | money_filter}} {%endif%}",
-                    {% if product.brand.name %}
+                    {% if product.brand.name.size > 0 %}
                         "brand": {
                         "@type": "Brand",
                         "name": "{{product.brand.name | replace: '"','&#34;'}}"
