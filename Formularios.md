@@ -87,12 +87,12 @@ Componente de formulario utilizando estructuras Bootstrap
 
 # Imprimir Formulario
 
-```django
+```liquid
 {{ "nombre formulario" | print_form: "$Mensaje", "$Botón", "$Requerido", $Placeholder }}
 ```
 | Variables | Descripción |
 | --------- | ----------- |
-| `$Mensaje` | `String` Mensaje de éxito del formulario, debe ir entre comillas | 
+| `$Mensaje` | `String` Mensaje de éxito del formulario, aparecera si el formulario no tiene configurado un mensaje personalizado. Debe ir siempre entre comillas | 
 | `$Botón` | `String` Texto del botón , debe ir entre comillas |
 | `$Requerido` | `String` Texto que aparecerá si el campo es requerido, debe ir entre comillas |
 | `$Placeholder` | `Boolean:true` Muestra sólo placeholder |
