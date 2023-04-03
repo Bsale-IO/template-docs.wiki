@@ -568,7 +568,7 @@ Copia y pega el siguiente codigo en el componente
 {% assign deleteAttibutes = "atributo 1,atributo oculto 2" | split: ',' %}
 
 {% comment %} VERSION DICIEMBRE 2022 {% endcomment %}
-<aside class="bs-collection-filter">
+<aside class="bs-collection-filter col-lg-3">
     <form id="bs-collection-filter-form">
         <section class="row">
             <div class="col-12 h3 d-none d-lg-block">
