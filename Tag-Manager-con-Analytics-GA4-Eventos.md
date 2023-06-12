@@ -12,7 +12,7 @@ Para poder registrar eventos en google analytics 4 (GA4) desde Tag Manager  debe
 4. Configurar la etiqueta de Analytics GA4 en Tag Manager
 5. Configurar cada eventos dentro de Tag Manager 
 
-# Configuración de Etiqueta Universal Analytics
+# Configuración de Etiqueta `Analytics 4`
 
 Crear una etiqueta tipo **Google Analytics: Configuración de GA4**
 
@@ -60,32 +60,7 @@ Ecommerce Value | Variable de capa de datos | `ecommerce.value` | Versión 2
 - Se registra cada vez que un cliente finaliza un proceso de compra, cuando se carga una url `/checkout/success/`
 - No se diferencia entre ventas por pagar (transferencias) y ventas pagadas
 
-```js
-{
-        event: 'purchase',
-        ecommerce:{
-                transaction_id: id, // ID de la transacción
-                value: 30           // costo total de la venta (incluye costo de despacho)
-                shipping: 5         // costo de despacho
-                currency: "USD"     // Formato de moneda según la moneda configurada en la lista de precio
-            items:[
-              {
-                item_id: 1234,                      // sku del producto 
-                item_name: "Camisa Negra Talla L",  // nombre del producto
-                quantity: 2,                        // cantidad de unidades del producto
-                price: 7.5                          // costo unitario del producto
-              },{
-                item_id: 6658,                        // sku del producto 
-                item_name: "Pantalon Azul Talla 42",  // nombre del producto
-                quantity: 1,                          // cantidad de unidades del producto
-                price: 10                             // costo unitario del producto
-              }
-            ]
-          }
-        }
 
-}
-```
 ### Configuración Purchase
 
 Crea una nueva etiqueta 
@@ -119,7 +94,34 @@ Tipo de activador | Evento personalizado
 Nombre del Evento | purchase
 Este activador de activa en | `Event` es igual a `purchase`
 
+### Evento enviado 
 
+```js
+{
+        event: 'purchase',
+        ecommerce:{
+                transaction_id: id, // ID de la transacción
+                value: 30           // costo total de la venta (incluye costo de despacho)
+                shipping: 5         // costo de despacho
+                currency: "USD"     // Formato de moneda según la moneda configurada en la lista de precio
+            items:[
+              {
+                item_id: 1234,                      // sku del producto 
+                item_name: "Camisa Negra Talla L",  // nombre del producto
+                quantity: 2,                        // cantidad de unidades del producto
+                price: 7.5                          // costo unitario del producto
+              },{
+                item_id: 6658,                        // sku del producto 
+                item_name: "Pantalon Azul Talla 42",  // nombre del producto
+                quantity: 1,                          // cantidad de unidades del producto
+                price: 10                             // costo unitario del producto
+              }
+            ]
+          }
+        }
+
+}
+```
 
 
 ## 2. add_to_cart (Agregar al carro)
@@ -129,20 +131,7 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
 - Al hacer click dentro del carro en un botón de aumentar cantidad del producto con `data-bs="cart.quantity.plus"`
 - Cuando cambia la cantidad de un producto de forma positiva (+1) en un input con `data-bs="cart.quantity"`
 
-```js
-   {
-      event: 'add_to_cart',
-      ecommerce:{
-          items: [{
-            item_id: 1234,                     // sku del producto
-            item_name: "Camisa Negra Talla M", // nombre del producto
-            quantity: 1,                       // cantidad agregada
-            price: 1000                        // precio del producto
-          }]
-        
-      }
-    }
-```
+----
 
 ### Configuración add_to_cart
 
@@ -172,17 +161,11 @@ Tipo de activador | Evento personalizado
 Nombre del Evento | add_to_cart
 Este activador de activa en | `Event` es igual a `add_to_cart`
 
-
-## 3. remove_from_cart (Eliminar del carro)
-
-Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
-- Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
-- Al hacer clic dentro del carro en un botón de aumentar cantidad del producto con `data-bs="cart.quantity.minus"`
-- Cuando cambia la cantidad de un producto de forma negativa (-1) en un input con `data-bs="cart.quantity"`
+### Evento enviado
 
 ```js
    {
-      event: 'remove_from_cart',
+      event: 'add_to_cart',
       ecommerce:{
           items: [{
             item_id: 1234,                     // sku del producto
@@ -194,6 +177,14 @@ Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de 
       }
     }
 ```
+----
+
+## 3. remove_from_cart (Eliminar del carro)
+
+Se gatilla cada vez que un cliente borra un producto o disminuye la cantidad de este en el carro
+- Al hacer clic dentro del carro en un botón de "Eliminar" con `data-bs="cart.remove"`
+- Al hacer clic dentro del carro en un botón de aumentar cantidad del producto con `data-bs="cart.quantity.minus"`
+- Cuando cambia la cantidad de un producto de forma negativa (-1) en un input con `data-bs="cart.quantity"`
 
 ### Configuración add_to_cart
 
@@ -222,3 +213,20 @@ Configuración | valor
 Tipo de activador | Evento personalizado
 Nombre del Evento | remove_from_cart
 Este activador de activa en | `Event` es igual a `remove_from_cart`
+
+### Evento enviado 
+
+```js
+   {
+      event: 'remove_from_cart',
+      ecommerce:{
+          items: [{
+            item_id: 1234,                     // sku del producto
+            item_name: "Camisa Negra Talla M", // nombre del producto
+            quantity: 1,                       // cantidad agregada
+            price: 1000                        // precio del producto
+          }]
+        
+      }
+    }
+```
