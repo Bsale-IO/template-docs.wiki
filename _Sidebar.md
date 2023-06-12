@@ -17,7 +17,7 @@
 
 ### Eventos
 * [[Analytics GA4]]
-* [[Tag Manager]]
+* [[Tag Manager con Analytics GA4]]
 * [[Facebook Pixel]]
 * [[Google Ads | Google Ads Words]]
 
