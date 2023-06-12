@@ -51,6 +51,8 @@ Ecommerce Value | Variable de capa de datos | ecommerce.value | Versión 2
 
 # Configuración de Eventos  
 
+[Purchase (venta)](#1-purchase-venta)
+
 ## 1. Purchase (Venta)
 
 - Se registra cada vez que un cliente finaliza un proceso de compra, cuando se carga una url `/checkout/success/`
