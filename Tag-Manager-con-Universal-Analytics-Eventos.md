@@ -1,7 +1,8 @@
 > # $\color{#D29922}\textsf{\Large\&#x26A0;\kern{0.2cm}\normalsize   I M P O R T A N T E}$
-> ### $\color{orange}{\text{Universal Analytics dejará de funcionar el julio 2023}}$ [más información](https://support.google.com/analytics/answer/11583528?hl=es)
+> ### $\color{orange}{\text{Universal Analytics dejará de funcionar el julio 2023}}$ 
+> [Más información acá](https://support.google.com/analytics/answer/11583528?hl=es)
 
-<br>
+----
 
 Para poder registrar eventos en google analytics UA (universal analytics) desde Tag Manager  debes: 
 1. Tener una cuenta en [[ google analytics| Universal Analytics crear cuenta ]] 
