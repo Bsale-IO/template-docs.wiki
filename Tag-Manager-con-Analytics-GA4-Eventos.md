@@ -98,28 +98,26 @@ Este activador de activa en | `Event` es igual a `purchase`
 
 ```js
 {
-        event: 'purchase',
-        ecommerce:{
-                transaction_id: id, // ID de la transacción
-                value: 30           // costo total de la venta (incluye costo de despacho)
-                shipping: 5         // costo de despacho
-                currency: "USD"     // Formato de moneda según la moneda configurada en la lista de precio
-            items:[
-              {
+    event: 'purchase',
+    ecommerce:{
+        transaction_id: id, // ID de la transacción
+        value: 30,          // costo total de la venta (incluye costo de despacho)
+        shipping: 5,        // costo de despacho
+        currency: "USD",    // Formato de moneda según la moneda configurada en la lista de precio
+        items:[
+            {
                 item_id: 1234,                      // sku del producto 
                 item_name: "Camisa Negra Talla L",  // nombre del producto
                 quantity: 2,                        // cantidad de unidades del producto
                 price: 7.5                          // costo unitario del producto
-              },{
+            },{
                 item_id: 6658,                        // sku del producto 
                 item_name: "Pantalon Azul Talla 42",  // nombre del producto
                 quantity: 1,                          // cantidad de unidades del producto
                 price: 10                             // costo unitario del producto
-              }
-            ]
-          }
-        }
-
+            }
+        ]
+    }
 }
 ```
 ----
@@ -163,18 +161,18 @@ Este activador de activa en | `Event` es igual a `add_to_cart`
 ### Evento enviado
 
 ```js
-   {
-      event: 'add_to_cart',
-      ecommerce:{
-          items: [{
+{
+    event: 'add_to_cart',
+    ecommerce:{
+        items: [{
             item_id: 1234,                     // sku del producto
             item_name: "Camisa Negra Talla M", // nombre del producto
             quantity: 1,                       // cantidad agregada
             price: 1000                        // precio del producto
-          }]
-        
-      }
+        }]
+      
     }
+}
 ```
 ----
 
@@ -216,16 +214,16 @@ Este activador de activa en | `Event` es igual a `remove_from_cart`
 ### Evento enviado 
 
 ```js
-   {
-      event: 'remove_from_cart',
-      ecommerce:{
-          items: [{
+{
+    event: 'remove_from_cart',
+    ecommerce:{
+        items: [{
             item_id: 1234,                     // sku del producto
             item_name: "Camisa Negra Talla M", // nombre del producto
             quantity: 1,                       // cantidad agregada
             price: 1000                        // precio del producto
-          }]
-        
-      }
+        }]
+      
     }
+}
 ```
