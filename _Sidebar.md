@@ -16,8 +16,8 @@
 * [[Slider data‐bs | Slider-data‐bs ]]
 
 ### Eventos
-* [[Analytics GA4]]
-* [[Tag Manager con Analytics GA4]]
+* [[Analytics GA4]] 🟠 _nuevo_
+* [[Tag Manager + GA4 | Tag Manager con Analytics GA4 Eventos]] 🟠 _nuevo_
 * [[Facebook Pixel]]
 * [[Google Ads | Google Ads Words]]
 
