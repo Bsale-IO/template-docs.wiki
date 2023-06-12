@@ -2,5 +2,7 @@
 - [[Tag Manager Componente]] `update`
 
 ### Eventos
+
+
 - [[Analytics GA4|Tag Manager con Analytics GA4 Eventos]]
-- [[Universal Analytics |Tag Manager con Universal Analytics Eventos]]
+- [[Universal Analytics |Tag Manager con Universal Analytics Eventos]] $\color{orange}{\text{Universal Analytics dejará de funcionar el 1 Julio de 2023}}$ 
