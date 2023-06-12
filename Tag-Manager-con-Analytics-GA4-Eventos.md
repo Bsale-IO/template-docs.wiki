@@ -43,15 +43,17 @@ Para leer la capa de datos (dataLayer) en GA4 es necesario generar una seria de 
 
 Nombre |Tipo de variable | Nombre de variable <br> en capa de datos | versión de la capa de datos
 ---|---|---|---
-Ecommerce Items | Variable de capa de datos | ecommerce.items | versión 2
-Ecommerce Currency | Variable de capa de datos | ecommerce.currency | Versión 2
-Ecommerce Shipping | Variable de capa de datos | ecommerce.shipping | Versión 2
-Ecommerce Trasaction ID | Variable de capa de datos | ecommerce.transaction_id | Versión 2 
-Ecommerce Value | Variable de capa de datos | ecommerce.value | Versión 2 
+Ecommerce Trasaction ID | Variable de capa de datos | `ecommerce.transaction_id` | Versión 2
+Ecommerce Currency | Variable de capa de datos | `ecommerce.currency` | Versión 2
+Ecommerce Items | Variable de capa de datos | `ecommerce.items` | versión 2
+Ecommerce Shipping | Variable de capa de datos | `ecommerce.shipping` | Versión 2
+Ecommerce Value | Variable de capa de datos | `ecommerce.value` | Versión 2 
 
 # Configuración de Eventos  
 
-[Purchase (venta)](#1-purchase-venta)
+1. [Purchase (venta)](#1-purchase-venta)
+1. [Add to cart (Agregar al carro)](#2-add_to_cart-agregar-al-carro)
+1. [Remove from cart (Eliminar del carro)](#3-remove_from_cart-eliminar-del-carro)
 
 ## 1. Purchase (Venta)
 
@@ -103,11 +105,11 @@ Nombre del evento | purchase
 
 Nombre del parámetro | valor 
 ---|---
-items | {{Ecommerce Items}} 
-transaction_id | {{Ecommerce Transaction ID}} 
-value | {{Ecommerce Value}} 
-currency | {{Ecommerce Currency}}
-shipping | {{Ecommerce Shipping}}
+transaction_id | `{{Ecommerce Transaction ID}}`
+items | `{{Ecommerce Items}}`
+value | `{{Ecommerce Value}}` 
+currency | `{{Ecommerce Currency}}`
+shipping | `{{Ecommerce Shipping}}`
 
 ### Activación
 
@@ -160,7 +162,7 @@ Nombre del evento | add_to_cart
 
 Nombre del parámetro | valor 
 ---|---
-items | {{Ecommerce Items}} 
+items | `{{Ecommerce Items}}`
 
 #### Activación
 
@@ -211,7 +213,7 @@ Nombre del evento | remove_from_cart
 
 Nombre del parámetro | valor 
 ---|---
-items | {{Ecommerce Items}} 
+items | `{{Ecommerce Items}}`
 
 #### Activación
 
