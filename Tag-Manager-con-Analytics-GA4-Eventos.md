@@ -44,7 +44,7 @@ Para leer la capa de datos (dataLayer) en GA4 es necesario generar una seria de 
 Nombre |Tipo de variable | Nombre de variable <br> en capa de datos | versión de la capa de datos
 ---|---|---|---
 Ecommerce Items | Variable de capa de datos | ecommerce.items | versión 2
-Ecommerce Currancy | Variable de capa de datos | ecommerce.currancy | Versión 2
+Ecommerce Currency | Variable de capa de datos | ecommerce.currency | Versión 2
 Ecommerce Shipping | Variable de capa de datos | ecommerce.shipping | Versión 2
 Ecommerce Trasaction ID | Variable de capa de datos | ecommerce.transaction_id | Versión 2 
 Ecommerce Value | Variable de capa de datos | ecommerce.value | Versión 2 
