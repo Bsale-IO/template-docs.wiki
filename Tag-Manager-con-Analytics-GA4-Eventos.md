@@ -104,8 +104,8 @@ Nombre del parámetro | valor
 items | {{Ecommerce Items}} 
 transaction_id | {{Ecommerce Transaction ID}} 
 value | {{Ecommerce Value}} 
-transaction_id | {{Ecommerce Items}}
-shipping | {{Ecommerce Items}}
+currency | {{Ecommerce Currency}}
+shipping | {{Ecommerce Shipping}}
 
 ### Activación
 
