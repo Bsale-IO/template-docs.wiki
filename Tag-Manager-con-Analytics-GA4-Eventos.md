@@ -122,7 +122,7 @@ Este activador de activa en | `Event` es igual a `purchase`
 
 }
 ```
-
+----
 
 ## 2. add_to_cart (Agregar al carro)
 
@@ -131,7 +131,6 @@ Se gatilla cada vez que un cliente agrega un producto al carro de compra
 - Al hacer click dentro del carro en un botón de aumentar cantidad del producto con `data-bs="cart.quantity.plus"`
 - Cuando cambia la cantidad de un producto de forma positiva (+1) en un input con `data-bs="cart.quantity"`
 
-----
 
 ### Configuración add_to_cart
 
