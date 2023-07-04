@@ -6,8 +6,8 @@ Corresponde al detalle de la venta.
 | variable | dato |
 | -------- | ---- |
 |`{{ site.countryIso }}` | País de la tienda <br> `cl` Chile <br> `mx` Mexico <br> `pe` Perú |
-|`{{checkout.numberDocumentTax}}` | numero de documento tributario, numero de la compra en la pantalla de pedidos |
-|`{{checkout.storePick}}`| tipo de retiro (en tienda o despacho)|
+|`{{checkout.numberDocumentTax}}` | - Número de documento tributario<br> - Número de la compra en la pantalla de pedidos |
+|`{{checkout.storePick}}`| Tipo de Retiro del pedido<br>`0` Despacho / Envío a domicilio <br> `1` Retiro en tienda|
 |`{{checkout.id}}`| ID del carro |
 | **Comprador**| |
 |`{{checkout.name}}`| Nombre Comprador |
@@ -160,7 +160,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
         <section class="col-md-6 col-lg-4">
             {% if checkout.storePick == 0 %}
                 <div class="card mb-3">
-                    <h5 class="card-header">Despacho a Domicilio</h5>
+                    <h5 class="card-header">{% if site.countryIso == "mx" %} Envío a Domicilio {% else %} Despacho a Domicilio {% endif %}</h5>
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">
                             <span class="badge badge-pill badge-light">
@@ -322,7 +322,8 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                 {% endif %}
                 <div class="card-footer d-print-none">
                     <small class="text-muted">
-                        Una vez confirmado el pago habilitaremos tu compra para <strong>{% if checkout.storePick == 0 %} Despacho{% else %} Retiro en tienda {% endif %}</strong> 
+                        Una vez confirmado el pago habilitaremos tu compra para <strong>{% if checkout.storePick == 0 %} 
+                        {% if site.countryIso == "mx" %} Envío a Domicilio {% else %} Despacho a Domicilio {% endif %}{% else %} Retiro en tienda {% endif %}</strong> 
                     </small>
                     <div class="input-group mt-2 d-print-none">
                         <select id="irbanco" class="custom-select item">
@@ -418,7 +419,8 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                     <li>Abre tu <strong>Aplicación Yape</strong></li>
                     <li>Escanea este Código QR</li>
                     <li>Una vez confirmado el pago podemos habilitar tu compra para 
-                    <strong>{% if checkout.storePick == 0 %} Despacho
+                    <strong>{% if checkout.storePick == 0 %} 
+                               {% if site.countryIso == "mx" %} Envío a Domicilio {% else %} Despacho a Domicilio {% endif %}
                         {% else %} Retiro en tienda {% endif %}</strong></li>
                 </ul>
             </div>
