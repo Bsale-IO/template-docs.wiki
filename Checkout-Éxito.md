@@ -457,7 +457,8 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
         </section>
     </div>
     <!--row-->
-    <!----- detalle de compra --------------------------------------------->
+
+    {% comment %} detalle de compra {% endcomment %}
     <div class="card">
         <h5 class="card-header">Detalle de tu Compra</h5>
         <div class="card-body position-relative">
