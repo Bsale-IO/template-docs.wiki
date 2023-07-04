@@ -5,6 +5,7 @@ Corresponde al detalle de la venta.
 
 | variable | dato |
 | -------- | ---- |
+|`{{ site.countryIso }}` | País de la tienda <br> `cl` Chile <br> `mx` Mexico <br> `pe` Perú |
 |`{{checkout.numberDocumentTax}}` | numero de documento tributario, numero de la compra en la pantalla de pedidos |
 |`{{checkout.storePick}}`| tipo de retiro (en tienda o despacho)|
 |`{{checkout.id}}`| ID del carro |
@@ -16,14 +17,15 @@ Corresponde al detalle de la venta.
 |`{{checkout.clientCode}}`| número de documento de identidad |
 |**Despacho** ||
 |`{{checkout.shippingName}}`|Nombre tipo de Despacho|
-|`{{checkout.country}}`| Pais |
-|`{{checkout.state}}`| Estado / Region |
+|** Dirección de Despacho** ||
+|`{{checkout.country}}`| Pais de la Dirección |
+|`{{checkout.state}}`| Estado / Región |
 |`{{checkout.city}}`| Ciudad |
 |`{{checkout.street}}`| Calle |
-|`{{checkout.number}}`| Numero de la dirección |
+|`{{checkout.number}}`| Número de la dirección |
 |`{{checkout.cityZone}}`| Comuna / Distrito|
 |`{{checkout.postcode}}` | Código postal | 
-|`{{checkout.buildingNum}}`|Numero del edificio |
+|`{{checkout.buildingNum}}`|Número del Edificio / Número Interior|
 |`{{checkout.shippingComment}}`| Comentario o indicación del Cliente |
 | **Retiro**| |
 |`{{checkout.pickName}}`| nombre de la persona que retira|
@@ -116,7 +118,7 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
 ### Checkout éxito
 ```liquid
 {{ 'load checkout' | get_component }}
-<!-- v2 --->
+{% comment %} version julio 2023 {% endcomment %}
 <div class="container">
     <div class="row">
         {% if checkout.numberDocumentTax > 0 %}
@@ -372,6 +374,12 @@ De esta forma puedes evaluar si pagan con transferencia bancaria o con otro medi
                                         <option value="https://www.cajasullana.pe/">Caja Sullana</option>
                                         <option value="https://www.cajatrujillo.com.pe/">Caja Trujillo</option>
                                     </optgroup>
+                                 {% when 'mx' %}
+                                     <option value="https://www.bbva.mx/">BBVA</option>
+                                     <option value="https://www.santander.com.mx/">Banco Santander</option>
+                                     <option value="https://www.banamex.com/">Citibanamex</option>
+                                     <option value="https://www.banorte.com/">Banorte</option>
+                                     <option value="https://www.viabcp.com/">Banregio</option>
                             {% endcase %}
                         </select>
                         <div class="input-group-append">
