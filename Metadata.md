@@ -14,7 +14,7 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 - Este componente debe ponerlo dentro del [[Componente Head]], 
 
 ```liquid
-<!-- meta genérico versión SEPTIEMBRE 2022 -->
+<!-- meta genérico versión JULIO 2023 -->
 <meta charset="utf-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,12 +32,10 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 {% endfor %}
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <!-- URL -->
-<meta property="og:url" content="{{current_url}}">
+<meta property="og:url" content="{{canonical_url}}">
 <meta property="og:site_name" content="{{ site.name }}" />
-{% unless current_url contains "?" %}
-    <!-- canonical: sólo se indica cuando no hay filtros aplicados -->
-    <link rel="canonical" href="{{current_url}}"/>
-{% endunless%}
+<link rel="canonical" href="{{canonical_url}}"/>
+
 {% if pagination.prev %}
     <!-- prev page -->
     <link rel="prev" href="{{site.url | prepend:'https://' | append: pagination.prev }}"/>
