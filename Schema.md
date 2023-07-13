@@ -11,10 +11,10 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión Enero 2023
+## Versión julio 2023
 
 ```liquid
-<!-- versión Enero 2023-->
+<!-- versión JULIO 2023-->
 <script>
     {{variant | json_encode}}
 </script>
@@ -27,7 +27,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     "url": "{{canonical_url}}",
     "potentialAction": {
         "@type": "SearchAction",
-        "target": "{{canonical_url}}/search?search_text={search_term_string}",
+        "target": "{{canonical_url}}?search_text={search_term_string}",
         "query-input": "required name=search_term_string"
         }
     }
@@ -52,7 +52,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
     {
         "@context": "http://schema.org/",
         "@type": "Organization",
-        "url": "{{canonical_url}}",
+        "url": "{{site.url}}",
         "logo": "{{site.logo}}",
         "contactPoint": [{
             "@type": "ContactPoint",
@@ -73,12 +73,12 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             {% if brand.br_name.size > 0 %}"brand": {"@type": "Brand", "name": "{{_brand}}"},{% endif %}
             "name": "{{_name}}",
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
-            "url": "{{current_url}}",
+            "url": "{{canonical_url}}",
             "sku": "{{var.sku}}",
             "image":[{% for i in images %}"{{i.href}}"{% unless forloop.last %},{% endunless %}{%endfor%}],
             "offers":{
                 "@type": "Offer",
-                "url": "{{current_url}}",
+                "url": "{{canonical_url}}",
                 "itemCondition": "https://schema.org/NewCondition",
                 "availability" : {% if var.allowNegativeStock > 0 or var.unlimitedStock > 0 %}"https://schema.org/InStock"{% else %} {% assign st =  var.id | get_stock_variant %}{% if st > 0 %}"https://schema.org/InStock"{%else%}"https://schema.org/OutOfStock"{%endif%}{%endif%},
                 "price": {{ var.finalPrice | round: site.currency.roundDecimals }},
@@ -111,7 +111,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                         "@type": "ListItem",
                         "position": 1,
                         "name": "{{ product.brand.name | replace: '"','&#34;'}}",
-                        "item": "{{canonical_url}}{{brand.link}}"
+                        "item": "{{canonical_url}}"
                     },{
                         "@type": "ListItem",
                         "position": 2,
@@ -132,7 +132,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                         "@type": "ListItem",
                         "position": 1,
                         "name": "{{ collection.name | replace: '"','&#34;'}}",
-                        "item": "{{canonical_url}}{{collection.link}}"
+                        "item": "{{canonical_url}}"
                     },{
                         "@type": "ListItem",
                         "position": 2,
@@ -173,7 +173,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                 "item": {
                     "@type": "product",
                     "name": "{{product.title | replace: '"','&#34;'}}",
-                    "url": "{{canonical_url}}{{link}}#product-{{product.id}}",
+                    "url": "{{canonical_url}}#product-{{product.id}}",
                     "image": "{{product.defaultImage| image_url}}",
                     "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{product.title | replace: '"','&#34;'}} {{product.finalPrice | money_filter}} {%endif%}",
                     {% if product.brand.name.size > 0 %}
@@ -189,7 +189,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
                         "priceValidUntil": "{{'today' | date: '%Y%m%d'}}",
                         "itemCondition": "https://schema.org/NewCondition",
                         "availability": "https://schema.org/InStock",
-                        "url": "{{product.link}}",
+                        "url": "{{canonical_url}}",
                         "seller": {
                             "@type": "Organization",
                             "name": "{{ site.name | replace: '"','&#34;'}}",
@@ -210,7 +210,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             {
                 "@type": "ListItem",
                 "position": 1,
-                "item": "{{canonical_url}}{{collection.link}}",
+                "item": "{{canonical_url}}",
                 "name": "{{title | replace: '"','&#34;'}}"
                 
             }
@@ -224,7 +224,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         "@type": "NewsArticle",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "{{article.link}}"
+            "@id": "{{canonical_url}}"
         },
         "headline": "{{article.title | replace: '"','&#34;'}}",
         "image": ["{%if article.image %} {{article.image}} {%else%} {{site.logo}} {%endif%}"],
