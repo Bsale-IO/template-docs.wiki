@@ -70,7 +70,7 @@ Allow: /$
 Disallow: /
 
 # Sitemap
-Sitemap: {{canonical_url}}/sitemap.xml
+Sitemap: {{ sitemap_url }}
 {% endif %}
 ```
 > * Si la URL contiene bsalemarket bloquea todos los robots
