@@ -1,4 +1,4 @@
-## Versión 10/2022
+## Versión 8/2023
 
 Para cargar el robots en tu ecommerce debes: 
 1. Ir al menú `Tienda en Línea` ➡ `Diseño` ➡ `Archivos` 
