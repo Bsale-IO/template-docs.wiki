@@ -63,6 +63,8 @@ User-agent: Pinterestbot {{allow}}
 User-agent: ia_archiver {{allow}}
 User-agent: rogerbot {{allow}}
 User-agent: DotBot  {{allow}}
+User-agent: SiteAudiBot {{allow}} {% comment %} robot auditorias Semrush {% endcomment %}
+User-agent: Semrushbot-SI {{allow}} {% comment %} robot auditorias Semrush {% endcomment %}
 
 # Resto de agentes sólo el home
 User-agent: *
