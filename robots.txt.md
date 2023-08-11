@@ -1,4 +1,4 @@
-## Versión 8/2023
+## Versión Agosto 2023
 
 Para cargar el robots en tu ecommerce debes: 
 1. Ir al menú `Tienda en Línea` ➡ `Diseño` ➡ `Archivos` 
@@ -9,14 +9,16 @@ Para cargar el robots en tu ecommerce debes:
 3. En dicho archivo debes pegar el siguiente código. 
 
 ```liquid
-{% if canonical_url contains 'bsalemarket' %}
+{% if canonical_url contains 'bsalemarket' %}{% comment %} Si la url contiene Bsalemarket se bloquean todos los robots {% endcomment %}
+
 User-agent: *  
 Disallow: /
-{% else %}
-# @Bsale {{'today'| date: '%Y'}} | version 8/2023
+
+{% else %}{% comment %} Si la url NO contiene bsalemarket se cargan los robots {% endcomment %}
+
+# @Bsale 2023 {% comment %} Versión Agosto 2023 {% endcomment %}
 
 {% capture allow %}
-User-agent: Googlebot
 Allow: /$
 Allow: /product/*
 Allow: /collection/*
@@ -30,7 +32,6 @@ Allow: /login
 Allow: /robots.txt
 Allow: /sitemap.xml
 Allow: /gateway/plugins/*
-
 Disallow: /*/error/*
 Disallow: /*/save/*
 Disallow: /
