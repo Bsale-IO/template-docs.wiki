@@ -11,10 +11,10 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión julio 2023
+## Versión AGOSTO 2024
 
 ```liquid
-<!-- versión JULIO 2023-->
+{% comment %} versión AGOSTO 2024 {%endcomment%}
 <script>
     {{variant | json_encode}}
 </script>
