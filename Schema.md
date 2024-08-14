@@ -54,6 +54,9 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
         "@type": "Organization",
         "url": "{{site.url}}",
         "logo": "{{site.logo}}",
+        {% if site.social_networks.size > 0 %}{% capture sameAs %}[{% for x in site.social_networks %}{% assign name = x.title | downcase %}{%if name == "whatsapp" %}{%continue%}{%else%}"{{x.value|strip|downcase}}",{%endif%}{%endfor%}]{%endcapture%}
+        "sameAs": {{sameAs|strip|replace: ",]", "]"}},
+        {% endif %}
         "contactPoint": [{
             "@type": "ContactPoint",
             "telephone": "{% for tel in site.contact_numbers %}{%if forloop.first%}{{tel}}{%endif%}{%endfor%}",
