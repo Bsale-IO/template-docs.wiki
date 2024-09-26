@@ -26,7 +26,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
   {% endif %}
 {% endif %}
 
-<!-- Versión Setiembre 2024 -->
+<!-- Versión Septiembre 2024 -->
 <section data-bs='slider' 
          data-info='{% if slider.options.size > 2 %}{{ slider.options | replace_first: '"' , '"lazyLoad":true,"'}}
                     {%else%}{"items":1,"lazyLoad":true, "loop": true, "nav":true}
