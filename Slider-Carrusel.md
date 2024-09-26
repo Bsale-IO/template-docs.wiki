@@ -18,7 +18,15 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
 
 ## Componente 
 ```django
-<!-- version MARZO 2021 -->
+<!-- Preload de la primera imagen Crítica-->
+{% if slider.slides.size > 0 %}
+  <link rel="preload" as="image" href="{{ slider.slides[0].imageUrl | image_url: 'X' }}">
+  {% if slider.slides[0].imageMobileUrl.size > 0 %}
+  <link rel="preload" as="image" href="{{ slider.slides[0].imageMobileUrl | image_url: 'L' }}">
+  {% endif %}
+{% endif %}
+
+<!-- Versión Setiembre 2024 -->
 <section data-bs='slider' 
          data-info='{% if slider.options.size > 2 %}{{ slider.options | replace_first: '"' , '"lazyLoad":true,"'}}
                     {%else%}{"items":1,"lazyLoad":true, "loop": true, "nav":true}
@@ -50,7 +58,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
-                        <img    class="item-img"  src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                        <img    class="item-img"  src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
                     {% elsif slide.imageMobileUrl.size > 0 %}
                     <!--tiene sólo mobile -->
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'O' }}" media="(min-width: 1201px)">
@@ -59,7 +67,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
                         <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
-                        <img    class="item-img"  src="{{ slide.imageMobileUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                        <img    class="item-img"  src="{{ slide.imageMobileUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
                     {% elsif slide.imageUrl.size > 0 %}
                     <!--tiene sólo desktop -->
                         <source  srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
@@ -68,7 +76,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
                         <source  srcset="{{ slide.imageUrl | image_url: 'M' }}" media="(min-width: 241px)">
                         <source  srcset="{{ slide.imageUrl | image_url: 'S' }}" media="(min-width: 101px)">
                         <source srcset="{{ slide.imageUrl | image_url: 'T' }}" media="(min-width: 0px)">
-                        <img    class="item-img" src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                        <img    class="item-img" src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
                     {% endif %}
                 </picture>
             {%else %}
@@ -128,7 +136,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
     display:block;
 }
 .item.owl-first-slide{
-    display:block
+    display:block;
 }
 .item-img{
  width:100%;
