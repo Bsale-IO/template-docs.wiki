@@ -1,5 +1,7 @@
 Nombre de Componente: Pie de pagina > menus
 
+Imagen Libro de Reclamaciones: https://dojiw2m9tvv09.cloudfront.net/imagenes/libroReclamaciones.png
+
 Código de componente:
 
 
@@ -95,3 +97,5 @@ Intrucciones para menu de pie de pagina sin la actualización
     </a>
 {% endif %}
 ```
+***
+
