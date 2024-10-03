@@ -18,6 +18,7 @@
 * [[Paginación | Componente Paginación]]
 * [[Pie de página | Componente Pie de Página]]
   * [[Copyright]]
+  * [[Menu]]
 * **Slider / Carousel**
   * [[ Slider Carrusel ]]
   * [[ Producto | Producto Slider Carrusel ]]
