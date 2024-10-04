@@ -1,8 +1,8 @@
-Nombre de Componente: Pie de pagina > menus
+### Nombre de Componente: Pie de pagina > menus
 
-Imagen Libro de Reclamaciones: https://dojiw2m9tvv09.cloudfront.net/imagenes/libroReclamaciones.png
+#### Imagen Libro de Reclamaciones: https://dojiw2m9tvv09.cloudfront.net/imagenes/libroReclamaciones.png
 
-Código de componente:
+#### Código de componente:
 
 
 ```html
