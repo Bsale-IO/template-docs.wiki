@@ -6,35 +6,54 @@
 ## Componente `Modal > Inicio`
 ```django
 {% assign modal_size = 'md' %}
-{% assign modal_title = "" %} <!--texto de titulo del modal --> 
-{% capture modal_config %}
+{% assign imagen = '22.png' %}
+{% assign modal_activado = false %}
 
-   "delay":4,
+{% capture config_modal %}
+   "delay":10,
    "show":"always"
-  
 {% endcapture %}
 
-<div id="modal-inicio" class="modal fade show" data-bs="modal" data-info='{ {{modal_config}} }' tabindex="-1" role="dialog">
+{% comment %}
+    --------------------------------
+    PEGA dentro de modalBody el contenido 
+    ------------------------------
+{% endcomment %}
+
+{% capture modalBody %}
+    <picture>
+        <source media="(min-width: 1200px)" srcset="{{ imagen | image_url: 'X' }}">
+        <source media="(min-width: 768px)" srcset="{{ imagen | image_url: 'L' }}">
+        <source media="(min-width: 480px)" srcset="{{ imagen | image_url: 'M' }}">
+        <img 
+            class="img-fluid" 
+            src="{{ imagen | image_url: 'M' }}" 
+            title="pop-up"
+            loading="lazy"
+            alt="pop-up">
+    </picture>
+{% endcapture %}
+
+{% comment %}
+--------------------------------
+    I M P O R T A N T E
+    Cualquier modificacion en la siguiente parte puede hacer que el modal deje de funcionar
+-------------------------------
+{% endcomment %}
+
+{% if modal_activado %}
+<div id="modal-inicio" class="modal fade show" data-bs="modal" data-info='{ {{config_modal | strip_newlines }} }' tabindex="-1" role="dialog">
     <div class="modal-dialog modal-{{modal_size}}" role="document">
-        <div class="modal-content">
-            {% if modal_title.size > 0 %}
-             <div class="modal-header">
-               <h5 class="modal-title">{{modal_title}}</h5>
-                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-              </div>
-            {% else %}
-            <div><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
-           {% endif %}
-            <div class="modal-body">
-                <!-- contenido acá -->
-
-
-
-                <!-- contenido acá -->   
+        <div class="modal-content" style="margin-top:28px;">
+            <button type="button" style="position:absolute; top:-24px; right:0; color:white; opacity:.8" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <div id="cambios" class="modal-body">
+               {{modalBody}}
             </div>
         </div>
     </div>
 </div>
+{% endif %}
+
 ```
 ## Configuración 
 ### A. modal_size
@@ -47,19 +66,21 @@
 |"md"	|Normal, por defecto|
 |"sm"	|Pequeño|
 
-### B. modal_title
-Cuando la configuración `modal_title` esté vacía no imprimirá nada, de lo contrario imprimirá su contenido 
+### B. modal_activado
+Cuando la configuración `modal_activado` esté en true, mostrará el contenido y si esta en false se desactivará
 
-1. Modal sin titulo
 ```django
-{% assign modal_title = "" %}
-```
-2. Modal con titulo
-```django
-{% assign modal_title = "Bienvenido" %}
+{% assign modal_activado = true %}
 ```
 
-### C. modal_config
+### C. imagen
+Es una variable en la cual se especifica la imagen que se desee, solo colocando el nombre
+
+```django
+{% assign imagen = '22.png' %}
+```
+
+### D. modal_config
 
 |configuración	|significado|
 |---|---|
@@ -91,9 +112,7 @@ show: "always"
 
 
 ## Implementación
-1. Ir a menú Diseño ⮞ plantilla y revisar que no exista un componente `Modal > Inicio`, si existe lo debes borrar, es una configuración antigua. 
-1. Crear un componente de nombre `Modal > Inicio`
-2. Insertar el componente dentro del componente inicio 
+1. Insertar el componente dentro del componente inicio 
 > ```django
 > {{ "Modal > Inicio" | get_component }}
 >```
