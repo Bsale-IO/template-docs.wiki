@@ -19,6 +19,7 @@
 * [[Pie de página | Componente Pie de Página]]
   * [[Copyright]]
   * [[Menu]]
+  * [[Imagen libro de reclamaciones]]
 * **Slider / Carousel**
   * [[ Slider Carrusel ]]
   * [[ Producto | Producto Slider Carrusel ]]
