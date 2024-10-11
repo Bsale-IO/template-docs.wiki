@@ -1,7 +1,5 @@
 ### Nombre de Componente: Pie de pagina > menus
 
-#### Imagen Libro de Reclamaciones: https://dojiw2m9tvv09.cloudfront.net/imagenes/libroReclamaciones.png
-
 ### Este componente debe ir adentro del [Componente Pie de Pagina](https://github.com/Bsale-IO/template-docs/wiki/Componente-Pie-de-P%C3%A1gina)
 
 #### Código de componente:
