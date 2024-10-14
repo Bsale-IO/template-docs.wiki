@@ -17,4 +17,5 @@
 * [[Productos]]
 * [[Sitio, Variables Globales]]
 * [[Plantillas de correo | Correos Email ]]
+* [[Imagenes]]
 
