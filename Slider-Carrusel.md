@@ -92,10 +92,6 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
   .item-img { width: 100%; height: auto; }
 </style>
 
-<script>
-    function owlLazyIExplorer(){var pic = document.querySelectorAll(".owl-carousel picture");for(var i = 1; i < pic.length; i++){var p = pic[i];var source =  p.querySelector("source");var img = p.querySelector("img");img.src = source.dataset.srcset;img.classList.remove("owl-lazy");}}
-    (function(){if(navigator.userAgent.indexOf("Trident") > -1){owlLazyIExplorer();}})()
-</script>
 ```
 
 ### Variantes
