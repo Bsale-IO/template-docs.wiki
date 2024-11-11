@@ -42,6 +42,9 @@
 * [[Collection lazy load | Componente Collection lazy load]]
 * [[Customizable Shopping Cart | Customizable Shopping Cart]]
 
+* **Componentes Funciones Extras**
+  * [[Modal Edad]]
+
 ## Componentes Funcionales
 
 Son componentes los cuales cargan datos que posteriormente serán consumidos por javascript
