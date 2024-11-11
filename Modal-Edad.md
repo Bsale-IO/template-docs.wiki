@@ -135,3 +135,9 @@ EL principio del componente tiene sus variables de configuración la cual son la
 2. Pagina : La pagina web de tu sitio
 3. text_conf_edad: Esta variable es la pregunta que uno realiza
 4. url_condiciones: Es url del sitio que va a ir asociado cuando pinche en NO
+
+> [!IMPORTANT]
+>La validación de edad en este código se almacena en el navegador usando localStorage. Esto significa que, una vez que el usuario confirme ser  mayor de edad, el valor "adult": "true" se guarda en el almacenamiento local del navegador.
+>
+>Duración del almacenamiento
+>localStorage mantiene los datos de forma indefinida en el navegador, incluso si el usuario cierra el navegador o reinicia el dispositivo. La validación permanecerá guardada hasta que el usuario borre los datos de su navegador manualmente (borrando el almacenamiento local o los datos de navegación).
