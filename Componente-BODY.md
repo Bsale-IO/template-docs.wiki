@@ -5,7 +5,6 @@ Es un componente b√°sico que debe ir dentro de la etiqueta `<head>`, dentro de √
 Dentro del componente **body** debes poner a los siguientes componentes
 ```
 {{ 'TagManager-Body' | get_component }}
-{{ 'Schema' | get_component }}
 ```
 
 Donde poner el componente **body** dentro de una [[Plantilla | Plantillas]]
