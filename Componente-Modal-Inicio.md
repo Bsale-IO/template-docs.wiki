@@ -6,8 +6,8 @@
 ## Componente `Modal > Inicio`
 ```django
 {% assign modal_size = 'md' %}
-{% assign imagen = '22.png' %}
-{% assign modal_activado = false %}
+{% assign imagen = '25v2.png' %}
+{% assign modal_activado = true %}
 
 {% capture config_modal %}
    "delay":10,
@@ -22,14 +22,13 @@
 
 {% capture modalBody %}
     <picture>
-        <source media="(min-width: 1200px)" srcset="{{ imagen | image_url: 'X' }}">
-        <source media="(min-width: 768px)" srcset="{{ imagen | image_url: 'L' }}">
-        <source media="(min-width: 480px)" srcset="{{ imagen | image_url: 'M' }}">
+        <source {{ imagen | source_tag_attributes: 'X' }}>
+        <source {{ imagen | source_tag_attributes: 'L' }}>
+        <source {{ imagen | source_tag_attributes: 'M' }}>
         <img 
             class="img-fluid" 
-            src="{{ imagen | image_url: 'M' }}" 
+            {{ imagen | img_tag_attributes: 'M' }}
             title="pop-up"
-            loading="lazy"
             alt="pop-up">
     </picture>
 {% endcapture %}
@@ -53,6 +52,7 @@
     </div>
 </div>
 {% endif %}
+
 
 ```
 ## Configuración 
