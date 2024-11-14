@@ -16,7 +16,7 @@ Para esto se cambió el selector por `tag`, para que un slider aparezca en el ho
 ### Limitantes
 No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesitas cargas slider(carruseles) diferentes para cada versión del sitio debes cargar dos componentes y ocultar mediante css según dimensión de la pantalla 
 
-## Componente 
+## Componente Versión SEPTIEMBRE 2024
 ```django
 {% comment %} Versión SEPTIEMBRE 2024 {% endcomment %}
 {% capture nav %}
@@ -91,6 +91,133 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
   .item.owl-first-slide { display: block; }
   .item-img { width: 100%; height: auto; }
 </style>
+
+```
+
+## Componente Versión SEPTIEMBRE 2022
+
+```django
+<!-- Versión Septiembre 2022 -->
+<section data-bs='slider' 
+         data-info='{% if slider.options.size > 2 %}{{ slider.options | replace_first: '"' , '"lazyLoad":true,"'}}
+                    {%else%}{"items":1,"lazyLoad":true, "loop": true, "nav":true}
+                    {% endif %}' 
+         class="owl-carousel bs-owl-compact owl-theme">
+                                     
+    {% for slide in slider.slides %}
+        
+        {% if slide.description != "" %}
+            {% assign title = slide.description %}
+        {% elsif slide.itemUrl != "" %}
+            {% assign title = slide.itemUrl | replace:canonical_url, "" | replace:"/collection/" ,"" | replace:"/product/" ,""  | replace:"/brand/" ,""  | replace:"-" ," " | replace:"/" ," " %}
+        {% elsif slide.imageUrl.size > 0 %}
+            {% assign title = slide.imageUrl | slice: 45 , slide.imageUrl.size | replace: ".jpg","" | replace: ".png","" | replace: ".gif","" | replace: "_"," " | replace: "-", " " %}
+        {% elsif slide.imageMobileUrl.size > 0 %}
+            {% assign title = slide.imageMobileUrl | slice: 45 , slide.imageMobileUrl.size | replace: ".jpg","" | replace: ".png","" | replace: ".gif","" | replace: "_"," " | replace: "-", " " %}
+        {% endif %}
+        
+        
+        {% capture imgSource %}
+            {% if forloop.first %}
+                <picture >
+                    {% if slide.imageMobileUrl.size > 0  and slide.imageUrl.size > 0 %}
+                    <!--tiene desktop y mobile -->
+                        <source  srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 768px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="item-img"  src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
+                    {% elsif slide.imageMobileUrl.size > 0 %}
+                    <!--tiene sólo mobile -->
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="item-img"  src="{{ slide.imageMobileUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
+                    {% elsif slide.imageUrl.size > 0 %}
+                    <!--tiene sólo desktop -->
+                        <source  srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source  srcset="{{ slide.imageUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source srcset="{{ slide.imageUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="item-img" src="{{ slide.imageUrl | image_url: 'X' }}" title="{{title}}" alt="{{title}}" loading="eager">
+                    {% endif %}
+                </picture>
+            {%else %}
+                <picture >
+                    {% if slide.imageMobileUrl.size > 0  and slide.imageUrl.size > 0 %}
+                    <!--tiene desktop y mobile -->
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 768px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="owl-lazy" src="{{ slide.imageUrl | image_url: 'T' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                    {% elsif slide.imageMobileUrl.size > 0 %}
+                    <!--tiene sólo mobile -->
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="owl-lazy" src="{{ slide.imageMobileUrl | image_url: 'T' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                    {% elsif slide.imageUrl.size > 0 %}
+                    <!--tiene sólo desktop -->
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                        <source class="owl-lazy" data-srcset="{{ slide.imageUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                        <img    class="owl-lazy" src="{{ slide.imageUrl | image_url: 'T' }}" title="{{title}}" alt="{{title}}" loading="lazy">
+                    {% endif %}
+                </picture>
+            {% endif %}
+        {% endcapture %}
+        
+        
+        <div class="item {% if forloop.first %} owl-first-slide{% endif %}">
+            {%if slide.itemUrl != "" %}
+                <a href="{{slide.itemUrl}}" title="{{title}}">{{imgSource}}</a>
+            {% else %}
+                {{imgSource}}
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+
+<style>
+.owl-carousel{
+    display:block;
+}
+.owl-carousel .item{
+    display:none;
+}
+.owl-loaded .item{
+    display:block;
+}
+.item.owl-first-slide{
+    display:block;
+}
+.item-img{
+ width:100%;
+ height:auto;
+}
+</style>
+<script>
+    function owlLazyIExplorer(){var pic = document.querySelectorAll(".owl-carousel picture");for(var i = 1; i < pic.length; i++){var p = pic[i];var source =  p.querySelector("source");var img = p.querySelector("img");img.src = source.dataset.srcset;img.classList.remove("owl-lazy");}}
+    (function(){if(navigator.userAgent.indexOf("Trident") > -1){owlLazyIExplorer();}})()
+</script>
 
 ```
 
