@@ -9,7 +9,7 @@
 
 ```html
 {% if site.country == "Perú" %}
-    <div>
+    <div class="text-sm-left text-center">
         <a href="/form/libro-de-reclamaciones" title="Libro de Reclamaciones">
             <img class="img-reclamaciones" 
                 loading="lazy" 
