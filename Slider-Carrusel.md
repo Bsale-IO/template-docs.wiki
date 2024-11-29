@@ -97,6 +97,74 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
 ## Componente Versión SEPTIEMBRE 2022
 
 ```django
+{% comment %} version SEPTIEMBRE 2022 {% endcomment %}
+{% capture nav %}
+"nav":true,
+"navText": [ "<i class=\"fas fa-angle-left\"></i>", "<i class=\"fas fa-angle-right\"></i>"],
+{% endcapture %}
+
+<section data-bs='slider' data-info='{{ nav | prepend: '{' }}{{ slider.options | replace_first:'{',""}}' class="owl-carousel bs-owl-compact owl-theme">                                
+    {% for slide in slider.slides %}
+        {% capture imgSource %}
+            <picture >
+            {% if slide.imageMobileUrl.size > 0  and slide.imageUrl.size > 0 %}
+                {% comment %}tiene desktop y mobile {% endcomment %}
+                <source  srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 768px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                <img    class="item-img"  src="{{ slide.imageUrl | image_url: 'T' }}" 
+                        title="{{ slide.description }}" alt="{{ slide.description }}" 
+                        {% unless forloop.first %} loading="lazy"{% endunless %}>{% elsif slide.imageMobileUrl.size > 0 %}>
+                {% comment %} tiene sólo mobile {% endcomment %}
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                <source  srcset="{{ slide.imageMobileUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                <img    class="item-img"  src="{{ slide.imageMobileUrl | image_url: 'T' }}"
+                        title="{{ slide.description }}" alt="{{ slide.description }}" 
+                        {% unless forloop.first %} loading="lazy"{% endunless %}>{% elsif slide.imageMobileUrl.size > 0 %}>
+            {% elsif slide.imageUrl.size > 0 %}
+                {% comment %} tiene sólo desktop {% endcomment %}
+                <source  srcset="{{ slide.imageUrl | image_url: 'O' }}" media="(min-width: 1201px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'X' }}" media="(min-width: 801px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'L' }}" media="(min-width: 401px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'M' }}" media="(min-width: 241px)">
+                <source  srcset="{{ slide.imageUrl | image_url: 'S' }}" media="(min-width: 101px)">
+                <source srcset="{{ slide.imageUrl | image_url: 'T' }}" media="(min-width: 0px)">
+                <img    class="item-img" src="{{ slide.imageUrl | image_url: 'T' }}"
+                        title="{{ slide.description }}" alt="{{ slide.description }}" 
+                        {% unless forloop.first %} loading="lazy"{% endunless %}>{% elsif slide.imageMobileUrl.size > 0 %}>
+            {% endif %}
+            </picture> 
+        {% endcapture %}
+        <div class="item {% if forloop.first %} owl-first-slide{% endif %}">
+            {%if slide.itemUrl != "" %}
+                <a href="{{slide.itemUrl}}" title="{{ slide.description }}">{{imgSource}}</a>
+            {% else %}
+                {{imgSource}}
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+
+<style>
+.owl-carousel{display:block;}
+.owl-carousel .item{display:none;}
+.owl-loaded .item{display:block;}
+.item.owl-first-slide{display:block}
+.item-img{width:100%;height:auto;}
+</style>
+```
+
+## Componente Versión SEPTIEMBRE 2021
+
+```django
 <!-- Versión Septiembre 2022 -->
 <section data-bs='slider' 
          data-info='{% if slider.options.size > 2 %}{{ slider.options | replace_first: '"' , '"lazyLoad":true,"'}}
@@ -220,6 +288,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
 </script>
 
 ```
+
 
 ### Variantes
 
