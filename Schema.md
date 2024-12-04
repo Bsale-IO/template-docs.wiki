@@ -11,10 +11,10 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
 - _**[google rich data](https://search.google.com/test/rich-results)**_ para cualquier pagina de tu sitio. 
 - _**[Facebook microdata](https://business.facebook.com/ads/microdata/debug)**_ Sólo para la página de producto
 
-## Versión AGOSTO 2024
+## Versión DICIEMBRE 2024
 
 ```liquid
-{% comment %} versión AGOSTO 2024 {%endcomment%}
+{% comment %} versión DICIEMBRE 2024 {%endcomment%}
 <script>
     {{variant | json_encode}}
 </script>
@@ -78,6 +78,7 @@ Para poder revisar que los datos estén correctamente cargados puedes testear ac
             "description": "{% if product.description.size > 0 %}{{product.description | strip_html | replace: '"','&#34;'}}{%else%}{{_name}} {{_brand}} {%endif%}",
             "url": "{{canonical_url}}",
             "sku": "{{var.sku}}",
+            "gtin": "{{var.gtin}}",
             "image":[{% for i in images %}"{{i.href}}"{% unless forloop.last %},{% endunless %}{%endfor%}],
             "offers":{
                 "@type": "Offer",
