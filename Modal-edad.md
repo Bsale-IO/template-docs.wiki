@@ -114,7 +114,7 @@ if (!localStorage.getItem("adult")) {
 
 ## Instrucciones de Instalación
 
-El componente Modal esta incorporado en todos los template base, sin embargo para poder activarlo, se deberá agregar en el componente 🟢[BODY](https://github.com/Bsale-IO/template-docs/wiki/Componente-BODY)
+El componente Modal esta incorporado en todos los template base, sin embargo para poder activarlo, se deberá llamar en el componente 🟢[BODY](https://github.com/Bsale-IO/template-docs/wiki/Componente-BODY)
 
 ```django
 {{'Modal edad'| get_component }}
