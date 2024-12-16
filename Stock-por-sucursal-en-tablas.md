@@ -16,19 +16,19 @@
 
     {% if showAsAccordion %}
         <!-- Acordeón con botón desplegable -->
-        <div class="accordion" id="stockAccordion">
-            <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between" id="headingStock">
-                    <h5 class="mb-0 accordion-title">
+        <div class="stock-accordion" id="stockAccordion">
+            <div class="stock-card">
+                <div class="stock-card-header d-flex align-items-center justify-content-between" id="headingStock">
+                    <h5 class="mb-0 stock-accordion-title">
                         Stock por Sucursales
                     </h5>
-                    <button class="accordion-btn" type="button" data-toggle="collapse" data-target="#collapseStock" aria-expanded="false" aria-controls="collapseStock" onclick="toggleIcon(this)">
-                        <span class="toggle-icon">+</span> <!-- Icono de apertura -->
+                    <button class="stock-accordion-btn" type="button" data-toggle="collapse" data-target="#collapseStock" aria-expanded="false" aria-controls="collapseStock" onclick="toggleIcon(this)">
+                        <span class="stock-toggle-icon">+</span> <!-- Icono de apertura -->
                     </button>
                 </div>
 
                 <div id="collapseStock" class="collapse" aria-labelledby="headingStock" data-parent="#stockAccordion">
-                    <div class="card-body">
+                    <div class="stock-card-body">
                         <div class="bs-table-sucursal-accordion" data-bs="product.stock.detail" data-info='{ {{stock | replace: "'", '\"'}} }'>
                         </div>
                     </div>
@@ -44,7 +44,7 @@
 
 <script>
 function toggleIcon(button) {
-    const icon = button.querySelector('.toggle-icon');
+    const icon = button.querySelector('.stock-toggle-icon');
     if (icon.textContent === '+') {
         icon.textContent = '-';
     } else {
@@ -122,14 +122,14 @@ function toggleIcon(button) {
 }
 
 /* Estilos para el acordeón */
-.accordion .card {
+.stock-accordion .stock-card {
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 7px;
     margin: 8px 0;
     width: 70%;
 }
 
-.card-header {
+.stock-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -140,13 +140,13 @@ function toggleIcon(button) {
     color: #333;
 }
 
-.accordion-title {
+.stock-accordion-title {
     margin: 0;
     font-size: 16px;
     font-weight: bold;
 }
 
-.accordion-btn {
+.stock-accordion-btn {
     background-color: var(--primary-color);
     border: 2px solid var(--primary-color);
     border-radius: 50%;
@@ -161,32 +161,33 @@ function toggleIcon(button) {
     transition: all 0.3s ease;
 }
 
-.accordion-btn:hover {
+.stock-accordion-btn:hover {
     background-color: var(--primary-hover-color);
     border-color: var(--primary-hover-color);
     color: white;
 }
 
-.toggle-icon {
+.stock-toggle-icon {
     font-size: 18px;
 }
 
-.collapse.show + .card-header .accordion-btn .toggle-icon {
+.collapse.show + .stock-card-header .stock-accordion-btn .stock-toggle-icon {
     content: "-";
 }
 
-.accordion-body {
+.stock-card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 0px;
+}
+
+.stock-accordion-body {
     padding: 10px 20px;
     font-size: 14px;
     background-color: #ffffff;
     color: #333;
 }
 
-.card-body {
-    flex: 1 1 auto;
-    min-height: 1px;
-    padding: 0px;
-}
 ```
 </details>
 
@@ -232,19 +233,19 @@ El componente incluye una variable de configuración que permite definir su pres
 
     {% if showAsAccordion %}
         <!-- Acordeón con botón desplegable -->
-        <div class="accordion" id="stockAccordion">
-            <div class="card">
-                <div class="card-header d-flex align-items-center justify-content-between" id="headingStock">
-                    <h5 class="mb-0 accordion-title">
+        <div class="stock-accordion" id="stockAccordion">
+            <div class="stock-card">
+                <div class="stock-card-header d-flex align-items-center justify-content-between" id="headingStock">
+                    <h5 class="mb-0 stock-accordion-title">
                         Stock por Sucursales
                     </h5>
-                    <button class="accordion-btn" type="button" data-toggle="collapse" data-target="#collapseStock" aria-expanded="false" aria-controls="collapseStock" onclick="toggleIcon(this)">
-                        <span class="toggle-icon">+</span> <!-- Icono de apertura -->
+                    <button class="stock-accordion-btn" type="button" data-toggle="collapse" data-target="#collapseStock" aria-expanded="false" aria-controls="collapseStock" onclick="toggleIcon(this)">
+                        <span class="stock-toggle-icon">+</span> <!-- Icono de apertura -->
                     </button>
                 </div>
 
                 <div id="collapseStock" class="collapse" aria-labelledby="headingStock" data-parent="#stockAccordion">
-                    <div class="card-body">
+                    <div class="stock-card-body">
                         <div class="bs-table-sucursal-accordion" data-bs="product.stock.detail" data-info='{ {{stock | replace: "'", '\"'}} }'>
                         </div>
                     </div>
@@ -260,7 +261,7 @@ El componente incluye una variable de configuración que permite definir su pres
 
 <script>
 function toggleIcon(button) {
-    const icon = button.querySelector('.toggle-icon');
+    const icon = button.querySelector('.stock-toggle-icon');
     if (icon.textContent === '+') {
         icon.textContent = '-';
     } else {
@@ -419,14 +420,14 @@ function toggleIcon(button) {
 }
 
 /* Estilos para el acordeón */
-.accordion .card {
+.stock-accordion .stock-card {
     border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 7px;
     margin: 8px 0;
     width: 70%;
 }
 
-.card-header {
+.stock-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -437,13 +438,13 @@ function toggleIcon(button) {
     color: #333;
 }
 
-.accordion-title {
+.stock-accordion-title {
     margin: 0;
     font-size: 16px;
     font-weight: bold;
 }
 
-.accordion-btn {
+.stock-accordion-btn {
     background-color: var(--primary-color);
     border: 2px solid var(--primary-color);
     border-radius: 50%;
@@ -458,31 +459,31 @@ function toggleIcon(button) {
     transition: all 0.3s ease;
 }
 
-.accordion-btn:hover {
+.stock-accordion-btn:hover {
     background-color: var(--primary-hover-color);
     border-color: var(--primary-hover-color);
     color: white;
 }
 
-.toggle-icon {
+.stock-toggle-icon {
     font-size: 18px;
 }
 
-.collapse.show + .card-header .accordion-btn .toggle-icon {
+.collapse.show + .stock-card-header .stock-accordion-btn .stock-toggle-icon {
     content: "-";
 }
 
-.accordion-body {
+.stock-card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 0px;
+}
+
+.stock-accordion-body {
     padding: 10px 20px;
     font-size: 14px;
     background-color: #ffffff;
     color: #333;
-}
-
-.card-body {
-    flex: 1 1 auto;
-    min-height: 1px;
-    padding: 0px;
 }
 ```
 </details>
