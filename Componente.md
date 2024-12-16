@@ -34,6 +34,7 @@
 * **Producto**
   * [[Mensaje Stock]]
   * [[Nuevo diseño atributos]]
+  * [[Stock por sucursal en tablas]]
 * **Facebook**
   * [[Facebook Pixel]]
   * [[Facebook messenger Whatsapp]]
