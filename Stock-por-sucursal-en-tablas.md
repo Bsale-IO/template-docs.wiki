@@ -55,6 +55,141 @@ function toggleIcon(button) {
 ```
 </details>
 
+<details>
+  <summary>Codigo CSS Sucursal > tabla stock 🟢</summary>
+
+```css
+/******************
+        Sucursales tabla 
+*******************/
+/* Estilos para la tabla estática */
+.bs-table-sucursal-static table {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    text-align: left;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilos para la tabla en el acordeón */
+.bs-table-sucursal-accordion table {
+    width: 100%;
+    margin: 1px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    text-align: left;
+    background-color: #ffffff;
+    border: 1px solid rgb(248 249 250);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezado de la tabla */
+.bs-table-sucursal-static thead, .bs-table-sucursal-accordion thead {
+    background-color: #f8f9fa; 
+    color: #333;
+}
+
+.bs-table-sucursal-static th, .bs-table-sucursal-accordion th {
+    padding: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+/* Filas de la tabla */
+.bs-table-sucursal-static td, .bs-table-sucursal-accordion td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Borde sutil */
+}
+
+.bs-table-sucursal-static tbody tr:last-child td, .bs-table-sucursal-accordion tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bs-table-sucursal-static tbody tr:hover, .bs-table-sucursal-accordion tbody tr:hover {
+    background-color: #f5f5f5; /* Efecto hover */
+    transition: background-color 0.3s ease;
+}
+
+/* Estilos para el acordeón */
+.accordion .card {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 7px;
+    margin: 8px 0;
+    width: 70%;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    color: #333;
+}
+
+.accordion-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.accordion-btn {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    color: var(--primary-contrast);
+    font-size: 18px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.accordion-btn:hover {
+    background-color: var(--primary-hover-color);
+    border-color: var(--primary-hover-color);
+    color: white;
+}
+
+.toggle-icon {
+    font-size: 18px;
+}
+
+.collapse.show + .card-header .accordion-btn .toggle-icon {
+    content: "-";
+}
+
+.accordion-body {
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #333;
+}
+
+.card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 0px;
+}
+```
+</details>
+
 ## Instrucciones de Uso
 
 El componente Modal esta incorporado en todos los template base, sin embargo para poder activarlo, se deberá modificar la variable configuración del componente del Producto > detalle en el componente
@@ -79,7 +214,7 @@ El componente incluye una variable de configuración que permite definir su pres
 ```
 
 > [!IMPORTANT]
->Si la plantilla usada no tiene la tabla, hay crear el componente Sucursal > tabla stock y editar el componente Producto > detalle
+>Si la plantilla usada no tiene la tabla, hay crear el componente Sucursal > tabla stock con su css y editar el componente Producto > detalle
 
 <details>
   <summary>Codigo Sucursal > tabla stock 🟢</summary>
@@ -214,5 +349,140 @@ function toggleIcon(button) {
     
 </article>
 
+```
+</details>
+
+<details>
+  <summary>Codigo CSS Sucursal > tabla stock 🟢</summary>
+
+```css
+/******************
+        Sucursales tabla 
+*******************/
+/* Estilos para la tabla estática */
+.bs-table-sucursal-static table {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    text-align: left;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1); 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilos para la tabla en el acordeón */
+.bs-table-sucursal-accordion table {
+    width: 100%;
+    margin: 1px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    text-align: left;
+    background-color: #ffffff;
+    border: 1px solid rgb(248 249 250);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Encabezado de la tabla */
+.bs-table-sucursal-static thead, .bs-table-sucursal-accordion thead {
+    background-color: #f8f9fa; 
+    color: #333;
+}
+
+.bs-table-sucursal-static th, .bs-table-sucursal-accordion th {
+    padding: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+/* Filas de la tabla */
+.bs-table-sucursal-static td, .bs-table-sucursal-accordion td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Borde sutil */
+}
+
+.bs-table-sucursal-static tbody tr:last-child td, .bs-table-sucursal-accordion tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bs-table-sucursal-static tbody tr:hover, .bs-table-sucursal-accordion tbody tr:hover {
+    background-color: #f5f5f5; /* Efecto hover */
+    transition: background-color 0.3s ease;
+}
+
+/* Estilos para el acordeón */
+.accordion .card {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 7px;
+    margin: 8px 0;
+    width: 70%;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    font-weight: bold;
+    color: #333;
+}
+
+.accordion-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.accordion-btn {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    color: var(--primary-contrast);
+    font-size: 18px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.accordion-btn:hover {
+    background-color: var(--primary-hover-color);
+    border-color: var(--primary-hover-color);
+    color: white;
+}
+
+.toggle-icon {
+    font-size: 18px;
+}
+
+.collapse.show + .card-header .accordion-btn .toggle-icon {
+    content: "-";
+}
+
+.accordion-body {
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #333;
+}
+
+.card-body {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 0px;
+}
 ```
 </details>
