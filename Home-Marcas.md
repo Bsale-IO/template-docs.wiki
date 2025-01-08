@@ -1,5 +1,4 @@
-
-## Home Marcas
+# Componente Home Marcas
 
 Este componente está diseñado para mostrar un listado y una grilla de marcas en una página web, organizadas alfabéticamente y con soporte para imágenes y enlaces.
 
