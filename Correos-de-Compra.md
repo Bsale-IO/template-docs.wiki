@@ -53,12 +53,12 @@ Si la variable `{{ orderDetail.storePick }}` es de valor:
 
 ```liquid
 {% case orderDetail.storePick %}
-   {% when 0 %}
-       //es despacho
+    {% when 0 %}
+       //es envío
     {% when 1 %}
        // es  retiro en tienda
     {% else %}
-       // no hay retiro ni envío, por ejemplo un servicio 
+       // no hay envío ni retiro, por ejemplo un servicio 
 {% endcase %}
 ```
 
