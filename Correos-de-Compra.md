@@ -45,15 +45,21 @@ Estas variables pueden ser usadas en las plantillas de correos de:
 ## Forma de Entrega 
 
 Si la variable `{{ orderDetail.storePick }}` es de valor: 
-* `0` la forma de entrega es despacho
+
+
+* `0` la forma de entrega es envío
 * `1` la compra es un retiro en tienda
+* ´null´ no hay envío ni retiro, por ejemplo un servicio
 
 ```liquid
-{% if orderDetail.storePick == 0 %}
-   //es despacho
-{% else %}
-   // es  retiro en tienda 
-{% endif %}
+{% case orderDetail.storePick %}
+   {% when 0 %}
+       //es despacho
+    {% when 1 %}
+       // es  retiro en tienda
+    {% else %}
+       // no hay retiro ni envío, por ejemplo un servicio 
+{% endcase %}
 ```
 
 ### Despacho 
