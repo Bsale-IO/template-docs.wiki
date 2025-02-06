@@ -7,6 +7,7 @@
   * [[Buscador | Componente Buscador]]
   * [[Menú | Componente de Menú]]
   * [[Cabecera Oferta]]
+  * [[Slider mensajes]]
 * [[Carro]]
 * [[Checkout Éxito]]
 * [[Formulario | Formularios ]]
