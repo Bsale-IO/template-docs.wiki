@@ -1,6 +1,5 @@
 ## Necesita:
 - bootstrap 4 o superior
-- modificaciones de container-xxl xxl 
 
 ### Archivo: style.css
 ```css
