@@ -32,7 +32,7 @@
   * [[Modals de Producto | Modal Producto]]
   * [[Modal-edad]]
   * [[Modal Inicio suscripción]]
-  * [[Pop up Ultima comopra en colección]]
+  * [[Pop up Ultima compra en colección]]
   * [Modal Agregar al Carro](Modal-Producto#modal-agregar-al-carro-modal--agregar-carro)
   * [Modal Encargar Producto](Modal-Producto#modal-encargar-modal--encargar-producto)
 * **Producto**
