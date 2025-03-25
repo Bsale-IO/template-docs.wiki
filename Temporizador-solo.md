@@ -1,6 +1,6 @@
 ## Componente por defecto en los templates 
 
-![image](https://github.com/user-attachments/assets/b19854fd-c216-45c0-8f88-20b27632cea5)
+![Grabación de pantalla 2025-03-25 a la(s) 16 55 38](https://github.com/user-attachments/assets/f1e14404-a09d-4913-b4ac-9a28e35ea45d)
 
 <details>
   <summary>Codigo componente Temporizador solo</summary>
