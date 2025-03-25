@@ -19,7 +19,7 @@ Este componente está integrado en todos los templates base y permite añadir un
 <!-- Configuración del texto del temporizador -->
 {% assign exclusive_timer_heading = "OFERTA EXCLUSIVA" %}  <!-- Encabezado del temporizador -->
 {% assign exclusive_timer_message = "¡OFERTA FLASH! TERMINA EN POCAS HORAS" %}  <!-- Mensaje mostrado junto al temporizador -->
-{% assign exclusive_timer_text-button = "Ver Oferta Ahora" %}  <!-- Texto del botón -->
+{% assign exclusive_timer_text_button = "Ver Oferta Ahora" %}  <!-- Texto del botón -->
 {% assign collection_link = "/collection/celulares" %}  <!-- Enlace de la colección -->
 
 <div class="exclusive-timer-container mt-4">
