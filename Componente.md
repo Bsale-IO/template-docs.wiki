@@ -49,6 +49,8 @@
 
 * **Componentes Funciones Extras**
   * [[Modal Edad]]
+  * [[Temporizador con colección]]
+  * [[Temporizador solo]]
 
 ## Componentes Funcionales
 
