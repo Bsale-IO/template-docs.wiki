@@ -1,5 +1,7 @@
 ## Componente por defecto en los templates 
 
+Este componente está integrado en todos los templates base y permite agregar un temporizador visual interactivo en la página. El temporizador puede configurarse para contar hacia atrás hasta una fecha específica y acompañarse de un mensaje personalizado y un botón de llamada a la acción.
+
 ![Grabación de pantalla 2025-03-25 a la(s) 16 55 38](https://github.com/user-attachments/assets/f1e14404-a09d-4913-b4ac-9a28e35ea45d)
 
 <details>
@@ -389,7 +391,7 @@ startExclusiveCountdown(exclusiveOfferEndDate, exclusiveServerCurrentTime);
 
 ## Instrucciones de Instalación
 
-El componente "Temporizador solo" esta incorporado en todos los template base, sin embargo para poder activarlo, se deberá llamar en el componente 🟢 INICIO
+El componente "Temporizador solo"para poder activarlo, se deberá llamar en el componente 🟢 INICIO
 
 ![image](https://github.com/user-attachments/assets/b6d96a59-6e70-43fa-b489-0f7422a8da68)
 
