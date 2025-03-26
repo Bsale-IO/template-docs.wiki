@@ -248,6 +248,9 @@ document.querySelector('.scroll-down-arrow').addEventListener('click', function(
 ```
 </details>
 
+> [!IMPORTANT]
+> en el componente donde esta la sección de el producto, es importante recalcar que los componentes tienen variaciones por el diseño de la web
+
 <details>
   <summary>Codigo CSS del componente Temporizador con colección</summary>
 
