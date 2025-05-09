@@ -65,7 +65,7 @@ Este componente está integrado en todos los templates base y permite añadir un
             </svg>
         </div>
     </div>
-    <a href="{{ collection_link }}" class="exclusive-timer-button">{{ exclusive_timer_text-button }}</a>
+    <a href="{{ collection_link }}" class="exclusive-timer-button">{{ exclusive_timer_text_button }}</a>
 </div>
 
 <script>
