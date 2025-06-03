@@ -58,6 +58,20 @@
   <summary>Código CSS Slider mensajes</summary>
 
 ```css
+
+:root {
+    /********************************************************************
+    Cabecera Slider mensajes
+    *********************************************************************/
+    --mobile-contact-banner-bg: linear-gradient(240deg, #f3f3f3, #ffffff);
+    --mobile-contact-banner-text: var(--body-txt-default-color);
+    --mobile-contact-banner-title-color: #2d3748;
+    --mobile-contact-banner-icon-color: var(--primary-color);
+
+    /* Tamaños configurables */
+    --mobile-contact-banner-font-size: 11px;
+    --mobile-contact-banner-icon-size: 12px;
+}
 .mobile-contact-banner {
     width: 100%;
     font-size: var(--mobile-contact-banner-font-size);
