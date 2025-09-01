@@ -2268,3 +2268,7 @@ Opciones disponibles:
 
 ```
 </details>
+
+> [!IMPORTANT]
+>Cuando se copie el código de Producto > Detalle, asegúrese de que el template no sea demasiado antiguo. Con el tiempo se han agregado nuevas configuraciones y componentes, por lo que, si el template es muy antiguo, es necesario verificar que todos los componentes estén creados correctamente.
+>
