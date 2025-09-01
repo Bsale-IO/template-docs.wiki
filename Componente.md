@@ -39,6 +39,7 @@
   * [[Mensaje Stock]]
   * [[Nuevo diseño atributos]]
   * [[Stock por sucursal en tablas]]
+  * [[Descuentos progresivos]]
 * **Facebook**
   * [[Facebook Pixel]]
   * [[Facebook messenger Whatsapp]]
