@@ -712,10 +712,10 @@ Opciones disponibles:
 ```
 
 > [!IMPORTANT]
->Este componente esta incorporado por defecto en las plantillas desde el 25 de Agosto 2025, la cual si se desea incoporar a una plantilla de antes de esa fecha se debe ajustar el componente **Producto > detalle** y crear el componente **Producto > detalle > descuentos**
+>Este componente esta incorporado por defecto en las plantillas desde el 22 de Agosto 2025, la cual si se desea incoporar a una plantilla de antes de esa fecha se debe ajustar el componente **Producto > detalle** y crear el componente **Producto > detalle > descuentos**
 >
 
-## Instrucciones para instalarlo en plantillas antes de 25 de Agosto 2025
+## Instrucciones para instalarlo en plantillas antes de 22 de Agosto 2025
 
 1. De acuerdo a la versión del template, copia el código del componente **Producto > detalle**
 
