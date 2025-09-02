@@ -1,4 +1,4 @@
-## Componente por defecto en los templates desde el 25 de Agosto 2025
+## Componente por defecto en los templates desde el 22 de Agosto 2025
 
 <details>
   <summary>Código Componente - Producto > detalle > descuentos </summary>
