@@ -18,10 +18,19 @@ Configuración definida desde el panel de la tienda.
 
 > [!WARNING]  
 > **Importante:** Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
-> es obligatorio **habilitar previamente en la base de datos del cliente** la opción correspondiente en **`sysconfig`**.  
+> es obligatorio **crear y habilitar previamente la configuración `scroll_mode` en la base de datos del cliente**.  
 >  
-> Si esta opción no está habilitada, **las configuraciones no se mostrarán** y el comportamiento de paginación **no se ejecutará**,  
+> Si esta configuración no existe, **las opciones no se mostrarán** y el comportamiento de paginación **no funcionará**,  
 > aunque el componente esté correctamente implementado en la plantilla.
+>  
+> ### CREA `scroll_mode` config
+> ```sql
+> INSERT INTO db_bsale_29213.mk_markets_config
+> (mk_id, mkc_variable, mkc_valor, mkc_es_editable, mkc_es_empresa, mkc_control_html, mkc_orden, mc_id)
+> VALUES
+> (1, 'scroll_mode', 'auto', 1, 0, NULL, NULL, NULL);
+> ```
+
 
 
 <BR>
