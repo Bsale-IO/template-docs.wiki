@@ -16,12 +16,13 @@ Configuración definida desde el panel de la tienda.
 <BR>
 <BR>
 
-> 🔴🔴🔴 **IMPORTANTE** 🔴🔴🔴  
-> Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
+> [!WARNING]  
+> **Importante:** Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
 > es obligatorio **habilitar previamente en la base de datos del cliente** la opción correspondiente en **`sysconfig`**.  
 >  
 > Si esta opción no está habilitada, **las configuraciones no se mostrarán** y el comportamiento de paginación **no se ejecutará**,  
 > aunque el componente esté correctamente implementado en la plantilla.
+
 
 <BR>
 
