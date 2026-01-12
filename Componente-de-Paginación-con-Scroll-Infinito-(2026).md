@@ -31,6 +31,12 @@ Configuración definida desde el panel de la tienda.
 > (1, 'scroll_mode', 'auto', 1, 0, NULL, NULL, NULL);
 > ```
 
+> [!IMPORTANT]  
+> **Atención:** El nombre de base de datos **`db_bsale_29213` es solo un ejemplo**.  
+>  
+> Al implementar en un cliente real, se debe **reemplazar por la base de datos correspondiente al cliente**,  
+> de lo contrario la configuración **no se aplicará correctamente**.
+
 
 
 <BR>
