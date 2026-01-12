@@ -13,9 +13,17 @@ Configuración definida desde el panel de la tienda.
 
 <img width="1421" height="568" alt="image" src="https://github.com/user-attachments/assets/34c26858-e82e-4ba2-9434-d35a6d607519" />
 
+<BR>
+<BR>
 
 > 🔴🔴🔴 **IMPORTANTE** 🔴🔴🔴  
-> INFO PENDIENTE.  
+> Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
+> es obligatorio **habilitar previamente en la base de datos del cliente** la opción correspondiente en **`sysconfig`**.  
+>  
+> Si esta opción no está habilitada, **las configuraciones no se mostrarán** y el comportamiento de paginación **no se ejecutará**,  
+> aunque el componente esté correctamente implementado en la plantilla.
+
+<BR>
 
 <img width="1392" height="606" alt="Configuración del componente de paginación" src="https://github.com/user-attachments/assets/17929d6d-8bf2-4640-97f0-99fa90774156" />
 
