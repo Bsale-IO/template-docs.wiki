@@ -1,20 +1,25 @@
 # 📄 Componente de Paginación
 
-Componente reutilizable para **colecciones de productos** y **blog**, con distintos modos de carga configurables desde la tienda.
+Componente reutilizable para **colecciones de productos** y **blog**, que permite definir el **tipo de paginación** desde la **configuración general de la tienda**.
+
+La opción de paginación se encuentra disponible en el panel de configuración y aplica de forma global tanto para productos como para el blog, sin requerir cambios adicionales en el código una vez habilitada.
 
 ---
 
 ## ⚙️ Configuración
 
-La activación y selección del modo de paginación se realiza directamente desde la **configuración de la tienda**, sin necesidad de modificar código adicional.
+La activación y selección del modo de paginación se realiza directamente desde la **configuración de la tienda**, en la sección **“Tipo de paginación para productos y blog”**.
 
-Configuración definida desde el panel de la tienda.
+Desde esta opción es posible seleccionar el comportamiento deseado (paginación tradicional, carga automática o carga con botón), siempre que la configuración esté previamente habilitada para el cliente.
 
-
-<img width="1421" height="568" alt="image" src="https://github.com/user-attachments/assets/34c26858-e82e-4ba2-9434-d35a6d607519" />
+<img width="1421" height="568" alt="Configuración del tipo de paginación para productos y blog" src="https://github.com/user-attachments/assets/34c26858-e82e-4ba2-9434-d35a6d607519" />
 
 <BR>
 <BR>
+## 🔐 Habilitación de la opción de paginación
+
+Antes de que la opción **“Tipo de paginación para productos y blog”** aparezca en la **configuración de la tienda**,  
+es necesario habilitar previamente la configuración correspondiente a nivel de sistema.
 
 > [!WARNING]  
 > **Importante:** Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
