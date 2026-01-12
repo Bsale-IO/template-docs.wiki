@@ -10,7 +10,15 @@ La activación y selección del modo de paginación se realiza directamente desd
 
 Configuración definida desde el panel de la tienda.
 
+
+<img width="1421" height="568" alt="image" src="https://github.com/user-attachments/assets/34c26858-e82e-4ba2-9434-d35a6d607519" />
+
+
+> 🔴🔴🔴 **IMPORTANTE** 🔴🔴🔴  
+> INFO PENDIENTE.  
+
 <img width="1392" height="606" alt="Configuración del componente de paginación" src="https://github.com/user-attachments/assets/17929d6d-8bf2-4640-97f0-99fa90774156" />
+
 
 ---
 
