@@ -41,8 +41,8 @@ es necesario habilitar previamente la configuración correspondiente a nivel de 
 >  
 > Al implementar en un cliente real, se debe **reemplazar por la base de datos correspondiente al cliente**,  
 > de lo contrario la configuración **no se aplicará correctamente**.
-
-
+> 
+> El mk_id, es el numero del market
 
 <BR>
 
