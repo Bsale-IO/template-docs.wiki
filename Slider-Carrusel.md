@@ -18,13 +18,13 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
 
 ## Componente Versión SEPTIEMBRE 2024
 ```django
-{% comment %} Versión SEPTIEMBRE 2024 {% endcomment %}
+{% comment %} Versión MARZO 2026 {% endcomment %}
 {% capture nav %}
 "nav":true,
 "navText": [ "<i class=\"fas fa-angle-left\"></i>", "<i class=\"fas fa-angle-right\"></i>" ],
 {% endcapture %}
-
-<section data-bs='slider' data-info='{{ nav | prepend: '{' }}{{ slider.options | replace_first:'{',""}}' class="owl-carousel bs-owl-compact owl-theme">                                
+<section class="{{ container_type }}">
+<div data-bs='slider' data-info='{{ nav | prepend: '{' }}{{ slider.options | replace_first:'{',""}}' class="owl-carousel bs-owl-compact owl-theme">                                
   {% for slide in slider.slides %}
     {% capture imgSource %}
       <picture>
@@ -41,6 +41,8 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
                {{ slide.imageUrl | img_tag_attributes:'T' }}
                title="{{ slide.description }}" 
                alt="{{ slide.description }}" 
+               width="{{slide.imageWidth}}"
+               height="{{slide.imageHeight}}"
                {% if forloop.first %} loading="eager" fetchpriority="high" {% else %} loading="lazy" {% endif %}>
           
         {% elsif slide.imageMobileUrl.size > 0 %}
@@ -54,7 +56,9 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
           <img class="item-img" 
                {{ slide.imageMobileUrl | img_tag_attributes:'T' }}
                title="{{ slide.description }}" 
-               alt="{{ slide.description }}" 
+               alt="{{ slide.description }}"
+               width="{{slide.imageWidth}}"
+               height="{{slide.imageHeight}}" 
                {% if forloop.first %} loading="eager" fetchpriority="high" {% else %} loading="lazy" {% endif %}>
           
         {% elsif slide.imageUrl.size > 0 %}
@@ -69,6 +73,8 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
                {{ slide.imageUrl | img_tag_attributes:'T' }}
                title="{{ slide.description }}" 
                alt="{{ slide.description }}" 
+               width="{{slide.imageWidth}}"
+               height="{{slide.imageHeight}}"
                {% if forloop.first %} loading="eager" fetchpriority="high" {% else %} loading="lazy" {% endif %}>
         {% endif %}
       </picture>
@@ -82,8 +88,8 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
       {% endif %}
     </div>
   {% endfor %}
+  </div>
 </section>
-
 <style>
   .owl-carousel { display: block; }
   .owl-carousel .item { display: none; }
@@ -91,6 +97,7 @@ No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesit
   .item.owl-first-slide { display: block; }
   .item-img { width: 100%; height: auto; }
 </style>
+
 
 ```
 
