@@ -16,7 +16,7 @@ Para esto se cambió el selector por `tag`, para que un slider aparezca en el ho
 ### Limitantes
 No se pueden ocultar diapositivas en su versión mobile o escritorio, si necesitas cargas slider(carruseles) diferentes para cada versión del sitio debes cargar dos componentes y ocultar mediante css según dimensión de la pantalla 
 
-## Componente Versión SEPTIEMBRE 2024
+## Componente Versión Marzo 2026
 ```django
 {% comment %} Versión MARZO 2026 {% endcomment %}
 {% capture nav %}
