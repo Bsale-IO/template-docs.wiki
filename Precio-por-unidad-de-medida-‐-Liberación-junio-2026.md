@@ -17,6 +17,7 @@ Las variables disponibles en los componentes son:
 {{ product.ppum }}              → precio por unidad sin descuento (formateado)
 {{ product.ppumWithDiscount }}  → precio por unidad con descuento (formateado)
 ```
+<img width="337" height="530" alt="image" src="https://github.com/user-attachments/assets/0aaf5725-0364-4e55-b1ed-bc2d3cc63b06" />
 
 La lógica de visualización varía según el tipo de descuento:
 - **Sin descuento** → solo se muestra el ppum base
@@ -10592,52 +10593,4 @@ Actualizar los siguientes 6 componentes. Esta plantilla usa una estructura de pr
                                     data-bs="cart.add.collection">
                                 <i class="fas {{icon_bag}}"></i>
                             </button>
-                        {% endunless %}
-                    {%endif%}
-                </div>
-
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-{%endif %}
-```
-
-</details>
-
-### CSS a agregar
-
-```css
-/* Fila precio final + precio tachado */
-.bs-collection__price-btn .bs-collection__price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    flex-wrap: wrap;
-    width: 100%;
-}
-
-/* Sobrescribe el flex-wrap-reverse solo dentro de price-btn */
-.bs-collection__price-btn .bs-collection__product-price {
-    display: block;
-}
-
-/* ppum línea 2 */
-.bs-collection__price-btn .bs-collection__ppum-line {
-    display: block;
-    min-height: 1rem;
-    font-size: 0.68rem;
-    color: #999;
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    text-align: left;
-}
-
-/* Separación entre ppum */
-.bs-collection__ppum + .bs-collection__ppum,
-del.bs-collection__ppum + .bs-collection__ppum,
-.bs-collection__ppum + del.bs-collection__ppum {
-    margin-left: 4px;
-}
-```
+                        {% endunless
