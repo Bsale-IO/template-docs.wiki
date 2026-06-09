@@ -4694,12 +4694,20 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
 <summary>Carro > relacionados</summary>
 
 ```django
+{% comment %}
+<!--
+    Documentación del slider: 
+    http://kenwheeler.github.io/slick/
+-->
+{% endcomment %}
+
 {% assign addToCart = true %}
 {% assign left = "fa-arrow-left" %}
 {% assign right = "fa-arrow-right" %}
-{% assign show_hover_image = true %}
+{% assign show_hover_image = true %} <!-- Efecto hover en la imagen -->
 {% assign discount_format = "template" %}
 
+<!-- Configuración del slider -------------------------------------------------------------------->
 {% capture option_slider %}
     "lazyLoad": "ondemand",
     "infinite": true,
@@ -4711,17 +4719,24 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
     "responsive": [
         {
             "breakpoint": 768,
-            "settings": { "slidesToShow": 3 }
+            "settings": {
+                "slidesToShow": 3
+            }
         },{
             "breakpoint": 576,
-            "settings": { "slidesToShow": 2 }
+            "settings": {
+                "slidesToShow": 2
+            }
         },{
             "breakpoint": 384,
-            "settings": { "slidesToShow": 1 }
+            "settings": {
+                "slidesToShow": 1
+            }
         }
     ]
 {% endcapture %}
 
+<!-- Verificar si hay productos en la colección ------------------------------------------------>
 {% if collection.size > 0 %}
     <h3 class="bs-title text-center">También Podría Interesarte</h3>
     <div data-bs="slider" data-info='{ {{ option_slider | replace: '    ', '' }} }' 
@@ -4729,20 +4744,26 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
         
         {% for product in collection %}
         <div class="item">
+            <!-- Producto: start ---------------------------------------------------------------->
             <div class="bs-collection__product" data-bs="product" data-info="{{ product.id }}">
                 <a href="{{ product.link }}" title="{{ product.title }}">
+                    
+                    <!-- Imagen del producto -->
                     <div class="bs-img-square bs-collection__product__img hover vertical">
+                        <!-- Descuento -->
                         {% if product.discountRate > 0 %}
                         <div class="bs-discount {{ discount_format }}">
                             <span>-{{ product.discountRate }}%</span>
                         </div>
                         {% endif %}
                         
+                        <!-- Etiqueta sin stock -->
                         {% assign outStock = false %}
                         {% if product.classification != 1 and product.totalStock < 1 and product.stockControl == 1 and product.allowNegativeStock == 0 %}
                             {% assign outStock = true %}
                         {% endif %}
                         
+                        <!-- Efecto hover en la imagen -->
                         <picture
                             {% if show_hover_image and product.images %}
                                 {% for img in product.images %}
@@ -4753,10 +4774,13 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                                 {% endfor %}
                             {% endif %}
                         >
+                            <!-- Imágenes responsivas -->
                             <source {{ product.default_image | source_tag_attributes: 'X' }}>
                             <source {{ product.default_image | source_tag_attributes: 'L' }}>
                             <source {{ product.default_image | source_tag_attributes: 'M' }}>
                             <source {{ product.default_image | source_tag_attributes: 'S' }}>
+
+                            <!-- Imagen por defecto -->
                             <img
                                 {% if product.default_image.size > 0 %}
                                     {{ product.default_image | img_tag_attributes: 'S' }}
@@ -4769,6 +4793,7 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                             >
                         </picture>
 
+                        <!-- Botón agregar al carrito -->
                         {% if addToCart %}
                         <div class="bs-collection__addToCart">
                             {% if outStock %}
@@ -4783,8 +4808,9 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                         </div>
                         {% endif %}
                     </div>
-                </a>
+                </a><!-- Imagen del producto: end -->
 
+                <!-- Información del producto -->
                 <a class="bs-collection__product-info" href="{{ product.link }}" title="{{ product.title }}">
                     <h3 class="bs-collection__product-title">
                         {{ product.title | capitalize | strip_html | truncate: 60, '...' }}
@@ -4797,8 +4823,9 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                     {% if product.brand.name.size > 0 %}
                     <span class="bs-collection__product-brand">{{ product.brand.name }}</span>
                     {% endif %}
-                </a>
+                </a><!-- Información del producto: end -->
 
+                <!-- Precios del producto -->
                 <div class="bs-collection__price-grid">
                     {% if product.discount_cant > 1 %}
                     <small class="bs-collection__discount-condition col-12">
@@ -4806,7 +4833,6 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                     </small>
                     {% endif %}
                     <div class="bs-collection__product-price">
-
                         {% if product.discount_rate > 0 %}
                             {% if product.discount_cant > 1 %}
                             <span class="bs-collection__old-price">
@@ -4819,11 +4845,12 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                             {% endif %}
                         {% endif %}
 
+                        <!-- Precio por unidad (ppum) sin descuento -->
                         {% if product.ppumName and product.ppumValue > 0 and product.discount_rate > 0 %}
                             {% if product.discount_cant > 1 %}
-                                <span class="bs-collection__ppum">{{ product.ppum }}</span>
+                            <span class="bs-collection__ppum">{{ product.ppum }}</span>
                             {% else %}
-                                <del class="bs-collection__ppum">{{ product.ppum }}</del>
+                            <del class="bs-collection__ppum">{{ product.ppum }}</del>
                             {% endif %}
                         {% endif %}
 
@@ -4831,18 +4858,20 @@ Actualizar los siguientes 6 componentes reemplazando el bloque de precios con la
                             {{ product.final_price | money_filter }}{% if product.discount_cant > 1 %}*{% endif %}
                         </strong>
 
+                        <!-- Precio por unidad (ppum) con descuento aplicado -->
                         {% if product.ppumName and product.ppumValue > 0 %}
-                            <span class="bs-collection__ppum">{{ product.ppumWithDiscount }}</span>
+                        <span class="bs-collection__ppum">{{ product.ppumWithDiscount }}</span>
                         {% endif %}
-
                     </div>
                 </div>
             </div>
+            <!-- Producto: end ------------------------------------------------------------------>
         </div>
         {% endfor %}
-    </div>
+    </div><!-- Slider: end -->
 </section>
 {% endif %}
+
 ```
 
 </details>
