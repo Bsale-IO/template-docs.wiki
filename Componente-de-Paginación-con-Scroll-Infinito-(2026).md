@@ -4,6 +4,12 @@ Componente reutilizable para **colecciones de productos** y **blog**, que permit
 
 La opción de paginación se encuentra disponible en el panel de configuración y aplica de forma global tanto para productos como para el blog, sin requerir cambios adicionales en el código una vez habilitada.
 
+> [!IMPORTANT]
+> **Actualización importante:** el componente de **Paginación** ahora es **100% genérico**: un único código funciona para **todas las plantillas** (detecta automáticamente el grid y los items vía JavaScript, sin necesidad de `assign wrapper_id` / `grid_selector` por plantilla).
+> Por lo tanto, **ya no se debe duplicar el código de Paginación en cada plantilla**. Se implementa **una sola vez** (ver sección [Código unificado de Paginación](#-código-unificado-de-paginación)) y se reutiliza en Blog y en Colección – Buscador – Marca mediante `{{ 'paginacion' | get_component }}`.
+>
+> Además, para que el **scroll infinito** funcione correctamente (que los nuevos productos cargados por AJAX queden disponibles para el JS de carrito/checkout vía `window.Bsale.collections`), es **obligatorio actualizar el componente `Coleccion`** (load collection) con el nuevo script (ver sección [Actualización del componente Coleccion](#-actualización-del-componente-coleccion-load-collection)).
+
 ---
 
 ## ⚙️ Configuración
@@ -16,18 +22,19 @@ Desde esta opción es posible seleccionar el comportamiento deseado (paginación
 
 <BR>
 <BR>
+
 ## 🔐 Habilitación de la opción de paginación
 
-Antes de que la opción **“Tipo de paginación para productos y blog”** aparezca en la **configuración de la tienda**,  
+Antes de que la opción **“Tipo de paginación para productos y blog”** aparezca en la **configuración de la tienda**,
 es necesario habilitar previamente la configuración correspondiente a nivel de sistema.
 
-> [!WARNING]  
-> **Importante:** Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,  
-> es obligatorio **crear y habilitar previamente la configuración `scroll_mode` en la base de datos del cliente**.  
->  
-> Si esta configuración no existe, **las opciones no se mostrarán** y el comportamiento de paginación **no funcionará**,  
+> [!WARNING]
+> **Importante:** Para que las **opciones de configuración de paginación** aparezcan en la **configuración de la tienda** y se **active el scroll automático**,
+> es obligatorio **crear y habilitar previamente la configuración `scroll_mode` en la base de datos del cliente**.
+>
+> Si esta configuración no existe, **las opciones no se mostrarán** y el comportamiento de paginación **no funcionará**,
 > aunque el componente esté correctamente implementado en la plantilla.
->  
+>
 > ### CREA `scroll_mode` config
 > ```sql
 > INSERT INTO db_bsale_29213.mk_markets_config
@@ -36,18 +43,17 @@ es necesario habilitar previamente la configuración correspondiente a nivel de 
 > (1, 'scroll_mode', 'auto', 1, 0, NULL, NULL, NULL);
 > ```
 
-> [!IMPORTANT]  
-> **Atención:** El nombre de base de datos **`db_bsale_29213` es solo un ejemplo**.  
->  
-> Al implementar en un cliente real, se debe **reemplazar por la base de datos correspondiente al cliente**,  
+> [!IMPORTANT]
+> **Atención:** El nombre de base de datos **`db_bsale_29213` es solo un ejemplo**.
+>
+> Al implementar en un cliente real, se debe **reemplazar por la base de datos correspondiente al cliente**,
 > de lo contrario la configuración **no se aplicará correctamente**.
-> 
-> El mk_id, es el numero del market
+>
+> El `mk_id` es el número del market.
 
 <BR>
 
 <img width="1392" height="606" alt="Configuración del componente de paginación" src="https://github.com/user-attachments/assets/17929d6d-8bf2-4640-97f0-99fa90774156" />
-
 
 ---
 
@@ -63,18 +69,338 @@ es necesario habilitar previamente la configuración correspondiente a nivel de 
 
 ---
 
+## 🔄 Código unificado de Paginación
+
+Este es **el único código de Paginación necesario**. Reemplaza completamente los bloques de "Paginación" que antes se repetían en cada plantilla (Matías, Facundo, Catalina, Sofía, Trinidad, Ricardo, Nicolás, Rosario, Joaquín, etc).
+
+A diferencia de la versión anterior, ya **no requiere** que la plantilla calcule `wrapper_id` / `grid_selector` vía Liquid (`{% assign %}` / `data-grid`): el propio script detecta automáticamente el grid (`.bs-collection.grid`, `.bs-blog-articles`, `.grid.bs-blog`, `.grid`) y los items (`.grid__item`, `.bs-collection__product`, `.bs-blog-item`, `.item`) dentro del `wrapper` correspondiente (`products-wrapper` para colecciones, `content-wrapper` para blog).
+
+**Componente: `paginacion`**
+
+~~~django
+{% case site.scroll_mode %}
+{% when "auto" or "button" %}
+    {% if collection %}
+        {% assign wrapper_id = "products-wrapper" %}
+    {% else %}
+        {% assign wrapper_id = "content-wrapper" %}
+    {% endif %}
+    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
+    {% if pagination.next %}
+    <div id="infinite-scroll-loader"></div>
+
+    <!-- Indicador de más contenido (solo modo auto) -->
+    <div id="scroll-indicator">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        <span>Desliza para ver más</span>
+    </div>
+
+    <button id="load-more-btn" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7 13 12 18 17 13"></polyline>
+            <polyline points="7 6 12 11 17 6"></polyline>
+        </svg>
+        <span>Ver más</span>
+    </button>
+
+    <div id="scroll-sentinel" 
+         data-next-page="{{ pagination.next }}" 
+         data-mode="{{ site.scroll_mode }}"
+         data-wrapper="{{ wrapper_id }}">
+    </div>
+    {% endif %}
+<script>
+// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) location.reload();
+});
+document.addEventListener("DOMContentLoaded", function() {
+    
+    // === OBTENER ELEMENTOS DEL DOM ===
+    const sentinel = document.getElementById("scroll-sentinel");
+    if (!sentinel) return; // Si no hay sentinel, no hay paginación
+    
+    // Obtener configuración desde data attributes del sentinel
+    const wrapperID = sentinel.dataset.wrapper;          // ID del contenedor principal
+    const scrollMode = sentinel.dataset.mode || "auto"; // Modo: auto, button o numbers
+    
+    // Elementos de la UI
+    const contentWrapper = document.getElementById(wrapperID);
+    const loader = document.getElementById("infinite-scroll-loader");
+    const loadMoreBtn = document.getElementById("load-more-btn");
+    const scrollIndicator = document.getElementById("scroll-indicator");
+    const productsShown = document.getElementById("products-shown");
+    const sortSelect = document.querySelector("[data-bs=\"collection.sort\"]");
+    
+    // Recargar página al cambiar orden (evita problemas de caché)
+    if (sortSelect) {
+        sortSelect.addEventListener("change", function() {
+            window.location.href = this.value;
+        });
+    }
+    
+    if (!contentWrapper) return;
+    
+    // === DETECCIÓN AUTOMÁTICA DE GRID ===
+    // Lista de selectores de grid soportados (en orden de prioridad)
+    const gridSelectors = [".bs-collection.grid", ".bs-blog-articles", ".grid.bs-blog", ".grid"];
+    let gridContainer = null;
+    let gridSelector = null;
+    
+    // Buscar cuál selector de grid existe en el wrapper
+    for (const selector of gridSelectors) {
+        gridContainer = contentWrapper.querySelector(selector);
+        if (gridContainer) {
+            gridSelector = selector; // Guardar el selector encontrado
+            break;
+        }
+    }
+    
+    if (!gridContainer) return; // Si no hay grid, salir
+    
+    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
+    // Lista de selectores de items soportados (en orden de prioridad)
+    const itemSelectors = [".grid__item", ".bs-collection__product", ".bs-blog-item", ".item"];
+    let itemSelector = null;
+    
+    // Buscar cuál selector de items existe en el grid
+    for (const selector of itemSelectors) {
+        if (gridContainer.querySelector(":scope > " + selector)) {
+            itemSelector = selector;
+            break;
+        }
+    }
+    
+    // Si no encuentra ninguno, usar todos los hijos directos
+    if (!itemSelector) {
+        itemSelector = ":scope > *";
+    }
+    
+    // === VARIABLES DE ESTADO ===
+    let isLoading = false;                        // Indica si está cargando
+    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
+    
+    // === INICIALIZACIÓN SEGÚN MODO ===
+    if (scrollMode === "button") {
+        // Modo botón: mostrar botón y agregar evento click
+        loadMoreBtn.classList.add("active");
+        loadMoreBtn.addEventListener("click", loadMoreContent);
+    } else {
+        // Modo auto: mostrar indicador y configurar scroll
+        if (scrollIndicator) scrollIndicator.classList.add("active");
+        setupAutoScroll();
+    }
+    
+    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
+    function updateCount() {
+        if (productsShown) {
+            const items = itemSelector === ":scope > *" 
+                ? gridContainer.children.length 
+                : gridContainer.querySelectorAll(":scope > " + itemSelector).length;
+            productsShown.textContent = items;
+        }
+    }
+    
+    // === FUNCIÓN: Configurar scroll infinito automático ===
+    function setupAutoScroll() {
+        // Observer: detecta cuando el sentinel entra en el viewport
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
+            });
+        }, { rootMargin: "500px", threshold: 0 }); // 500px antes de llegar
+        
+        observer.observe(sentinel);
+        
+        // Fallback: también detectar scroll manual
+        window.addEventListener("scroll", function() {
+            if (isLoading || !nextPageUrl) return;
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
+                loadMoreContent();
+            }
+        });
+        
+        // Verificar si necesita cargar más contenido inicial
+        checkIfNeedsMoreContent();
+    }
+    
+    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
+    async function loadMoreContent() {
+        // Evitar cargas duplicadas
+        if (isLoading || !nextPageUrl) return;
+        
+        isLoading = true;
+        
+        // Ocultar indicador de scroll mientras carga
+        if (scrollIndicator) scrollIndicator.classList.add("hidden");
+        
+        // Mostrar loader según el modo
+        scrollMode === "button" ? loadMoreBtn.classList.add("loading") : loader.classList.add("active");
+        
+        try {
+            // Fetch de la siguiente página
+            const response = await fetch(nextPageUrl);
+            const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+
+            //Se busca el JSON del listado de productos
+            
+            const collDataBase = doc.getElementById("coll_data_base");
+            if (collDataBase?.textContent){
+              const newData = JSON.parse(collDataBase.textContent);
+              //Se busca el objeto de la coleccion y se añaden los nuevos productos.
+              const foundColl = window.Bsale.collections.find(coll => coll.name == newData.name);
+              if (foundColl){foundColl.addItems(newData.items)}
+            }
+            
+            // Buscar el grid en la nueva página usando el selector detectado
+            const newGrid = doc.querySelector("#" + wrapperID + " " + gridSelector);
+            
+            if (newGrid) {
+                //Clonar el grid completo.
+                const clonedGrid = newGrid.cloneNode(true);
+
+                //Inicializar eventos de agregar al carro
+                window.addToCartCollection(clonedGrid);
+
+                // Construir selector para los items
+                const newItemSelector = itemSelector === ":scope > *" ? ":scope > *" : ":scope > " + itemSelector;
+                const newItems = clonedGrid.querySelectorAll(newItemSelector);
+
+                                
+                // Agregar cada item al grid actual
+                gridContainer.append(...newItems);
+                
+                // Actualizar contador
+                updateCount();
+                
+                // Re-inicializar eventos (carrito, etc.)
+                if (typeof window.BS !== "undefined" && window.BS.init) window.BS.init();
+            }
+            
+            // Buscar si hay más páginas
+            const newSentinel = doc.querySelector("#scroll-sentinel");
+            if (newSentinel?.dataset.nextPage) {
+                // Hay más páginas: actualizar URL y mostrar indicador
+                nextPageUrl = newSentinel.dataset.nextPage;
+                if (scrollIndicator) scrollIndicator.classList.remove("hidden");
+                if (scrollMode === "auto") checkIfNeedsMoreContent();
+            } else {
+                // No hay más páginas: limpiar elementos
+                nextPageUrl = null;
+                loader.remove();
+                loadMoreBtn.remove();
+                sentinel.remove();
+                if (scrollIndicator) scrollIndicator.remove();
+            }
+        } catch (error) {
+            console.error("Error:", error);
+        } finally {
+            // Siempre ejecutar: ocultar loaders
+            isLoading = false;
+            loader.classList.remove("active");
+            loadMoreBtn?.classList.remove("loading");
+        }
+    }
+    
+    // === FUNCIÓN: Verificar si la página necesita más contenido ===
+    // Si la página no tiene scroll, carga más contenido automáticamente
+    function checkIfNeedsMoreContent() {
+        setTimeout(() => {
+            const pageHeight = document.documentElement.scrollHeight;
+            const viewportHeight = window.innerHeight;
+            
+            // Si la página es más corta que la ventana y hay más contenido
+            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
+                loadMoreContent();
+            }
+        }, 300); // Delay para evitar loops
+    }
+});
+</script>
+{% else %}
+    {% comment %} === PAGINACIÓN NUMÉRICA (numbers) === {% endcomment %}
+    {% if pagination.pages %}
+    <nav>
+        <ul class="pagination justify-content-center mt-3">
+            {% if pagination.prev %}
+                <li class="page-item">
+                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
+                </li>
+            {% endif %}
+            {% for page in pagination.pages %}
+                {% if page %}
+                    {% if page.current %}
+                        <li class="page-item active">
+                            <span class="page-link cursor-default">{{ page.number }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
+                        </li>
+                    {% endif %}
+                {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link cursor-default">..</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            {% if pagination.next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+{% endcase %}
+~~~
+
+---
+
+## 🆕 Actualización del componente `Coleccion` (load collection)
+
+Para que el scroll infinito / botón "Ver más" pueda **sincronizar los productos recién cargados por AJAX** con `window.Bsale.collections` (usado por el carrito y otros scripts del sitio), el componente **`Coleccion`** debe incluir el siguiente bloque, que expone el JSON de la colección en un `<script id="coll_data_base">` que el JS de Paginación busca y parsea en cada carga:
+
+**Componente: `Coleccion` (load collection)**
+
+~~~htmlLiquid
+<!--- load collection ----------------------------------------->
+<script>
+    window.INIT.collections.push({
+        "name": "{{title}}",
+        "items":{{collection | json_encode }}
+    });
+</script>
+<script id="coll_data_base" type="application/json">
+    {
+        "name": "{{title}}",
+        "items":{{collection | json_encode }}
+    }
+</script>
+<!----------------------------------------------------------->
+~~~
+
+> [!WARNING]
+> Esta actualización es **obligatoria** en todas las plantillas para que el scroll infinito funcione correctamente. Sin este bloque, el JS de Paginación no podrá encontrar `#coll_data_base` y `window.Bsale.collections` **no se actualizará** con los nuevos productos, lo que puede afectar funcionalidades como agregar al carro sobre los ítems cargados dinámicamente.
+
+---
+
 ## 📋 Implementación en plantillas
 
 Para implementar el componente correctamente, se debe **identificar la versión de la plantilla** y **reemplazar el código correspondiente** en los siguientes componentes:
 
 1. Componente **Blog**
 2. Componente **Colección – Buscador – Marca (orden)**
-3. Componente **Paginación**
-4. Componente **Colección – Buscador – Marca**
+3. Componente **Colección – Buscador – Marca**
+4. Componente **Coleccion** (load collection) → aplicar la actualización de la sección anterior
+5. Componente **Paginación** → usar **una sola vez** el código unificado de la sección [Código unificado de Paginación](#-código-unificado-de-paginación) (no se repite por plantilla)
 
----
+> Nota: los bloques `Blog`, `Orden` y `Colección – Buscador – Marca` de cada plantilla se mantienen igual que antes (no cambian entre plantillas en su lógica de paginación, ya que ambos simplemente llaman a `{{ 'paginacion' | get_component }}`), por lo que a continuación solo se listan por referencia.
 
 ## Códigos de cada plantilla
+
 <details>
 <summary><strong>TEMPLATE MATIAS</strong></summary>
 
@@ -168,283 +494,6 @@ Para implementar el componente correctamente, se debe **identificar la versión 
         </div>
     </div>
 {% endunless %}
-~~~
-
-</details>
-
-<details>
-<summary>Paginación</summary>
-
-~~~django
-
-
-
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
 ~~~
 
 </details>
@@ -620,280 +669,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </details>
 
 <details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
-~~~
-
-</details>
-
-<details>
 <summary>Colección – Buscador – Marca</summary>
 
 ~~~django
@@ -1059,280 +834,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 {% endunless %}
-~~~
-
-</details>
-
-<details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
 ~~~
 
 </details>
@@ -1509,280 +1010,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </details>
 
 <details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
-~~~
-
-</details>
-
-<details>
 <summary>Colección – Buscador – Marca</summary>
 
 ~~~django
@@ -1949,280 +1176,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 {% endunless %}
-~~~
-
-</details>
-
-<details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
 ~~~
 
 </details>
@@ -2399,280 +1352,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </details>
 
 <details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;      // ID del contenedor principal
-    const gridSelector = sentinel.dataset.grid;       // Selector del grid
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // Buscar el contenedor del grid
-    const gridContainer = contentWrapper.querySelector(gridSelector);
-    if (!gridContainer) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más productos automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
-~~~
-
-</details>
-
-<details>
 <summary>Colección – Buscador – Marca</summary>
 
 ~~~django
@@ -2744,6 +1423,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </blockquote>
 
 </details>
+
 <details>
 <summary><strong>TEMPLATE NICOLAS</strong></summary>
 
@@ -2829,292 +1509,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 {% endunless %}
-~~~
-
-</details>
-
-<details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;          // ID del contenedor principal
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE GRID ===
-    // Lista de selectores de grid soportados (en orden de prioridad)
-    const gridSelectors = ['.bs-collection.grid', '.bs-blog-articles', '.grid.bs-blog', '.grid'];
-    let gridContainer = null;
-    let gridSelector = null;
-    
-    // Buscar cuál selector de grid existe en el wrapper
-    for (const selector of gridSelectors) {
-        gridContainer = contentWrapper.querySelector(selector);
-        if (gridContainer) {
-            gridSelector = selector; // Guardar el selector encontrado
-            break;
-        }
-    }
-    
-    if (!gridContainer) return; // Si no hay grid, salir
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores de items soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector de items existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página usando el selector detectado
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más contenido automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
 ~~~
 
 </details>
@@ -3290,292 +1684,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </details>
 
 <details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;          // ID del contenedor principal
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE GRID ===
-    // Lista de selectores de grid soportados (en orden de prioridad)
-    const gridSelectors = ['.bs-collection.grid', '.bs-blog-articles', '.grid.bs-blog', '.grid'];
-    let gridContainer = null;
-    let gridSelector = null;
-    
-    // Buscar cuál selector de grid existe en el wrapper
-    for (const selector of gridSelectors) {
-        gridContainer = contentWrapper.querySelector(selector);
-        if (gridContainer) {
-            gridSelector = selector; // Guardar el selector encontrado
-            break;
-        }
-    }
-    
-    if (!gridContainer) return; // Si no hay grid, salir
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores de items soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector de items existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página usando el selector detectado
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más contenido automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
-~~~
-
-</details>
-
-<details>
 <summary>Colección – Buscador – Marca</summary>
 
 ~~~django
@@ -3647,6 +1755,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </blockquote>
 
 </details>
+
 <details>
 <summary><strong>TEMPLATE JOAQUIN</strong></summary>
 
@@ -3715,292 +1824,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </select>
     </div>
 </div>
-~~~
-
-</details>
-
-<details>
-<summary>Paginación</summary>
-
-~~~django
-{% comment %}
-============================================
-DETECCIÓN AUTOMÁTICA DE SELECTORES
-============================================
-{% endcomment %}
-{% if collection %}
-    {% assign wrapper_id = "products-wrapper" %}
-    {% assign grid_selector = ".bs-collection.grid" %}
-{% elsif articles %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".bs-blog-articles" %}
-{% else %}
-    {% assign wrapper_id = "content-wrapper" %}
-    {% assign grid_selector = ".grid" %}
-{% endif %}
-
-
-{% if site.scroll_mode == "numbers" %}
-    {% comment %} === PAGINACIÓN NUMÉRICA === {% endcomment %}
-    {% if pagination.pages %}
-    <nav>
-        <ul class="pagination justify-content-center mt-3">
-            {% if pagination.prev %}
-                <li class="page-item">
-                    <a class="page-link" tabindex="-1" href="{{ pagination.prev }}"><i class="fas fa-angle-left"></i></a>
-                </li>
-            {% endif %}
-            {% for page in pagination.pages %}
-                {% if page %}
-                    {% if page.current %}
-                        <li class="page-item active">
-                            <span class="page-link cursor-default">{{ page.number }}</span>
-                        </li>
-                    {% else %}
-                        <li class="page-item">
-                            <a class="page-link" href="{{ page.url }}">{{ page.number }}</a>  
-                        </li>
-                    {% endif %}
-                {% else %}
-                    <li class="page-item disabled">
-                        <span class="page-link cursor-default">..</span>
-                    </li>
-                {% endif %}
-            {% endfor %}
-            {% if pagination.next %}
-                <li class="page-item">
-                    <a class="page-link" href="{{ pagination.next }}"><i class="fas fa-angle-right"></i></a>
-                </li>
-            {% endif %}
-        </ul>
-    </nav>
-    {% endif %}
-
-{% else %}
-    {% comment %} === SCROLL INFINITO (auto o button) === {% endcomment %}
-    {% if pagination.next %}
-    <div id="infinite-scroll-loader"></div>
-
-    <!-- Indicador de más contenido (solo modo auto) -->
-    <div id="scroll-indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-        <span>Desliza para ver más</span>
-    </div>
-
-    <button id="load-more-btn" type="button">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="7 13 12 18 17 13"></polyline>
-            <polyline points="7 6 12 11 17 6"></polyline>
-        </svg>
-        <span>Ver más</span>
-    </button>
-
-    <div id="scroll-sentinel" 
-         data-next-page="{{ pagination.next }}" 
-         data-mode="{{ site.scroll_mode }}"
-         data-wrapper="{{ wrapper_id }}"
-         data-grid="{{ grid_selector }}">
-    </div>
-    {% endif %}
-
-
-<script>
-// Forzar recarga limpia cuando se vuelve desde caché del navegador (bfcache)
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) location.reload();
-});
-
-document.addEventListener('DOMContentLoaded', function() {
-    
-    // === OBTENER ELEMENTOS DEL DOM ===
-    const sentinel = document.getElementById('scroll-sentinel');
-    if (!sentinel) return; // Si no hay sentinel, no hay paginación
-    
-    // Obtener configuración desde data attributes del sentinel
-    const wrapperID = sentinel.dataset.wrapper;          // ID del contenedor principal
-    const scrollMode = sentinel.dataset.mode || 'auto'; // Modo: auto, button o numbers
-    
-    // Elementos de la UI
-    const contentWrapper = document.getElementById(wrapperID);
-    const loader = document.getElementById('infinite-scroll-loader');
-    const loadMoreBtn = document.getElementById('load-more-btn');
-    const scrollIndicator = document.getElementById('scroll-indicator');
-    const productsShown = document.getElementById('products-shown');
-    const sortSelect = document.querySelector('[data-bs="collection.sort"]');
-    
-    // Recargar página al cambiar orden (evita problemas de caché)
-    if (sortSelect) {
-        sortSelect.addEventListener('change', function() {
-            window.location.href = this.value;
-        });
-    }
-    
-    if (!contentWrapper) return;
-    
-    // === DETECCIÓN AUTOMÁTICA DE GRID ===
-    // Lista de selectores de grid soportados (en orden de prioridad)
-    const gridSelectors = ['.bs-collection.grid', '.bs-blog-articles', '.grid.bs-blog', '.grid'];
-    let gridContainer = null;
-    let gridSelector = null;
-    
-    // Buscar cuál selector de grid existe en el wrapper
-    for (const selector of gridSelectors) {
-        gridContainer = contentWrapper.querySelector(selector);
-        if (gridContainer) {
-            gridSelector = selector; // Guardar el selector encontrado
-            break;
-        }
-    }
-    
-    if (!gridContainer) return; // Si no hay grid, salir
-    
-    // === DETECCIÓN AUTOMÁTICA DE ITEMS ===
-    // Lista de selectores de items soportados (en orden de prioridad)
-    const itemSelectors = ['.grid__item', '.bs-collection__product', '.bs-blog-item', '.item'];
-    let itemSelector = null;
-    
-    // Buscar cuál selector de items existe en el grid
-    for (const selector of itemSelectors) {
-        if (gridContainer.querySelector(':scope > ' + selector)) {
-            itemSelector = selector;
-            break;
-        }
-    }
-    
-    // Si no encuentra ninguno, usar todos los hijos directos
-    if (!itemSelector) {
-        itemSelector = ':scope > *';
-    }
-    
-    // === VARIABLES DE ESTADO ===
-    let isLoading = false;                        // Indica si está cargando
-    let nextPageUrl = sentinel.dataset.nextPage;  // URL de la siguiente página
-    
-    // === INICIALIZACIÓN SEGÚN MODO ===
-    if (scrollMode === 'button') {
-        // Modo botón: mostrar botón y agregar evento click
-        loadMoreBtn.classList.add('active');
-        loadMoreBtn.addEventListener('click', loadMoreContent);
-    } else {
-        // Modo auto: mostrar indicador y configurar scroll
-        if (scrollIndicator) scrollIndicator.classList.add('active');
-        setupAutoScroll();
-    }
-    
-    // === FUNCIÓN: Actualizar contador "Mostrando X de Y" ===
-    function updateCount() {
-        if (productsShown) {
-            const items = itemSelector === ':scope > *' 
-                ? gridContainer.children.length 
-                : gridContainer.querySelectorAll(':scope > ' + itemSelector).length;
-            productsShown.textContent = items;
-        }
-    }
-    
-    // === FUNCIÓN: Configurar scroll infinito automático ===
-    function setupAutoScroll() {
-        // Observer: detecta cuando el sentinel entra en el viewport
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !isLoading && nextPageUrl) loadMoreContent();
-            });
-        }, { rootMargin: '500px', threshold: 0 }); // 500px antes de llegar
-        
-        observer.observe(sentinel);
-        
-        // Fallback: también detectar scroll manual
-        window.addEventListener('scroll', function() {
-            if (isLoading || !nextPageUrl) return;
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
-                loadMoreContent();
-            }
-        });
-        
-        // Verificar si necesita cargar más contenido inicial
-        checkIfNeedsMoreContent();
-    }
-    
-    // === FUNCIÓN PRINCIPAL: Cargar más contenido ===
-    async function loadMoreContent() {
-        // Evitar cargas duplicadas
-        if (isLoading || !nextPageUrl) return;
-        
-        isLoading = true;
-        
-        // Ocultar indicador de scroll mientras carga
-        if (scrollIndicator) scrollIndicator.classList.add('hidden');
-        
-        // Mostrar loader según el modo
-        scrollMode === 'button' ? loadMoreBtn.classList.add('loading') : loader.classList.add('active');
-        
-        try {
-            // Fetch de la siguiente página
-            const response = await fetch(nextPageUrl);
-            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-            
-            // Buscar el grid en la nueva página usando el selector detectado
-            const newGrid = doc.querySelector('#' + wrapperID + ' ' + gridSelector);
-            
-            if (newGrid) {
-                // Construir selector para los items
-                const newItemSelector = itemSelector === ':scope > *' ? ':scope > *' : ':scope > ' + itemSelector;
-                const newItems = newGrid.querySelectorAll(newItemSelector);
-                
-                // Agregar cada item al grid actual
-                newItems.forEach(item => {
-                    gridContainer.appendChild(item.cloneNode(true));
-                });
-                
-                // Actualizar contador
-                updateCount();
-                
-                // Re-inicializar eventos (carrito, etc.)
-                if (typeof window.BS !== 'undefined' && window.BS.init) window.BS.init();
-            }
-            
-            // Buscar si hay más páginas
-            const newSentinel = doc.querySelector('#scroll-sentinel');
-            if (newSentinel?.dataset.nextPage) {
-                // Hay más páginas: actualizar URL y mostrar indicador
-                nextPageUrl = newSentinel.dataset.nextPage;
-                if (scrollIndicator) scrollIndicator.classList.remove('hidden');
-                if (scrollMode === 'auto') checkIfNeedsMoreContent();
-            } else {
-                // No hay más páginas: limpiar elementos
-                nextPageUrl = null;
-                loader.remove();
-                loadMoreBtn.remove();
-                sentinel.remove();
-                if (scrollIndicator) scrollIndicator.remove();
-            }
-        } catch (error) {
-            console.error('Error:', error);
-        } finally {
-            // Siempre ejecutar: ocultar loaders
-            isLoading = false;
-            loader.classList.remove('active');
-            loadMoreBtn?.classList.remove('loading');
-        }
-    }
-    
-    // === FUNCIÓN: Verificar si la página necesita más contenido ===
-    // Si la página no tiene scroll, carga más contenido automáticamente
-    function checkIfNeedsMoreContent() {
-        setTimeout(() => {
-            const pageHeight = document.documentElement.scrollHeight;
-            const viewportHeight = window.innerHeight;
-            
-            // Si la página es más corta que la ventana y hay más contenido
-            if (pageHeight <= viewportHeight && nextPageUrl && !isLoading) {
-                loadMoreContent();
-            }
-        }, 300); // Delay para evitar loops
-    }
-});
-</script>
-{% endif %}
 ~~~
 
 </details>
@@ -4080,9 +1903,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
 </details>
 
+---
 
 ## Códigos css
-> [!WARNING]  
+> [!WARNING]
 > Incorporar el código al final del style.css o en modificaciones.css
 
 <details>
@@ -4244,8 +2068,5 @@ document.addEventListener('DOMContentLoaded', function() {
         50% { transform: translateY(5px); }
     }
 
-
-
 ```
 </details>
-
