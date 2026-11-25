@@ -1,20 +1,34 @@
 <sub><sup>[[Home]] > [[Componente]] > Metadata</sup></sub>
-## Metadatos 
-- En el están todas las descripciones necesarias para que tu sitio sea encontrado por **google** y compartido en **redes sociales**.
 
-### Revisar Metadatos
-Para revisar como se verá tu sitio compartido en redes sociales puedes testearlo acá:
-- [facebook y whatsapp](https://developers.facebook.com/tools/debug/)
-- [twitter card](https://cards-dev.twitter.com/validator)
-- [Linkedin](https://www.linkedin.com/post-inspector/)
-- [Pinterest](https://developers.pinterest.com/tools/url-debugger/)
+# Metadata
+
+Los metadatos permiten que el sitio sea **encontrado en buscadores** (Google) y se **comparta correctamente en redes sociales** (Facebook, WhatsApp, X/Twitter, LinkedIn, Pinterest), mostrando título, descripción e imagen de previsualización.
+
+**Versión:** NOVIEMBRE 2026
+
+---
+
+## Revisar Metadatos
+
+Antes de publicar, previsualiza cómo se verá el sitio al compartirlo:
+
+| Red | Herramienta |
+|---|---|
+| Facebook / WhatsApp | [Sharing Debugger](https://developers.facebook.com/tools/debug/) |
+| X (Twitter) | [Card Validator](https://cards-dev.twitter.com/validator) |
+| LinkedIn | [Post Inspector](https://www.linkedin.com/post-inspector/) |
+| Pinterest | [Rich Pins Validator](https://developers.pinterest.com/tools/url-debugger/) |
+
+> Si la previsualización muestra datos antiguos, usa "Scrape Again" / "Volver a analizar" para refrescar la caché de la red.
+
+---
 
 ## Componente Metadata
 
-- Este componente debe ponerlo dentro del [[Componente Head]], 
+Ubícalo **dentro del Componente HEAD**. Código completo del componente:
 
 ```liquid
-<!-- meta genérico versión JULIO 2023 -->
+<!-- meta genérico versión NOVIEMBRE 2026 -->
 <meta charset="utf-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -78,26 +92,27 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 
     <meta property="og:type" content="product">
     <title>{{product.title}} | {{ site.name }}</title>
-    <meta name="twitter:title" content="{{product.title}}"/>
-    <meta property="og:title" content="{{product.title}}"/>
+    <meta name="twitter:title" content="{{product.title | escape}}"/>
+    <meta property="og:title" content="{{product.title | escape}}"/>
     <!--description-->
-    <meta name="description" content="{{product_description | truncate: 250, "..." }}">
-    <meta name="twitter:description" content="{{product_description | truncate: 250, "..." }}">
-    <meta property="og:description" content="{{product_description | truncate: 250, "..." }}">
+    <meta name="description" content="{{product_description | truncate: 250, "..." | escape}}">
+    <meta name="twitter:description" content="{{product_description | truncate: 250, "..." | escape}}">
+    <meta property="og:description" content="{{product_description | truncate: 250, "..." | escape}}">
     <!--img-->
     <meta name="twitter:image" content="{{product.defaultImage | image_url: "F"}}">
     <meta property="og:image" content="{{product.defaultImage  | image_url: "F"}}">
 <!-- end meta producto -->
 {% elsif current_url contains '/article/' %}
+    {{ article.metadata }}
 <!-- meta articulo -->
     <meta property="og:type" content="article">
     <title>{{title}} | {{ site.name }}</title>
-    <meta name="twitter:title" content="{{title}}"/>
-    <meta property="og:title" content="{{title}}"/>
+    <meta name="twitter:title" content="{{title | escape}}"/>
+    <meta property="og:title" content="{{title | escape}}"/>
     <!--description-->
-    <meta name="description" content="{{article.content | strip_html | truncate: 250, "..."}}">
-    <meta name="twitter:description" content="{{article.content | strip_html | truncate: 250, "..."}}">
-    <meta property="og:description" content="{{article.content | strip_html | truncate: 250, "..."}}">
+    <meta name="description" content="{{article.content | strip_html | truncate: 250, "..." | escape}}">
+    <meta name="twitter:description" content="{{article.content | strip_html | truncate: 250, "..." | escape}}">
+    <meta property="og:description" content="{{article.content | strip_html | truncate: 250, "..." | escape}}">
     <!-- img -->
     {% if article.imagen.size > 0%}
         <meta name="twitter:image" content="{{article.imagen | image_url: "F"}}">
@@ -120,17 +135,17 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
     <meta property="og:type" content="website">
     {% if current_url contains 'search_text=' %}
         <title>Busqueda: {{title}} | {{ site.name }}</title>
-        <meta name="twitter:title" content="Busqueda: {{title}}"/>
-        <meta property="og:title" content="Busqueda: {{title}}"/>
+        <meta name="twitter:title" content="Busqueda: {{title | escape}}"/>
+        <meta property="og:title" content="Busqueda: {{title | escape}}"/>
     {% else %}
         <title>{{title}} | {{ site.name }}</title>
-        <meta name="twitter:title" content="{{title}}"/>
-        <meta property="og:title" content="{{title}}"/>
+        <meta name="twitter:title" content="{{title | escape}}"/>
+        <meta property="og:title" content="{{title | escape}}"/>
     {% endif %}
     <!--description-->
-    <meta name="description" content="{{collection_description | truncate: 250, "..."}}">
-    <meta property="og:description" content="{{collection_description | truncate: 250, "..."}}">
-    <meta name="twitter:description" content="{{collection_description | truncate: 250, "..."}}" >
+    <meta name="description" content="{{collection_description | truncate: 250, "..." | escape}}">
+    <meta property="og:description" content="{{collection_description | truncate: 250, "..." | escape}}">
+    <meta name="twitter:description" content="{{collection_description | truncate: 250, "..." | escape}}" >
     <!-- image -->
     {% if collection.image %}
         <meta property="og:image" content="{{collection.image | image_url: "F"}}"/>
@@ -150,12 +165,12 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 <!-- meta formulario -->
     <meta property="og:type" content="website">
     <title>{{title}} | {{ site.name }}</title>
-    <meta name="twitter:title" content="{{title}}"/>
-    <meta property="og:title" content="{{title}}"/>
+    <meta name="twitter:title" content="{{title | escape}}"/>
+    <meta property="og:title" content="{{title | escape}}"/>
     <!--description-->
-    <meta name="description" content="{{title}}">
-    <meta name="twitter:description" content="{{title}}">
-    <meta property="og:description" content="{{title}}">
+    <meta name="description" content="{{title | escape}}">
+    <meta name="twitter:description" content="{{title | escape}}">
+    <meta property="og:description" content="{{title | escape}}">
     <!-- img -->
     <meta name="twitter:image" content="{{site.logo}}">
     <meta property="og:image" content="{{site.logo}}">
@@ -167,9 +182,9 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
     <meta name="twitter:title" content="Tengo {{items}} mi carro en {{ site.name }}"/>
     <meta property="og:title" content="Tengo {{items}} mi carro en {{ site.name }}"/>
     <!-- description -->
-    <meta name="description" content="{{site.description}}">
-    <meta name="twitter:description" content="{{site.description}}">
-    <meta property="og:description" content="{{site.description}}">
+    <meta name="description" content="{{site.description | escape}}">
+    <meta name="twitter:description" content="{{site.description | escape}}">
+    <meta property="og:description" content="{{site.description | escape}}">
     <!-- img -->
     <meta name="twitter:image" content="{{site.logo}}">
     <meta property="og:image" content="{{site.logo}}">
@@ -178,12 +193,12 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 <!-- sheet -->
     <meta property="og:type" content="website">
     <title>{{ title }} | {{ site.name }}</title>
-    <meta name="twitter:title" content="{{title}}"/>
-    <meta property="og:title" content="{{title}}"/>
+    <meta name="twitter:title" content="{{title | escape}}"/>
+    <meta property="og:title" content="{{title | escape}}"/>
     <!--description-->
-    <meta name="description" content="{{title}} {{site.description}}">
-    <meta name="twitter:description" content="{{title}} {{site.description}}">
-    <meta property="og:description" content=" {{title}} {{site.description}}">
+    <meta name="description" content="{{title | escape}} {{site.description | escape}}">
+    <meta name="twitter:description" content="{{title | escape}} {{site.description | escape}}">
+    <meta property="og:description" content=" {{title | escape}} {{site.description | escape}}">
     <!-- img -->
     <meta name="twitter:image" content="{{site.logo}}">
     <meta property="og:image" content="{{site.logo}}">
@@ -192,12 +207,12 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 <!-- meta home -->
     <meta property="og:type" content="website">
     <title>{{ site.name }}</title>
-    <meta name="twitter:title" content="{{ site.name }}"/>
-    <meta property="og:title" content="{{ site.name }}"/>
+    <meta name="twitter:title" content="{{ site.name | escape}}"/>
+    <meta property="og:title" content="{{ site.name | escape}}"/>
     <!--description-->
-    <meta name="description" content="{{site.description}}">
-    <meta name="twitter:description" content="{{site.description}}">
-    <meta property="og:description" content="{{site.description}}">
+    <meta name="description" content="{{site.description | escape}}">
+    <meta name="twitter:description" content="{{site.description | escape}}">
+    <meta property="og:description" content="{{site.description | escape}}">
     <!-- img -->
     <meta name="twitter:image" content="{{site.logo | image_url: "F"}}">
     <meta property="og:image" content="{{site.logo | image_url: "F"}}">
@@ -205,13 +220,31 @@ Para revisar como se verá tu sitio compartido en redes sociales puedes testearl
 {% endif %}
 ```
 
-### Filtro de imagen
+---
 
-Las imágenes cuando son entregadas por metadata deben usar un filtro de tamaño `{{ variable | image_url: "F" }}` para evitar que se aplique gzip y de esta forma puedan ser previsualizadas al compartirse en redes sociales como Facebook, Twitter, Whatsapp, Instagram, etc.
+## Filtro de imagen
+
+Las imágenes en metadata deben usar `image_url: "F"`, que las entrega **sin compresión gzip** para que las redes sociales puedan leerlas y mostrar la previsualización.
 
 ```liquid
-{% comment %} Imagen para twitter {% endcomment %}
-<meta name="Twitter:image" content="{{site.logo | image_url: "F"}}">
-{% comment %} Imagen para facebook, instagram y whatsapp {% endcomment %}
+<meta name="twitter:image" content="{{site.logo | image_url: "F"}}">
 <meta property="og:image" content="{{site.logo | image_url: "F"}}">
 ```
+
+---
+
+## Filtro de escape (obligatorio)
+
+Toda variable de texto dentro de un atributo `content="..."` debe terminar en `| escape`. Liquid no escapa por defecto, y una comilla sin escapar permite inyección de atributos en la etiqueta `<meta>`.
+
+```liquid
+<!-- Sin truncate -->
+<meta property="og:title" content="{{title | escape}}"/>
+
+<!-- Con truncate: escape al final -->
+<meta name="description" content="{{collection_description | truncate: 250, "..." | escape}}">
+```
+
+**No se escapa:** `<title>`, texto visible, `image_url`, URLs y números. Dentro de JSON-LD no se usa `escape` (ver [Schema](Schema)).
+
+**Verificación:** buscar `Prueba "X"` → Ver código fuente → `og:title` debe mostrar `Prueba &quot;X&quot;`.
